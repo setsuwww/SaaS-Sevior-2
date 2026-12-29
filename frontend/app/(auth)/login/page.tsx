@@ -50,6 +50,28 @@ export default function LoginPage() {
     const onSubmit = async (data: LoginFormValues) => {
         setAuthError(null);
         try {
+            const v1Res = await fetch("/api/v1/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify({ email: data.email, password: data.password }),
+            });
+            if (v1Res.ok) {
+                const payload = (await v1Res.json()) as {
+                    data: { role: string };
+                };
+                toast.success("Welcome back!", { duration: 3000 });
+                const role = payload.data.role;
+                if (role === "agency_owner" || role === "internal_admin") {
+                    router.push("/owner/dashboard");
+                } else if (role === "developer") {
+                    router.push("/developer/dashboard");
+                } else {
+                    router.push("/client/dashboard");
+                }
+                return;
+            }
+
             const res = await authService.login(data);
             login(res.accessToken, res.user);
 
@@ -57,8 +79,10 @@ export default function LoginPage() {
 
             router.push(getDashboardPath(res.user.Role));
         }
-        catch (err: any) {
-            setAuthError(err.response?.data?.error || err.message || "An unexpected error occurred");
+        catch (err: unknown) {
+            const message =
+                err instanceof Error ? err.message : "An unexpected error occurred";
+            setAuthError(message);
         }
     };
 

@@ -6,6 +6,7 @@ import { Pricing } from "@/_components/landing/Pricing";
 import { Testimonials } from "@/_components/landing/Testimonials";
 import { Contact } from "@/_components/landing/Contact";
 import { Footer } from "@/_components/landing/Footer";
+import { PublicAgencyDirectory } from "@/_components/landing/PublicAgencyDirectory";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
         <Hero />
         <About />
         <Services />
+        <PublicAgencyDirectory />
         <Testimonials />
         <Pricing />
         <Contact />

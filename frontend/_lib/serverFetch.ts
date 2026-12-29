@@ -21,6 +21,7 @@ export async function serverFetch<T>(
             headers: {
                 Cookie: cookieHeader,
             },
+            credentials: "include",
             cache: "no-store",
         }
     );

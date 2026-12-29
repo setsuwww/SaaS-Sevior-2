@@ -11,7 +11,7 @@ import type {
 } from "@/_lib/services/admin-service/settings/subscription.server";
 
 import { CalendarHeart } from "lucide-react";
-import { SectionHeader } from "@/_components/ui/common/SectionHeader";
+import { SectionHeader } from "@/components/ui/common/SectionHeader";
 
 interface SubscriptionPageClientProps {
     data: SubscriptionResponse;

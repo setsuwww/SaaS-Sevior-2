@@ -27,20 +27,27 @@ export function DashboardShell({ children }: DashboardShellProps) {
 
   useEffect(() => {
     let active = true;
-    getCurrentSession()
-      .then((res) => {
-        if (active && res.data) {
-          setSession(res.data);
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setSession(null);
-        }
-      });
+
+    const loadSession = () => {
+      getCurrentSession()
+        .then((res) => {
+          if (active && res.data) {
+            setSession(res.data);
+          }
+        })
+        .catch(() => {
+          if (active) {
+            setSession(null);
+          }
+        });
+    };
+
+    loadSession();
+    window.addEventListener("sevior:session-updated", loadSession);
 
     return () => {
       active = false;
+      window.removeEventListener("sevior:session-updated", loadSession);
     };
   }, []);
 
@@ -52,7 +59,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
   const effectiveRole = session?.role ?? inferRoleFromPath(pathname);
 
   return (
-    <div className="min-h-screen flex bg-ivory-200 dark:bg-charcoal-950 text-charcoal-900 dark:text-ivory-100">
+    <div className="min-h-screen flex bg-snow-100 dark:bg-espresso-950 text-espresso-900 dark:text-snow-100">
       <DashboardSidebar
         role={effectiveRole}
         agencyName={session?.agency_name}
@@ -61,7 +68,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
         onCloseMobile={() => setIsOpen(false)}
       />
 
-      <div className="flex-1 min-w-0 flex flex-col border-l border-charcoal-900/10 dark:border-charcoal-800">
+      <div className="flex-1 min-w-0 flex flex-col border-l border-espresso-900/10 dark:border-espresso-800">
         <DashboardHeader
           session={session}
           onOpenMobileSidebar={() => setIsOpen(true)}

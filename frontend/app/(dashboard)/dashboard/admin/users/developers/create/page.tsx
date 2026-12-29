@@ -2,7 +2,7 @@
 
 import { Code2 } from "lucide-react";
 
-import { SectionHeader } from "@/_components/ui/common/SectionHeader";
+import { SectionHeader } from "@/components/ui/common/SectionHeader";
 
 import { useDeveloperForm } from "../logic/useDeveloperForm";
 import { DeveloperCreateForm } from "./DeveloperCreateForm";

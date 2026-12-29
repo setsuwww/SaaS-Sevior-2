@@ -12,10 +12,10 @@ import toast from "react-hot-toast";
 import { resetPasswordSchema, ResetPasswordFormValues } from "@/_validators/auth.validators";
 import { authService } from "@/_lib/services/auth.service";
 
-import { Button } from "@/_components/ui/button";
-import { Input } from "@/_components/ui/input";
-import { Label } from "@/_components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/_components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 function ResetPasswordForm() {
     const router = useRouter();
@@ -40,12 +40,12 @@ function ResetPasswordForm() {
         return (
             <div className="text-center py-8">
                 <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-charcoal-900 dark:text-ivory-50 mb-2">Invalid Token</h3>
-                <p className="text-charcoal-500 dark:text-charcoal-400 mb-6">
+                <h3 className="text-xl font-bold text-espresso-900 dark:text-snow-50 mb-2">Invalid Token</h3>
+                <p className="text-espresso-500 dark:text-espresso-400 mb-6">
                     No reset token was found in the URL. Please request a new password reset link.
                 </p>
                 <Link href="/forgot-password">
-                    <Button className="bg-forest-600 hover:bg-forest-700">Request New Link</Button>
+                    <Button className="bg-brown-600 hover:bg-brown-700">Request New Link</Button>
                 </Link>
             </div>
         );
@@ -54,16 +54,16 @@ function ResetPasswordForm() {
     if (isSuccess) {
         return (
             <div className="flex flex-col items-center justify-center text-center space-y-4 py-4">
-                <div className="w-16 h-16 bg-forest-50 dark:bg-forest-900/20 text-forest-600 dark:text-forest-400 rounded-sm flex items-center justify-center mb-2">
+                <div className="w-16 h-16 bg-brown-50 dark:bg-brown-900/20 text-brown-600 dark:text-brown-400 rounded-sm flex items-center justify-center mb-2">
                     <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="text-lg font-semibold text-charcoal-900 dark:text-ivory-50">Password reset complete</h3>
-                <p className="text-charcoal-500 dark:text-charcoal-400 text-sm max-w-[300px]">
+                <h3 className="text-lg font-semibold text-espresso-900 dark:text-snow-50">Password reset complete</h3>
+                <p className="text-espresso-500 dark:text-espresso-400 text-sm max-w-[300px]">
                     Your password has been successfully reset. You can now log in with your new password.
                 </p>
                 <div className="pt-4">
                     <Link href="/login">
-                        <Button className="font-semibold bg-forest-600 hover:bg-forest-700 w-full">
+                        <Button className="font-semibold bg-brown-600 hover:bg-brown-700 w-full">
                             Log in
                         </Button>
                     </Link>
@@ -87,20 +87,20 @@ function ResetPasswordForm() {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             {/* New Password */}
             <div className="space-y-2">
-                <Label htmlFor="password" className="text-charcoal-700 dark:text-gray-300">New Password</Label>
+                <Label htmlFor="password" className="text-espresso-700 dark:text-gray-300">New Password</Label>
                 <div className="relative">
                     <Input
                         id="password"
                         type={showPassword ? "text" : "password"}
                         placeholder="••••••••"
                         disabled={isSubmitting}
-                        className={`pr-10 transition-colors ${errors.password ? "border-red-500 focus-visible:ring-red-500" : "focus-visible:ring-forest-600"}`}
+                        className={`pr-10 transition-colors ${errors.password ? "border-red-500 focus-visible:ring-red-500" : "focus-visible:ring-brown-600"}`}
                         {...register("password")}
                     />
                     <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-charcoal-400 hover:text-charcoal-600 dark:hover:text-gray-300 focus:outline-none focus:text-forest-600 transition-colors"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-espresso-400 hover:text-espresso-600 dark:hover:text-gray-300 focus:outline-none focus:text-brown-600 transition-colors"
                         disabled={isSubmitting}
                     >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -113,20 +113,20 @@ function ResetPasswordForm() {
 
             {/* Confirm Password */}
             <div className="space-y-2">
-                <Label htmlFor="confirmPassword" className="text-charcoal-700 dark:text-gray-300">Confirm Password</Label>
+                <Label htmlFor="confirmPassword" className="text-espresso-700 dark:text-gray-300">Confirm Password</Label>
                 <div className="relative">
                     <Input
                         id="confirmPassword"
                         type={showConfirmPassword ? "text" : "password"}
                         placeholder="••••••••"
                         disabled={isSubmitting}
-                        className={`pr-10 transition-colors ${errors.confirmPassword ? "border-red-500 focus-visible:ring-red-500" : "focus-visible:ring-forest-600"}`}
+                        className={`pr-10 transition-colors ${errors.confirmPassword ? "border-red-500 focus-visible:ring-red-500" : "focus-visible:ring-brown-600"}`}
                         {...register("confirmPassword")}
                     />
                     <button
                         type="button"
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-charcoal-400 hover:text-charcoal-600 dark:hover:text-gray-300 focus:outline-none focus:text-forest-600 transition-colors"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-espresso-400 hover:text-espresso-600 dark:hover:text-gray-300 focus:outline-none focus:text-brown-600 transition-colors"
                         disabled={isSubmitting}
                     >
                         {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -148,7 +148,7 @@ function ResetPasswordForm() {
             <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full h-11 text-base font-semibold bg-forest-600 hover:bg-forest-700 text-ivory-50 transition-all shadow-md shadow-teal-500/20"
+                className="w-full h-11 text-base font-semibold bg-brown-600 hover:bg-brown-700 text-snow-50 transition-all shadow-md shadow-teal-500/20"
             >
                 {isSubmitting ? (
                     <>
@@ -165,7 +165,7 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
     return (
-        <div className="min-h-screen flex items-center justify-center bg-ivory-200 dark:bg-charcoal-950 p-4 selection:bg-forest-600/30">
+        <div className="min-h-screen flex items-center justify-center bg-snow-200 dark:bg-espresso-950 p-4 selection:bg-brown-600/30">
             <div className="w-full max-w-md">
                 <div className="flex justify-center mb-8">
                     <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-sm sm:rounded-sm flex items-center justify-center overflow-hidden">
@@ -173,18 +173,18 @@ export default function ResetPasswordPage() {
                     </div>
                 </div>
 
-                <Card className="shadow-xl border-ivory-300/60 dark:border-charcoal-800">
+                <Card className="shadow-xl border-snow-300/60 dark:border-espresso-800">
                     <CardHeader className="text-center pb-6">
-                        <CardTitle className="text-2xl font-bold tracking-tight text-charcoal-900 dark:text-ivory-50">
+                        <CardTitle className="text-2xl font-bold tracking-tight text-espresso-900 dark:text-snow-50">
                             Set New Password
                         </CardTitle>
-                        <CardDescription className="text-charcoal-500">
+                        <CardDescription className="text-espresso-500">
                             Please create a strong password for your account
                         </CardDescription>
                     </CardHeader>
 
                     <CardContent>
-                        <Suspense fallback={<div className="flex justify-center py-8"><Loader2 className="w-8 h-8 animate-spin text-forest-500" /></div>}>
+                        <Suspense fallback={<div className="flex justify-center py-8"><Loader2 className="w-8 h-8 animate-spin text-brown-500" /></div>}>
                             <ResetPasswordForm />
                         </Suspense>
                     </CardContent>

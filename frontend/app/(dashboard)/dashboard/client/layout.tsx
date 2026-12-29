@@ -24,7 +24,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
     if (isLoading || !user) {
         return (
             <div className="min-h-screen flex items-center justify-center">
-                <div className="w-10 h-10 border-4 border-ivory-300 border-t-forest-600 rounded-full animate-spin" />
+                <div className="w-10 h-10 border-4 border-snow-300 border-t-brown-600 rounded-full animate-spin" />
             </div>
         );
     }

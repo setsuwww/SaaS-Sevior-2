@@ -39,7 +39,7 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-charcoal-950/60 backdrop-blur-[1px]",
+        "fixed inset-0 z-50 bg-espresso-950/60 backdrop-blur-[1px]",
         "data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
         "data-[state=open]:animate-in data-[state=open]:fade-in-0",
         className
@@ -76,8 +76,8 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "fixed top-[50%] left-[50%] z-50 grid w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-sm border border-ivory-400 bg-ivory-50 p-6 text-charcoal-900 shadow-lg duration-200 outline-none",
-          "dark:border-charcoal-700 dark:bg-charcoal-900 dark:text-ivory-100",
+          "fixed top-[50%] left-[50%] z-50 grid w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-sm border border-snow-400 bg-snow-50 p-6 text-espresso-900 shadow-lg duration-200 outline-none",
+          "dark:border-espresso-700 dark:bg-espresso-900 dark:text-snow-100",
           "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
           "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
           dialogSizeVariants[size],
@@ -89,7 +89,7 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            className="absolute top-4 right-4 rounded-xs p-1 text-charcoal-500 transition-colors hover:bg-ivory-200 hover:text-charcoal-900 focus:ring-2 focus:ring-forest-600 focus:outline-none disabled:pointer-events-none dark:text-charcoal-300 dark:hover:bg-charcoal-800 dark:hover:text-ivory-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+            className="absolute top-4 right-4 rounded-xs p-1 text-espresso-500 transition-colors hover:bg-snow-200 hover:text-espresso-900 focus:ring-2 focus:ring-brown-600 focus:outline-none disabled:pointer-events-none dark:text-espresso-300 dark:hover:bg-espresso-800 dark:hover:text-snow-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
           >
             <XIcon />
             <span className="sr-only">Close</span>
@@ -145,7 +145,7 @@ function DialogTitle({
     <DialogPrimitive.Title
       data-slot="dialog-title"
       className={cn(
-        "text-base leading-none font-semibold text-charcoal-900 dark:text-ivory-50",
+        "text-base leading-none font-semibold text-espresso-900 dark:text-snow-50",
         className
       )}
       {...props}
@@ -160,7 +160,7 @@ function DialogDescription({
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn("text-xs text-charcoal-500 dark:text-charcoal-300", className)}
+      className={cn("text-xs text-espresso-500 dark:text-espresso-300", className)}
       {...props}
     />
   );

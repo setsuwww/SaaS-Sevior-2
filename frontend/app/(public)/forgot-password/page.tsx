@@ -10,10 +10,10 @@ import Image from "next/image";
 import { forgotPasswordSchema, ForgotPasswordFormValues } from "@/_validators/auth.validators";
 import { authService } from "@/_lib/services/auth.service";
 
-import { Button } from "@/_components/ui/button";
-import { Input } from "@/_components/ui/input";
-import { Label } from "@/_components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/_components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function ForgotPasswordPage() {
     const [isSuccess, setIsSuccess] = useState(false);
@@ -40,12 +40,12 @@ export default function ForgotPasswordPage() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-ivory-200 dark:bg-charcoal-950 p-4 selection:bg-forest-600/30 relative">
+        <div className="min-h-screen flex items-center justify-center bg-snow-200 dark:bg-espresso-950 p-4 selection:bg-brown-600/30 relative">
             {/* Back Navigation */}
             <div className="absolute top-6 left-6 md:top-8 md:left-10">
                 <Link
                     href="/login"
-                    className="inline-flex items-center text-sm font-medium text-charcoal-500 dark:text-charcoal-400 hover:text-forest-600 dark:hover:text-forest-400 transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-600 rounded-sm p-1 -ml-1"
+                    className="inline-flex items-center text-sm font-medium text-espresso-500 dark:text-espresso-400 hover:text-brown-600 dark:hover:text-brown-400 transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-brown-600 rounded-sm p-1 -ml-1"
                 >
                     <ArrowLeft className="w-4 h-4 mr-2 transition-transform duration-300 group-hover:-translate-x-1" />
                     Back to login
@@ -59,12 +59,12 @@ export default function ForgotPasswordPage() {
                     </div>
                 </div>
 
-                <Card className="shadow-xl border-ivory-300/60 dark:border-charcoal-800">
+                <Card className="shadow-xl border-snow-300/60 dark:border-espresso-800">
                     <CardHeader className="text-center pb-6">
-                        <CardTitle className="text-2xl font-bold tracking-tight text-charcoal-900 dark:text-ivory-50">
+                        <CardTitle className="text-2xl font-bold tracking-tight text-espresso-900 dark:text-snow-50">
                             Reset Password
                         </CardTitle>
-                        <CardDescription className="text-charcoal-500">
+                        <CardDescription className="text-espresso-500">
                             Enter your email to receive a password reset link
                         </CardDescription>
                     </CardHeader>
@@ -72,11 +72,11 @@ export default function ForgotPasswordPage() {
                     <CardContent>
                         {isSuccess ? (
                             <div className="flex flex-col items-center justify-center text-center space-y-4 py-4">
-                                <div className="w-16 h-16 bg-forest-50 dark:bg-forest-900/20 text-forest-600 dark:text-forest-400 rounded-sm flex items-center justify-center mb-2">
+                                <div className="w-16 h-16 bg-brown-50 dark:bg-brown-900/20 text-brown-600 dark:text-brown-400 rounded-sm flex items-center justify-center mb-2">
                                     <MailCheck className="w-8 h-8" />
                                 </div>
-                                <h3 className="text-lg font-semibold text-charcoal-900 dark:text-ivory-50">Check your email</h3>
-                                <p className="text-charcoal-500 dark:text-charcoal-400 text-sm max-w-[300px]">
+                                <h3 className="text-lg font-semibold text-espresso-900 dark:text-snow-50">Check your email</h3>
+                                <p className="text-espresso-500 dark:text-espresso-400 text-sm max-w-[300px]">
                                     If an account exists for that email, we have sent a password reset link. Please check your inbox.
                                 </p>
                                 <div className="pt-4">
@@ -90,13 +90,13 @@ export default function ForgotPasswordPage() {
                         ) : (
                             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
                                 <div className="space-y-2">
-                                    <Label htmlFor="email" className="text-charcoal-700 dark:text-gray-300">Email</Label>
+                                    <Label htmlFor="email" className="text-espresso-700 dark:text-gray-300">Email</Label>
                                     <Input
                                         id="email"
                                         type="email"
                                         placeholder="name@example.com"
                                         disabled={isSubmitting}
-                                        className={`transition-colors ${errors.email ? "border-red-500 focus-visible:ring-red-500" : "focus-visible:ring-forest-600"}`}
+                                        className={`transition-colors ${errors.email ? "border-red-500 focus-visible:ring-red-500" : "focus-visible:ring-brown-600"}`}
                                         {...register("email")}
                                     />
                                     {errors.email && (
@@ -107,7 +107,7 @@ export default function ForgotPasswordPage() {
                                 <Button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="w-full h-11 text-base font-semibold bg-forest-600 hover:bg-forest-700 text-ivory-50 transition-all shadow-md shadow-teal-500/20"
+                                    className="w-full h-11 text-base font-semibold bg-brown-600 hover:bg-brown-700 text-snow-50 transition-all shadow-md shadow-teal-500/20"
                                 >
                                     {isSubmitting ? (
                                         <>

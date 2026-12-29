@@ -26,7 +26,10 @@ export interface SessionUser {
   full_name?: string;
   username?: string;
   email?: string;
+  avatar_url?: string | null;
   job_badge?: string;
+  github_username?: string | null;
+  activity_score?: number;
 }
 
 export interface PublicAgency {
@@ -83,6 +86,7 @@ const PROTECTED_PREFIXES: readonly string[] = [
   "/developer",
   "/client",
   "/dashboard",
+  "/settings",
 ];
 
 const PUBLIC_AUTH_PATHS: readonly string[] = ["/", "/login", "/register"];

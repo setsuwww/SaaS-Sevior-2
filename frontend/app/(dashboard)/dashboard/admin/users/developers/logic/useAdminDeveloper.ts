@@ -7,7 +7,7 @@ import { createDeveloper, deleteDeveloper, updateDeveloper } from "@/_lib/servic
 import { getErrorMessage } from "./adminDeveloperHelpers";
 import { Developer } from "@/_lib/services/admin-service/users/developer.server";
 
-import { customToast } from "@/_components/ui/sonner";
+import { customToast } from "@/components/ui/sonner";
 
 export type DeveloperForm = {
     full_name: string;

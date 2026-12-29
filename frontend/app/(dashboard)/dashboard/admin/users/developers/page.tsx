@@ -2,10 +2,10 @@ import { getDevelopers } from "@/_lib/services/admin-service/users/developer.ser
 
 import DevelopersPageClient from "./page-client";
 
-import { SectionHeader } from "@/_components/ui/common/SectionHeader";
+import { SectionHeader } from "@/components/ui/common/SectionHeader";
 import { Code2, Plus } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/_components/ui/button";
+import { Button } from "@/components/ui/button";
 
 export default async function DevelopersPage() {
   const developers = await getDevelopers();

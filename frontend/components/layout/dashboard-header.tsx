@@ -60,14 +60,14 @@ export function DashboardHeader({
   };
 
   return (
-    <header className="sticky top-0 z-30 h-16 px-4 sm:px-6 bg-ivory-50 dark:bg-charcoal-950 border-b border-charcoal-900/20 dark:border-charcoal-700 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 h-16 px-4 sm:px-6 bg-snow-50 dark:bg-espresso-950 border-b border-espresso-900/20 dark:border-espresso-700 flex items-center justify-between gap-4">
       {/* Left: Mobile Drawer Toggle + Dynamic Breadcrumb */}
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
           onClick={onOpenMobileSidebar}
           aria-label="Open navigation menu"
-          className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-sm border border-charcoal-900/20 dark:border-charcoal-700 bg-ivory-100 dark:bg-charcoal-900 text-charcoal-900 dark:text-ivory-100 hover:bg-ivory-200 dark:hover:bg-charcoal-800 shrink-0"
+          className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-sm border border-espresso-900/20 dark:border-espresso-700 bg-snow-100 dark:bg-espresso-900 text-espresso-900 dark:text-snow-100 hover:bg-snow-200 dark:hover:bg-espresso-800 shrink-0"
         >
           <Menu className="w-4 h-4" />
         </button>
@@ -76,14 +76,14 @@ export function DashboardHeader({
           aria-label="Breadcrumb"
           className="flex items-center gap-1.5 min-w-0 text-sm"
         >
-          <span className="hidden sm:inline text-xs font-semibold uppercase tracking-wider text-charcoal-500 dark:text-charcoal-400 whitespace-nowrap">
+          <span className="hidden sm:inline text-xs font-semibold uppercase tracking-wider text-espresso-500 dark:text-espresso-400 whitespace-nowrap">
             {breadcrumb.section}
           </span>
           <ChevronRight
-            className="hidden sm:inline w-3.5 h-3.5 text-charcoal-400 shrink-0"
+            className="hidden sm:inline w-3.5 h-3.5 text-espresso-400 shrink-0"
             aria-hidden="true"
           />
-          <h1 className="text-sm sm:text-base font-bold text-charcoal-900 dark:text-ivory-100 truncate">
+          <h1 className="text-sm sm:text-base font-bold text-espresso-900 dark:text-snow-100 truncate">
             {breadcrumb.title}
           </h1>
         </nav>
@@ -91,24 +91,24 @@ export function DashboardHeader({
 
       {/* Right: Account Summary + Logout */}
       <div className="flex items-center gap-3 shrink-0">
-        <div className="hidden md:flex items-center gap-2.5 pr-3 border-r border-charcoal-900/15 dark:border-charcoal-800">
+        <div className="hidden md:flex items-center gap-2.5 pr-3 border-r border-espresso-900/15 dark:border-espresso-800">
           <div
-            className="w-8 h-8 rounded-xs bg-forest-600 text-ivory-50 border border-forest-700 flex items-center justify-center text-xs font-mono font-bold shrink-0"
+            className="w-8 h-8 rounded-xs bg-brown-600 text-snow-50 border border-brown-700 flex items-center justify-center text-xs font-mono font-bold shrink-0"
             aria-hidden="true"
           >
             {getInitials(displayName)}
           </div>
           <div className="min-w-0 text-right leading-tight">
-            <p className="text-xs font-bold text-charcoal-900 dark:text-ivory-100 truncate max-w-[160px]">
+            <p className="text-xs font-bold text-espresso-900 dark:text-snow-100 truncate max-w-[160px]">
               {displayName}
             </p>
             {displayEmail && (
-              <p className="text-[11px] text-charcoal-500 dark:text-charcoal-400 truncate max-w-[160px]">
+              <p className="text-[11px] text-espresso-500 dark:text-espresso-400 truncate max-w-[160px]">
                 {displayEmail}
               </p>
             )}
           </div>
-          <span className="px-2 py-0.5 rounded-xs border border-forest-400 bg-forest-100 text-forest-800 dark:border-forest-700 dark:bg-forest-900/60 dark:text-forest-200 text-[10px] font-mono font-semibold whitespace-nowrap">
+          <span className="px-2 py-0.5 rounded-xs border border-brown-400 bg-brown-100 text-brown-800 dark:border-brown-700 dark:bg-brown-900/60 dark:text-brown-200 text-[10px] font-mono font-semibold whitespace-nowrap">
             {displayBadge}
           </span>
         </div>
@@ -118,9 +118,9 @@ export function DashboardHeader({
           onClick={handleLogout}
           disabled={loggingOut}
           data-testid="logout-button"
-          className="inline-flex items-center gap-1.5 h-9 px-3 rounded-sm border border-charcoal-900/25 bg-ivory-100 hover:bg-ivory-200 text-charcoal-900 dark:border-charcoal-700 dark:bg-charcoal-900 dark:hover:bg-charcoal-800 dark:text-ivory-100 text-xs font-semibold transition-colors disabled:opacity-60 whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 h-9 px-3 rounded-sm border border-espresso-900/25 bg-snow-100 hover:bg-snow-200 text-espresso-900 dark:border-espresso-700 dark:bg-espresso-900 dark:hover:bg-espresso-800 dark:text-snow-100 text-xs font-semibold transition-colors disabled:opacity-60 whitespace-nowrap"
         >
-          <LogOut className="w-3.5 h-3.5 text-forest-700 dark:text-forest-400" />
+          <LogOut className="w-3.5 h-3.5 text-brown-700 dark:text-brown-400" />
           <span>{loggingOut ? "Signing out..." : "Logout"}</span>
         </button>
       </div>

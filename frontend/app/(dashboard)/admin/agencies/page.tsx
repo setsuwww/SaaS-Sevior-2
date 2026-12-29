@@ -1,9 +1,9 @@
 "use client";
 
 import { Building2 } from "lucide-react";
-import { DashboardShell } from "@/_components/layout/DashboardShell";
-import { AgencyShowcaseGrid } from "@/_components/modules/public/AgencyShowcaseGrid";
-import { EmptyState } from "@/_components/shared/EmptyState";
+import { DashboardShell } from "@/components/layout/DashboardShell";
+import { AgencyShowcaseGrid } from "@/components/modules/public/AgencyShowcaseGrid";
+import { EmptyState } from "@/components/shared/EmptyState";
 
 export default function AdminAgenciesPage() {
   return (
@@ -14,7 +14,7 @@ export default function AdminAgenciesPage() {
     >
       {() => (
         <div className="space-y-6">
-          <div className="rounded-sm border border-charcoal-900/20 dark:border-charcoal-700 overflow-hidden bg-ivory-50 dark:bg-charcoal-900">
+          <div className="rounded-sm border border-espresso-900/20 dark:border-espresso-700 overflow-hidden bg-snow-50 dark:bg-espresso-900">
             <AgencyShowcaseGrid />
           </div>
           <EmptyState

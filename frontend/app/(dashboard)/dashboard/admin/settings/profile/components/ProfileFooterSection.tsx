@@ -6,7 +6,7 @@ import {
     Trash2,
 } from "lucide-react";
 
-import { Button } from "@/_components/ui/button";
+import { Button } from "@/components/ui/button";
 
 interface ProfileFooterProps {
     onChangePassword: () => void;
@@ -22,7 +22,7 @@ export default function ProfileFooterSection({
     loggingOut,
 }: ProfileFooterProps) {
     return (
-        <div className="mt-8 flex flex-wrap gap-3 border-t border-ivory-300 pt-6">
+        <div className="mt-8 flex flex-wrap gap-3 border-t border-snow-300 pt-6">
             <Button
                 type="button"
                 onClick={onChangePassword}

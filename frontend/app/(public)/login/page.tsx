@@ -13,11 +13,11 @@ import { authService } from "@/_lib/services/auth.service";
 import { loginAccount } from "@/_lib/auth/apiClient";
 import { useAuth } from "@/_providers/AuthProvider";
 
-import { Button } from "@/_components/ui/button";
-import { Input } from "@/_components/ui/input";
-import { Label } from "@/_components/ui/label";
-import { Checkbox } from "@/_components/ui/checkbox";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/_components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 import { getDashboardPath } from "@/_lib/helpers/dashboard-redirect";
 
@@ -79,27 +79,27 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-ivory-200 dark:bg-charcoal-950 p-4 sm:p-6 selection:bg-forest-600/20">
+    <div className="min-h-screen flex items-center justify-center bg-snow-200 dark:bg-espresso-950 p-4 sm:p-6 selection:bg-brown-600/20">
       <div className="w-full max-w-md space-y-6">
         <div className="flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex items-center text-sm font-medium text-charcoal-600 hover:text-forest-600 dark:text-charcoal-300 dark:hover:text-forest-300 transition-colors"
+            className="inline-flex items-center text-sm font-medium text-espresso-600 hover:text-brown-600 dark:text-espresso-300 dark:hover:text-brown-300 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Home
           </Link>
-          <span className="text-lg font-extrabold tracking-tight text-charcoal-900 dark:text-ivory-100">
-            Sevior<span className="text-forest-600">.</span>
+          <span className="text-lg font-extrabold tracking-tight text-espresso-900 dark:text-snow-100">
+            Sevior<span className="text-brown-600">.</span>
           </span>
         </div>
 
-        <Card className="rounded-sm bg-ivory-50 dark:bg-charcoal-900 border border-ivory-400 dark:border-charcoal-700 shadow-none">
-          <CardHeader className="text-center pb-5 border-b border-ivory-300 dark:border-charcoal-800">
-            <CardTitle className="text-2xl font-bold tracking-tight text-charcoal-900 dark:text-ivory-100">
+        <Card className="rounded-sm bg-snow-50 dark:bg-espresso-900 border border-snow-400 dark:border-espresso-700 shadow-none">
+          <CardHeader className="text-center pb-5 border-b border-snow-300 dark:border-espresso-800">
+            <CardTitle className="text-2xl font-bold tracking-tight text-espresso-900 dark:text-snow-100">
               Sign in to Sevior
             </CardTitle>
-            <CardDescription className="text-charcoal-500 dark:text-charcoal-400">
+            <CardDescription className="text-espresso-500 dark:text-espresso-400">
               Access your isolated agency workspace
             </CardDescription>
           </CardHeader>
@@ -108,7 +108,7 @@ export default function LoginPage() {
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
               {/* Email */}
               <div className="space-y-1.5">
-                <Label htmlFor="email" className="text-charcoal-800 dark:text-ivory-200">
+                <Label htmlFor="email" className="text-espresso-800 dark:text-snow-200">
                   Email
                 </Label>
                 <Input
@@ -116,10 +116,10 @@ export default function LoginPage() {
                   type="email"
                   placeholder="name@agency.com"
                   disabled={isSubmitting}
-                  className={`rounded-sm bg-ivory-100 dark:bg-charcoal-950 border-ivory-400 dark:border-charcoal-700 text-charcoal-900 dark:text-ivory-100 ${
+                  className={`rounded-sm bg-snow-100 dark:bg-espresso-950 border-snow-400 dark:border-espresso-700 text-espresso-900 dark:text-snow-100 ${
                     errors.email
                       ? "border-destructive focus-visible:ring-destructive"
-                      : "focus-visible:ring-forest-600"
+                      : "focus-visible:ring-brown-600"
                   }`}
                   {...register("email")}
                 />
@@ -131,12 +131,12 @@ export default function LoginPage() {
               {/* Password */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="password" className="text-charcoal-800 dark:text-ivory-200">
+                  <Label htmlFor="password" className="text-espresso-800 dark:text-snow-200">
                     Password
                   </Label>
                   <Link
                     href="/forgot-password"
-                    className="text-xs font-medium text-forest-700 hover:text-forest-600 dark:text-forest-400 dark:hover:text-forest-300 transition-colors"
+                    className="text-xs font-medium text-brown-700 hover:text-brown-600 dark:text-brown-400 dark:hover:text-brown-300 transition-colors"
                   >
                     Forgot password?
                   </Link>
@@ -147,10 +147,10 @@ export default function LoginPage() {
                     type={showPassword ? "text" : "password"}
                     placeholder="••••••••"
                     disabled={isSubmitting}
-                    className={`pr-10 rounded-sm bg-ivory-100 dark:bg-charcoal-950 border-ivory-400 dark:border-charcoal-700 text-charcoal-900 dark:text-ivory-100 ${
+                    className={`pr-10 rounded-sm bg-snow-100 dark:bg-espresso-950 border-snow-400 dark:border-espresso-700 text-espresso-900 dark:text-snow-100 ${
                       errors.password
                         ? "border-destructive focus-visible:ring-destructive"
-                        : "focus-visible:ring-forest-600"
+                        : "focus-visible:ring-brown-600"
                     }`}
                     {...register("password")}
                   />
@@ -158,7 +158,7 @@ export default function LoginPage() {
                     type="button"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-charcoal-500 hover:text-charcoal-800 dark:hover:text-ivory-200 focus:outline-none transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-espresso-500 hover:text-espresso-800 dark:hover:text-snow-200 focus:outline-none transition-colors"
                     disabled={isSubmitting}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -176,11 +176,11 @@ export default function LoginPage() {
                   disabled={isSubmitting}
                   checked={rememberMe}
                   onCheckedChange={(checked) => setValue("rememberMe", !!checked)}
-                  className="rounded-xs border-ivory-500 data-[state=checked]:bg-forest-600 data-[state=checked]:border-forest-600"
+                  className="rounded-xs border-snow-500 data-[state=checked]:bg-brown-600 data-[state=checked]:border-brown-600"
                 />
                 <Label
                   htmlFor="rememberMe"
-                  className="text-sm font-medium text-charcoal-600 dark:text-charcoal-300 cursor-pointer"
+                  className="text-sm font-medium text-espresso-600 dark:text-espresso-300 cursor-pointer"
                 >
                   Keep me signed in
                 </Label>
@@ -198,7 +198,7 @@ export default function LoginPage() {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full h-11 rounded-sm text-sm font-semibold bg-forest-600 border border-forest-700 hover:bg-forest-700 text-ivory-50 transition-colors"
+                className="w-full h-11 rounded-sm text-sm font-semibold bg-brown-600 border border-brown-700 hover:bg-brown-700 text-snow-50 transition-colors"
               >
                 {isSubmitting ? (
                   <>
@@ -211,11 +211,11 @@ export default function LoginPage() {
               </Button>
             </form>
 
-            <div className="mt-6 pt-5 border-t border-ivory-300 dark:border-charcoal-800 text-center text-sm text-charcoal-600 dark:text-charcoal-400">
+            <div className="mt-6 pt-5 border-t border-snow-300 dark:border-espresso-800 text-center text-sm text-espresso-600 dark:text-espresso-400">
               Don&apos;t have an account?{" "}
               <Link
                 href="/register"
-                className="font-semibold text-forest-700 dark:text-forest-400 hover:underline"
+                className="font-semibold text-brown-700 dark:text-brown-400 hover:underline"
               >
                 Register
               </Link>

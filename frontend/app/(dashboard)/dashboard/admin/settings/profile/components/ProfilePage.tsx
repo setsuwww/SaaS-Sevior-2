@@ -49,15 +49,15 @@ export function AdminProfilePage() {
 
     if (!profile) {
         return (
-            <div className="flex min-h-screen items-center justify-center bg-ivory-200">
+            <div className="flex min-h-screen items-center justify-center bg-snow-200">
                 <div className="text-center">
                     <XCircle className="mx-auto mb-4 h-16 w-16 text-red-500" />
 
-                    <h2 className="text-2xl font-semibold text-charcoal-700">
+                    <h2 className="text-2xl font-semibold text-espresso-700">
                         Profile Not Found
                     </h2>
 
-                    <p className="mt-2 text-charcoal-500">
+                    <p className="mt-2 text-espresso-500">
                         Unable to load profile information.
                     </p>
                 </div>
@@ -97,7 +97,7 @@ export function AdminProfilePage() {
 
 
             <div className="mx-auto">
-                <div className="overflow-hidden rounded-sm border border-ivory-300 bg-ivory-50 shadow-sm">
+                <div className="overflow-hidden rounded-sm border border-snow-300 bg-snow-50 shadow-sm">
 
                     {/* User */}
                     <UserSection profile={profile} userImagePreview={userImagePreview}

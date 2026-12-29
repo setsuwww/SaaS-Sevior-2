@@ -149,14 +149,14 @@ function sanitizeGithubHandle(raw?: string | null): string | null {
 
 function getJobBadgeVariant(
   badge: string
-): "forest" | "secondary" | "outline" {
+): "brown" | "secondary" | "outline" {
   switch (badge) {
     case "Software Engineering":
-      return "forest";
+      return "brown";
     case "Frontend Specialist":
       return "secondary";
     case "Backend Engineer":
-      return "forest";
+      return "brown";
     case "UI/UX Designer":
       return "outline";
     default:
@@ -175,14 +175,14 @@ function DeveloperAvatar({ developer }: { developer: DeveloperRecord }) {
         alt={developer.full_name}
         referrerPolicy="no-referrer"
         onError={() => setImgError(true)}
-        className="size-9 shrink-0 rounded-sm border border-ivory-400 object-cover dark:border-charcoal-700"
+        className="size-9 shrink-0 rounded-sm border border-snow-400 object-cover dark:border-espresso-700"
       />
     );
   }
 
   return (
     <div
-      className="flex size-9 shrink-0 items-center justify-center rounded-sm border border-forest-300 bg-forest-100 font-mono text-xs font-bold text-forest-800 dark:border-forest-700 dark:bg-forest-900/60 dark:text-forest-200"
+      className="flex size-9 shrink-0 items-center justify-center rounded-sm border border-brown-300 bg-brown-100 font-mono text-xs font-bold text-brown-800 dark:border-brown-700 dark:bg-brown-900/60 dark:text-brown-200"
       aria-hidden="true"
     >
       {getInitials(developer.full_name, developer.username)}
@@ -606,13 +606,13 @@ export function DeveloperTable() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-sm border border-ivory-400 bg-ivory-50 p-4 dark:border-charcoal-700 dark:bg-charcoal-900">
+      <div className="rounded-sm border border-snow-400 bg-snow-50 p-4 dark:border-espresso-700 dark:bg-espresso-900">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
             <div className="space-y-1.5 sm:col-span-2 lg:col-span-5">
               <Label htmlFor="developer-search">Search</Label>
               <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-charcoal-400" />
+                <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-espresso-400" />
                 <Input
                   id="developer-search"
                   placeholder="Name, username, email, or GitHub..."
@@ -703,9 +703,9 @@ export function DeveloperTable() {
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-ivory-300 pt-3 text-xs text-charcoal-600 dark:border-charcoal-800 dark:text-charcoal-300">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-snow-300 pt-3 text-xs text-espresso-600 dark:border-espresso-800 dark:text-espresso-300">
           <div className="flex items-center gap-2">
-            <Users className="size-3.5 text-forest-600 dark:text-forest-400" />
+            <Users className="size-3.5 text-brown-600 dark:text-brown-400" />
             <span className="font-mono font-medium">
               {meta.total_items} developer{meta.total_items === 1 ? "" : "s"}
             </span>
@@ -757,7 +757,7 @@ export function DeveloperTable() {
         </div>
       )}
 
-      <div className="overflow-hidden rounded-sm border border-ivory-400 bg-ivory-50 dark:border-charcoal-700 dark:bg-charcoal-900">
+      <div className="overflow-hidden rounded-sm border border-snow-400 bg-snow-50 dark:border-espresso-700 dark:bg-espresso-900">
         <Table>
           <TableHeader>
             <TableRow>
@@ -776,27 +776,27 @@ export function DeveloperTable() {
                 <TableRow key={`skeleton-${idx}`}>
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      <div className="size-9 animate-pulse rounded-sm bg-ivory-200 dark:bg-charcoal-800" />
+                      <div className="size-9 animate-pulse rounded-sm bg-snow-200 dark:bg-espresso-800" />
                       <div className="space-y-1.5">
-                        <div className="h-3.5 w-28 animate-pulse rounded-xs bg-ivory-200 dark:bg-charcoal-800" />
-                        <div className="h-3 w-20 animate-pulse rounded-xs bg-ivory-200 dark:bg-charcoal-800" />
+                        <div className="h-3.5 w-28 animate-pulse rounded-xs bg-snow-200 dark:bg-espresso-800" />
+                        <div className="h-3 w-20 animate-pulse rounded-xs bg-snow-200 dark:bg-espresso-800" />
                       </div>
                     </div>
                   </TableCell>
                   <TableCell>
-                    <div className="h-3.5 w-36 animate-pulse rounded-xs bg-ivory-200 dark:bg-charcoal-800" />
+                    <div className="h-3.5 w-36 animate-pulse rounded-xs bg-snow-200 dark:bg-espresso-800" />
                   </TableCell>
                   <TableCell>
-                    <div className="h-5 w-28 animate-pulse rounded-xs bg-ivory-200 dark:bg-charcoal-800" />
+                    <div className="h-5 w-28 animate-pulse rounded-xs bg-snow-200 dark:bg-espresso-800" />
                   </TableCell>
                   <TableCell>
-                    <div className="h-3.5 w-20 animate-pulse rounded-xs bg-ivory-200 dark:bg-charcoal-800" />
+                    <div className="h-3.5 w-20 animate-pulse rounded-xs bg-snow-200 dark:bg-espresso-800" />
                   </TableCell>
                   <TableCell>
-                    <div className="h-5 w-16 animate-pulse rounded-xs bg-ivory-200 dark:bg-charcoal-800" />
+                    <div className="h-5 w-16 animate-pulse rounded-xs bg-snow-200 dark:bg-espresso-800" />
                   </TableCell>
                   <TableCell className="text-right">
-                    <div className="ml-auto h-7 w-16 animate-pulse rounded-xs bg-ivory-200 dark:bg-charcoal-800" />
+                    <div className="ml-auto h-7 w-16 animate-pulse rounded-xs bg-snow-200 dark:bg-espresso-800" />
                   </TableCell>
                 </TableRow>
               ))
@@ -804,16 +804,16 @@ export function DeveloperTable() {
               <TableRow>
                 <TableCell colSpan={6} className="py-12">
                   <div className="mx-auto flex max-w-sm flex-col items-center gap-3 text-center">
-                    <div className="flex size-10 items-center justify-center rounded-sm border border-ivory-400 bg-ivory-100 text-charcoal-500 dark:border-charcoal-700 dark:bg-charcoal-800 dark:text-ivory-200">
+                    <div className="flex size-10 items-center justify-center rounded-sm border border-snow-400 bg-snow-100 text-espresso-500 dark:border-espresso-700 dark:bg-espresso-800 dark:text-snow-200">
                       <Users className="size-5" />
                     </div>
                     <div className="space-y-1">
-                      <p className="text-sm font-semibold text-charcoal-900 dark:text-ivory-50">
+                      <p className="text-sm font-semibold text-espresso-900 dark:text-snow-50">
                         {hasActiveFilters
                           ? "No matching developers"
                           : "No developers yet"}
                       </p>
-                      <p className="text-xs text-charcoal-500 dark:text-charcoal-300">
+                      <p className="text-xs text-espresso-500 dark:text-espresso-300">
                         {hasActiveFilters
                           ? "Adjust your search keyword or job badge filter to view more results."
                           : "Add your first developer account to start assigning projects and tracking activity."}
@@ -853,17 +853,17 @@ export function DeveloperTable() {
                       <div className="flex items-center gap-3">
                         <DeveloperAvatar developer={developer} />
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold text-charcoal-900 dark:text-ivory-50">
+                          <p className="truncate text-sm font-semibold text-espresso-900 dark:text-snow-50">
                             {developer.full_name}
                           </p>
-                          <p className="truncate font-mono text-xs text-charcoal-500 dark:text-charcoal-300">
+                          <p className="truncate font-mono text-xs text-espresso-500 dark:text-espresso-300">
                             @{developer.username}
                           </p>
                         </div>
                       </div>
                     </TableCell>
 
-                    <TableCell className="text-sm text-charcoal-700 dark:text-ivory-200">
+                    <TableCell className="text-sm text-espresso-700 dark:text-snow-200">
                       {developer.email}
                     </TableCell>
 
@@ -879,13 +879,13 @@ export function DeveloperTable() {
                           href={`https://github.com/${githubHandle}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-forest-700 hover:underline dark:text-forest-300"
+                          className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-brown-700 hover:underline dark:text-brown-300"
                         >
                           <Github className="size-3.5" />
                           @{githubHandle}
                         </a>
                       ) : (
-                        <span className="font-mono text-xs text-charcoal-400">
+                        <span className="font-mono text-xs text-espresso-400">
                           —
                         </span>
                       )}
@@ -895,10 +895,10 @@ export function DeveloperTable() {
                       <Badge
                         variant={
                           developer.activity_score >= 100
-                            ? "forest"
+                            ? "brown"
                             : "secondary"
                         }
-                        className="font-mono"
+                        className="font-mono tabular-nums"
                       >
                         <Activity className="size-3" />
                         {developer.activity_score}
@@ -937,8 +937,8 @@ export function DeveloperTable() {
           </TableBody>
         </Table>
 
-        <div className="flex flex-col gap-3 border-t border-ivory-300 bg-ivory-100/60 px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:border-charcoal-800 dark:bg-charcoal-800/40">
-          <div className="flex flex-wrap items-center gap-3 text-xs text-charcoal-600 dark:text-charcoal-300">
+        <div className="flex flex-col gap-3 border-t border-snow-300 bg-snow-100/60 px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:border-espresso-800 dark:bg-espresso-800/40">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-espresso-600 dark:text-espresso-300">
             <span className="font-mono">
               Showing {startItem}–{endItem} of {meta.total_items}
             </span>
@@ -970,7 +970,7 @@ export function DeveloperTable() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs text-charcoal-600 dark:text-charcoal-300">
+            <span className="font-mono text-xs text-espresso-600 dark:text-espresso-300">
               Page {meta.page} of {totalPages}
             </span>
 
@@ -1018,7 +1018,7 @@ export function DeveloperTable() {
             <AlertDialogTitle>Delete Developer</AlertDialogTitle>
             <AlertDialogDescription>
               Are you sure you want to remove{" "}
-              <span className="font-semibold text-charcoal-900 dark:text-ivory-100">
+              <span className="font-semibold text-espresso-900 dark:text-snow-100">
                 {deletingDeveloper?.full_name}
               </span>{" "}
               (@{deletingDeveloper?.username}) from your agency? This action

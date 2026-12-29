@@ -1,8 +1,8 @@
 "use client";
 
 import { Building2 } from "lucide-react";
-import { DashboardShell } from "@/_components/layout/DashboardShell";
-import { EmptyState } from "@/_components/shared/EmptyState";
+import { DashboardShell } from "@/components/layout/DashboardShell";
+import { EmptyState } from "@/components/shared/EmptyState";
 
 export default function OwnerClientsPage() {
   return (

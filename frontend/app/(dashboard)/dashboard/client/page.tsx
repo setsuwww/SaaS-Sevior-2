@@ -2,7 +2,7 @@
 
 import { FolderKanban, Store, Send, ShieldCheck, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/_components/ui/button";
+import { Button } from "@/components/ui/button";
 import { useAuth } from "@/_providers/AuthProvider";
 
 export default function ClientDashboard() {
@@ -10,23 +10,23 @@ export default function ClientDashboard() {
 
     if (isLoading) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-ivory-200/50">
-                <div className="h-8 w-8 animate-spin rounded-full border-4 border-ivory-300 border-t-forest-600" />
+            <div className="min-h-screen flex items-center justify-center bg-snow-200/50">
+                <div className="h-8 w-8 animate-spin rounded-full border-4 border-snow-300 border-t-brown-600" />
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-ivory-200/50 p-4 sm:p-6 lg:p-8">
+        <div className="min-h-screen bg-snow-200/50 p-4 sm:p-6 lg:p-8">
             <div className="max-w-[1400px] mx-auto">
 
                 {/* Header */}
                 <div className="mb-8">
-                    <h1 className="text-3xl font-black text-charcoal-900 tracking-tight mb-2">
+                    <h1 className="text-3xl font-black text-espresso-900 tracking-tight mb-2">
                         Welcome Back, {user?.FullName || "User"}!
                     </h1>
 
-                    <p className="text-charcoal-500">
+                    <p className="text-espresso-500">
                         Here's what's happening with your projects today.
                     </p>
                 </div>
@@ -34,28 +34,28 @@ export default function ClientDashboard() {
                 {/* Stats */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
 
-                    <div className="bg-ivory-50 p-6 rounded-sm border border-ivory-400 shadow-xs flex items-center justify-between">
+                    <div className="bg-snow-50 p-6 rounded-sm border border-snow-400 shadow-xs flex items-center justify-between">
                         <div>
-                            <p className="text-sm font-bold text-charcoal-500 uppercase tracking-wider mb-1">
+                            <p className="text-sm font-bold text-espresso-500 uppercase tracking-wider mb-1">
                                 Active Projects
                             </p>
-                            <p className="text-3xl font-black text-charcoal-900">
+                            <p className="text-3xl font-black text-espresso-900">
                                 4
                             </p>
                         </div>
 
-                        <div className="w-12 h-12 bg-forest-50 rounded-sm flex items-center justify-center border border-forest-100">
-                            <FolderKanban className="w-6 h-6 text-forest-600" />
+                        <div className="w-12 h-12 bg-brown-50 rounded-sm flex items-center justify-center border border-brown-100">
+                            <FolderKanban className="w-6 h-6 text-brown-600" />
                         </div>
                     </div>
 
-                    <div className="bg-ivory-50 p-6 rounded-sm border border-ivory-400 shadow-xs flex items-center justify-between">
+                    <div className="bg-snow-50 p-6 rounded-sm border border-snow-400 shadow-xs flex items-center justify-between">
                         <div>
-                            <p className="text-sm font-bold text-charcoal-500 uppercase tracking-wider mb-1">
+                            <p className="text-sm font-bold text-espresso-500 uppercase tracking-wider mb-1">
                                 Pending Requests
                             </p>
 
-                            <p className="text-3xl font-black text-charcoal-900">
+                            <p className="text-3xl font-black text-espresso-900">
                                 1
                             </p>
                         </div>
@@ -65,13 +65,13 @@ export default function ClientDashboard() {
                         </div>
                     </div>
 
-                    <div className="bg-ivory-50 p-6 rounded-sm border border-ivory-400 shadow-xs flex items-center justify-between">
+                    <div className="bg-snow-50 p-6 rounded-sm border border-snow-400 shadow-xs flex items-center justify-between">
                         <div>
-                            <p className="text-sm font-bold text-charcoal-500 uppercase tracking-wider mb-1">
+                            <p className="text-sm font-bold text-espresso-500 uppercase tracking-wider mb-1">
                                 Total Spent
                             </p>
 
-                            <p className="text-3xl font-black text-charcoal-900">
+                            <p className="text-3xl font-black text-espresso-900">
                                 $24.5k
                             </p>
                         </div>
@@ -87,7 +87,7 @@ export default function ClientDashboard() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
                     {/* Next Action */}
-                    <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-sm p-8 lg:p-10 text-ivory-50 relative overflow-hidden shadow-md">
+                    <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-sm p-8 lg:p-10 text-snow-50 relative overflow-hidden shadow-md">
 
                         <div className="absolute -top-4 -right-10 p-12 opacity-5">
                             <Store className="w-64 h-64" />
@@ -104,7 +104,7 @@ export default function ClientDashboard() {
                             </p>
 
                             <Link href="/dashboard/client/agencies">
-                                <Button className="bg-forest-600 hover:bg-forest-600 text-ivory-50 h-12 px-8 rounded-sm font-bold shadow-sm text-base">
+                                <Button className="bg-brown-600 hover:bg-brown-600 text-snow-50 h-12 px-8 rounded-sm font-bold shadow-sm text-base">
                                     Browse Marketplace
                                     <ArrowRight className="w-5 h-5 ml-2" />
                                 </Button>
@@ -113,9 +113,9 @@ export default function ClientDashboard() {
                     </div>
 
                     {/* Quick Actions */}
-                    <div className="bg-ivory-50 rounded-sm border border-ivory-300 shadow-sm p-6 lg:p-8">
+                    <div className="bg-snow-50 rounded-sm border border-snow-300 shadow-sm p-6 lg:p-8">
 
-                        <h2 className="text-xl font-bold text-charcoal-900 mb-6">
+                        <h2 className="text-xl font-bold text-espresso-900 mb-6">
                             Quick Actions
                         </h2>
 
@@ -123,44 +123,44 @@ export default function ClientDashboard() {
 
                             <Link
                                 href="/dashboard/client/requests"
-                                className="flex items-center p-4 bg-ivory-200 rounded-sm border border-ivory-300 hover:border-ivory-300 hover:bg-ivory-100/50 transition-colors group"
+                                className="flex items-center p-4 bg-snow-200 rounded-sm border border-snow-300 hover:border-snow-300 hover:bg-snow-100/50 transition-colors group"
                             >
-                                <div className="w-10 h-10 bg-ivory-50 rounded-sm shadow-sm flex items-center justify-center mr-4 text-charcoal-500 group-hover:text-forest-600 transition-colors">
+                                <div className="w-10 h-10 bg-snow-50 rounded-sm shadow-sm flex items-center justify-center mr-4 text-espresso-500 group-hover:text-brown-600 transition-colors">
                                     <Send className="w-5 h-5" />
                                 </div>
 
                                 <div className="flex-1">
-                                    <h3 className="text-base font-bold text-charcoal-900">
+                                    <h3 className="text-base font-bold text-espresso-900">
                                         Check Request Status
                                     </h3>
 
-                                    <p className="text-sm text-charcoal-500">
+                                    <p className="text-sm text-espresso-500">
                                         You have 1 pending proposal
                                     </p>
                                 </div>
 
-                                <ArrowRight className="w-5 h-5 text-charcoal-400 group-hover:text-charcoal-600" />
+                                <ArrowRight className="w-5 h-5 text-espresso-400 group-hover:text-espresso-600" />
                             </Link>
 
                             <Link
                                 href="/dashboard/client/invoices"
-                                className="flex items-center p-4 bg-ivory-200 rounded-sm border border-ivory-300 hover:border-ivory-300 hover:bg-ivory-100/50 transition-colors group"
+                                className="flex items-center p-4 bg-snow-200 rounded-sm border border-snow-300 hover:border-snow-300 hover:bg-snow-100/50 transition-colors group"
                             >
-                                <div className="w-10 h-10 bg-ivory-50 rounded-sm shadow-sm flex items-center justify-center mr-4 text-charcoal-500 group-hover:text-forest-600 transition-colors">
+                                <div className="w-10 h-10 bg-snow-50 rounded-sm shadow-sm flex items-center justify-center mr-4 text-espresso-500 group-hover:text-brown-600 transition-colors">
                                     <FolderKanban className="w-5 h-5" />
                                 </div>
 
                                 <div className="flex-1">
-                                    <h3 className="text-base font-bold text-charcoal-900">
+                                    <h3 className="text-base font-bold text-espresso-900">
                                         Review Invoices
                                     </h3>
 
-                                    <p className="text-sm text-charcoal-500">
+                                    <p className="text-sm text-espresso-500">
                                         1 invoice due next week
                                     </p>
                                 </div>
 
-                                <ArrowRight className="w-5 h-5 text-charcoal-400 group-hover:text-charcoal-600" />
+                                <ArrowRight className="w-5 h-5 text-espresso-400 group-hover:text-espresso-600" />
                             </Link>
 
                         </div>

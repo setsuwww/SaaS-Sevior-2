@@ -1,4 +1,4 @@
-import { Table } from "@/_components/ui/table";
+import { Table } from "@/components/ui/table";
 
 import { DevelopersTableHeader } from "./DevelopersTableHeader";
 import { DevelopersTableBody } from "./DevelopersTableBody";

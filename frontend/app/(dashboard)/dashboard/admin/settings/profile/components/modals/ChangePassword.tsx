@@ -9,11 +9,11 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from "@/_components/ui/dialog";
+} from "@/components/ui/dialog";
 
-import { Input } from "@/_components/ui/input";
-import { Label } from "@/_components/ui/label";
-import { Button } from "@/_components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 
 import {
     FieldErrors,
@@ -39,8 +39,8 @@ export function ChangePasswordDialog({ open, onClose, register, errors, onSubmit
         >
             <DialogContent>
                 <DialogHeader>
-                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-sm bg-forest-50">
-                        <LockKeyhole className="h-5 w-5 text-forest-600" />
+                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-sm bg-brown-50">
+                        <LockKeyhole className="h-5 w-5 text-brown-600" />
                     </div>
 
                     <DialogTitle>
@@ -177,7 +177,7 @@ export function ChangePasswordDialog({ open, onClose, register, errors, onSubmit
                         <Button
                             type="submit"
                             disabled={submitting}
-                            className="bg-forest-600 hover:bg-forest-700"
+                            className="bg-brown-600 hover:bg-brown-700"
                         >
                             {submitting
                                 ? "Changing..."

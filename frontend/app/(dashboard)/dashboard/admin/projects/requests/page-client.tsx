@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Folders} from "lucide-react";
 
-import { SectionHeader } from "@/_components/ui/common/SectionHeader";
+import { SectionHeader } from "@/components/ui/common/SectionHeader";
 
 import type { ProjectRequest } from "@/types/project";
 import { ProjectRequestTable } from "./components/ProjectRequestTable";
@@ -42,7 +42,7 @@ export default function ProjectRequestView({ requests }: ProjectRequestViewProps
 
             {/* Content */}
             {view === "table" ? (
-                <div className="overflow-hidden rounded-sm border border-ivory-300 bg-ivory-50">
+                <div className="overflow-hidden rounded-sm border border-snow-300 bg-snow-50">
                     <ProjectRequestTable
                         requests={requests}
                         handleOpenDetail={handleOpenDetail}
@@ -50,7 +50,7 @@ export default function ProjectRequestView({ requests }: ProjectRequestViewProps
                     />
                 </div>
             ) : (
-                <div className="overflow-hidden rounded-sm border border-ivory-300 bg-ivory-50">
+                <div className="overflow-hidden rounded-sm border border-snow-300 bg-snow-50">
                     <ProjectsRequestGrid requests={requests} />
                 </div>
             )}

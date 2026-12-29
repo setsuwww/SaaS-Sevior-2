@@ -1,11 +1,11 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/_components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-import { Button } from "@/_components/ui/button";
-import { ButtonGroup } from "@/_components/ui/button-group";
+import { Button } from "@/components/ui/button";
+import { ButtonGroup } from "@/components/ui/button-group";
 
 import { CircleCheck, CircleX, Eye, ChevronDown } from "lucide-react";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/_components/ui/dropdown-menu";
-import { TableBody, TableCell, TableRow } from "@/_components/ui/table";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { TableBody, TableCell, TableRow } from "@/components/ui/table";
 
 import { formatDate } from "@/_lib/helpers/date-formatter";
 

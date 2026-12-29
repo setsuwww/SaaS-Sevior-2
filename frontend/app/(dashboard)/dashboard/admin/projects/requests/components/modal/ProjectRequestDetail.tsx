@@ -1,7 +1,7 @@
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/_components/ui/dialog";
-import { Avatar, AvatarFallback, AvatarImage } from "@/_components/ui/avatar";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-import { Badge } from "@/_components/ui/badge";
+import { Badge } from "@/components/ui/badge";
 
 import { ProjectRequest } from "@/types/project";
 import { Calendar, DollarSign, FolderArchive, Paperclip, TagIcon } from "lucide-react";
@@ -99,7 +99,7 @@ export function ProjectRequestDetail({
                                     alt={request.clientName}
                                 />
 
-                                <AvatarFallback className="text-lg bg-forest-600 text-ivory-50">
+                                <AvatarFallback className="text-lg bg-brown-600 text-snow-50">
                                     {clientInitial}
                                 </AvatarFallback>
                             </Avatar>
@@ -143,8 +143,8 @@ export function ProjectRequestDetail({
 
                         <div className="space-y-5 rounded-sm border p-5">
                             <div className="flex items-center gap-2">
-                                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-forest-700 shadow-sm">
-                                    <FolderArchive className="h-4 w-4 text-ivory-50" />
+                                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-brown-700 shadow-sm">
+                                    <FolderArchive className="h-4 w-4 text-snow-50" />
                                 </div>
 
                                 <h2 className="text-lg font-semibold flex items-center">

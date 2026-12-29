@@ -12,7 +12,7 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
     >
       <table
         data-slot="table"
-        className={cn("w-full caption-bottom text-sm text-charcoal-900 dark:text-ivory-100", className)}
+        className={cn("w-full caption-bottom text-sm text-espresso-900 dark:text-snow-100", className)}
         {...props}
       />
     </div>
@@ -24,7 +24,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
     <thead
       data-slot="table-header"
       className={cn(
-        "bg-ivory-100/90 dark:bg-charcoal-800/80 [&_tr]:border-b [&_tr]:border-ivory-400 dark:[&_tr]:border-charcoal-700",
+        "bg-snow-100/90 dark:bg-espresso-800/80 [&_tr]:border-b [&_tr]:border-snow-400 dark:[&_tr]:border-espresso-700",
         className
       )}
       {...props}
@@ -47,7 +47,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
     <tfoot
       data-slot="table-footer"
       className={cn(
-        "border-t border-ivory-400 bg-ivory-100/70 font-medium dark:border-charcoal-700 dark:bg-charcoal-800/60 [&>tr]:last:border-b-0",
+        "border-t border-snow-400 bg-snow-100/70 font-medium dark:border-espresso-700 dark:bg-espresso-800/60 [&>tr]:last:border-b-0",
         className
       )}
       {...props}
@@ -60,7 +60,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b border-ivory-300 transition-colors hover:bg-ivory-100/80 data-[state=selected]:bg-forest-50 dark:border-charcoal-800 dark:hover:bg-charcoal-800/60 dark:data-[state=selected]:bg-forest-950/50",
+        "border-b border-snow-300 transition-colors hover:bg-snow-100/80 data-[state=selected]:bg-brown-50 dark:border-espresso-800 dark:hover:bg-espresso-800/60 dark:data-[state=selected]:bg-brown-950/50",
         className
       )}
       {...props}
@@ -73,7 +73,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "h-10 px-4 text-left align-middle text-[11px] font-semibold uppercase tracking-wider text-charcoal-600 whitespace-nowrap dark:text-charcoal-200 [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+        "h-10 px-4 text-left align-middle text-[11px] font-semibold uppercase tracking-wider text-espresso-600 whitespace-nowrap dark:text-espresso-200 [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
         className
       )}
       {...props}
@@ -101,7 +101,7 @@ function TableCaption({
   return (
     <caption
       data-slot="table-caption"
-      className={cn("mt-4 text-xs text-charcoal-500 dark:text-charcoal-300", className)}
+      className={cn("mt-4 text-xs text-espresso-500 dark:text-espresso-300", className)}
       {...props}
     />
   );

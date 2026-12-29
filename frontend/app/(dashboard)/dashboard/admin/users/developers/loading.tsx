@@ -1,5 +1,5 @@
-import { SectionHeaderSkeleton } from "@/_components/ui/common/SectionHeaderSkeleton";
-import { Skeleton } from "@/_components/ui/skeleton";
+import { SectionHeaderSkeleton } from "@/components/ui/common/SectionHeaderSkeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Code2 } from "lucide-react";
 
 export default function Loading() {
@@ -21,9 +21,9 @@ export default function Loading() {
             </div>
 
             {/* TABLE */}
-            <div className="overflow-hidden rounded-sm border border-ivory-300 bg-ivory-50">
+            <div className="overflow-hidden rounded-sm border border-snow-300 bg-snow-50">
                 {/* TABLE HEADER */}
-                <div className="border-b border-ivory-300 px-6 py-4">
+                <div className="border-b border-snow-300 px-6 py-4">
                     <div className="grid grid-cols-5 gap-4">
                         <Skeleton className="h-4 w-24 rounded-sm" />
                         <Skeleton className="h-4 w-28 rounded-sm" />
@@ -34,7 +34,7 @@ export default function Loading() {
                 </div>
 
                 {/* TABLE ROWS */}
-                <div className="divide-y divide-ivory-300">
+                <div className="divide-y divide-snow-300">
                     {Array.from({ length: 6 }).map((_, index) => (
                         <div
                             key={index}

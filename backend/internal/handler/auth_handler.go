@@ -42,15 +42,18 @@ type loginRequest struct {
 }
 
 type authUserPayload struct {
-	UserID     string `json:"user_id"`
-	AgencyID   string `json:"agency_id"`
-	Role       string `json:"role"`
-	AgencyName string `json:"agency_name"`
-	AgencySlug string `json:"agency_slug"`
-	FullName   string `json:"full_name,omitempty"`
-	Username   string `json:"username,omitempty"`
-	Email      string `json:"email,omitempty"`
-	JobBadge   string `json:"job_badge,omitempty"`
+	UserID         string  `json:"user_id"`
+	AgencyID       string  `json:"agency_id"`
+	Role           string  `json:"role"`
+	AgencyName     string  `json:"agency_name"`
+	AgencySlug     string  `json:"agency_slug"`
+	FullName       string  `json:"full_name,omitempty"`
+	Username       string  `json:"username,omitempty"`
+	Email          string  `json:"email,omitempty"`
+	AvatarURL      *string `json:"avatar_url,omitempty"`
+	JobBadge       string  `json:"job_badge,omitempty"`
+	GithubUsername *string `json:"github_username,omitempty"`
+	ActivityScore  int     `json:"activity_score,omitempty"`
 }
 
 var nonSlugChars = regexp.MustCompile(`[^a-z0-9]+`)
@@ -336,7 +339,10 @@ func (h *AuthHandler) Me(c *gin.Context) {
 			payload.FullName = user.FullName
 			payload.Username = user.Username
 			payload.Email = user.Email
+			payload.AvatarURL = user.AvatarURL
 			payload.JobBadge = user.JobBadge
+			payload.GithubUsername = user.GithubUser
+			payload.ActivityScore = user.ActivityScore
 			if user.Agency != nil {
 				payload.AgencyName = user.Agency.Name
 				payload.AgencySlug = user.Agency.Slug

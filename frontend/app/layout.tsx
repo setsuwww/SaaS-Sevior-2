@@ -1,36 +1,50 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Geist_Mono, Instrument_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import { TooltipProvider } from "@/_components/ui/tooltip";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/_providers/AuthProvider";
 import { cn } from "@/_lib/utils";
-import { Toaster } from "@/_components/ui/sonner";
+import { Toaster } from "@/components/ui/sonner";
 import { QueryProvider } from "@/_providers/QueryProvider";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta",
-  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-grotesk",
+  weight: ["400", "500", "600", "700"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  weight: ["400", "500", "600"],
+  variable: "--font-instrument",
+  weight: ["400", "500", "600", "700"],
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
   title: "Sevior | Multi-Tenant Agency & Project SaaS",
-  description: "Delivery Intelligence Software-as-a-Service for modern development agencies.",
+  description:
+    "Delivery Intelligence Software-as-a-Service for modern development agencies.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={cn("font-sans", plusJakarta.variable, jetbrainsMono.variable)}
+      className={cn(
+        "font-sans",
+        spaceGrotesk.variable,
+        instrumentSans.variable,
+        geistMono.variable
+      )}
     >
-      <body className="antialiased bg-ivory-200 text-charcoal-900 dark:bg-charcoal-950 dark:text-ivory-100 selection:bg-forest-200 selection:text-charcoal-900">
+      <body className="antialiased bg-snow-100 text-espresso-900 dark:bg-espresso-950 dark:text-snow-100 selection:bg-brown-200 selection:text-espresso-900">
         <QueryProvider>
           <AuthProvider>
             <TooltipProvider>

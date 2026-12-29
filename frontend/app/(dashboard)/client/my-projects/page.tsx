@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { FolderCheck, Star } from "lucide-react";
-import { DashboardShell } from "@/_components/layout/DashboardShell";
-import { MandatoryReviewModal } from "@/_components/modules/client/MandatoryReviewModal";
-import { EmptyState } from "@/_components/shared/EmptyState";
-import { Button } from "@/_components/ui";
+import { DashboardShell } from "@/components/layout/DashboardShell";
+import { MandatoryReviewModal } from "@/components/modules/client/MandatoryReviewModal";
+import { EmptyState } from "@/components/shared/EmptyState";
+import { Button } from "@/components/ui";
 
 export default function ClientMyProjectsPage() {
   const [reviewOpen, setReviewOpen] = useState(false);
@@ -28,9 +28,9 @@ export default function ClientMyProjectsPage() {
                 type="button"
                 variant="outline"
                 onClick={() => setReviewOpen(true)}
-                className="h-9 px-4 rounded-sm border-ivory-500 bg-ivory-50 hover:bg-ivory-200 text-charcoal-900 dark:border-charcoal-700 dark:bg-charcoal-900 dark:text-ivory-100 text-xs font-semibold"
+                className="h-9 px-4 rounded-sm border-snow-500 bg-snow-50 hover:bg-snow-200 text-espresso-900 dark:border-espresso-700 dark:bg-espresso-900 dark:text-snow-100 text-xs font-semibold"
               >
-                <Star className="w-3.5 h-3.5 mr-1.5 text-forest-600 dark:text-forest-400" />
+                <Star className="w-3.5 h-3.5 mr-1.5 text-brown-600 dark:text-brown-400" />
                 Preview Review Gate
               </Button>
             }

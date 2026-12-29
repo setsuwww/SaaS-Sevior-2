@@ -1,6 +1,6 @@
 "use client";
 
-import { Input } from "@/_components/ui/input";
+import { Input } from "@/components/ui/input";
 
 import { useAdminDeveloper } from "./logic/useAdminDeveloper";
 import { Developer } from "@/_lib/services/admin-service/users/developer.server";
@@ -81,7 +81,7 @@ export default function DevelopersPageClient({initialDevelopers}: DevelopersPage
                     />
                 </div>
 
-                <p className="shrink-0 text-sm text-charcoal-500">
+                <p className="shrink-0 text-sm text-espresso-500">
                     {filteredDevelopers.length}{" "}
                     {filteredDevelopers.length === 1
                         ? "developer"
@@ -90,7 +90,7 @@ export default function DevelopersPageClient({initialDevelopers}: DevelopersPage
             </div>
 
             {/* TABLE */}
-            <div className="overflow-hidden rounded-sm border border-ivory-300 bg-ivory-50">
+            <div className="overflow-hidden rounded-sm border border-snow-300 bg-snow-50">
                 <DevelopersTable
                     developers={filteredDevelopers}
                     copiedField={copiedField}

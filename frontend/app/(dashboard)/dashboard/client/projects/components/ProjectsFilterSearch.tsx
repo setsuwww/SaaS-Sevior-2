@@ -1,7 +1,7 @@
-import { PageToolbar } from "@/_components/ui/common/PageToolbar";
-import { SectionHeader } from "@/_components/ui/common/SectionHeader";
-import { Button } from "@/_components/ui/button";
-import { Input } from "@/_components/ui/input";
+import { PageToolbar } from "@/components/ui/common/PageToolbar";
+import { SectionHeader } from "@/components/ui/common/SectionHeader";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { FolderKanban, SlidersHorizontal } from "lucide-react";
 
 export function ProjectsFilterSearch() {
@@ -24,7 +24,7 @@ export function ProjectsFilterSearch() {
                     <Input
                         type="search"
                         placeholder="Search by project-name ..."
-                        className="h-9 w-full bg-ivory-200 sm:w-[360px]"
+                        className="h-9 w-full bg-snow-200 sm:w-[360px]"
                     />
                 </div>
             }

@@ -37,13 +37,13 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "flex w-full items-center justify-between gap-2 rounded-sm border border-ivory-400 bg-ivory-50 px-3 py-2 text-sm text-charcoal-900 whitespace-nowrap transition-colors outline-none cursor-pointer",
-        "data-[placeholder]:text-charcoal-400 [&_svg:not([class*='text-'])]:text-charcoal-500",
-        "focus-visible:border-forest-600 focus-visible:ring-2 focus-visible:ring-forest-600/25",
+        "flex w-full items-center justify-between gap-2 rounded-sm border border-snow-400 bg-snow-50 px-3 py-2 text-sm text-espresso-900 whitespace-nowrap transition-colors outline-none cursor-pointer",
+        "data-[placeholder]:text-espresso-400 [&_svg:not([class*='text-'])]:text-espresso-500",
+        "focus-visible:border-brown-600 focus-visible:ring-2 focus-visible:ring-brown-600/25",
         "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "data-[size=default]:h-9 data-[size=sm]:h-8 data-[size=sm]:text-xs",
-        "dark:border-charcoal-700 dark:bg-charcoal-950 dark:text-ivory-100 dark:data-[placeholder]:text-charcoal-400 dark:focus-visible:border-forest-400 dark:focus-visible:ring-forest-400/25",
+        "dark:border-espresso-700 dark:bg-espresso-950 dark:text-snow-100 dark:data-[placeholder]:text-espresso-400 dark:focus-visible:border-brown-400 dark:focus-visible:ring-brown-400/25",
         "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
@@ -69,8 +69,8 @@ function SelectContent({
       <SelectPrimitive.Content
         data-slot="select-content"
         className={cn(
-          "relative z-50 max-h-(--radix-select-content-available-height) min-w-[8rem] origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-sm border border-ivory-400 bg-ivory-50 text-charcoal-900 shadow-md",
-          "dark:border-charcoal-700 dark:bg-charcoal-900 dark:text-ivory-100",
+          "relative z-50 max-h-(--radix-select-content-available-height) min-w-[8rem] origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-sm border border-snow-400 bg-snow-50 text-espresso-900 shadow-md",
+          "dark:border-espresso-700 dark:bg-espresso-900 dark:text-snow-100",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
           "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
           position === "popper" &&
@@ -104,7 +104,7 @@ function SelectLabel({
   return (
     <SelectPrimitive.Label
       data-slot="select-label"
-      className={cn("px-2 py-1.5 text-xs font-medium text-charcoal-500 dark:text-charcoal-300", className)}
+      className={cn("px-2 py-1.5 text-xs font-medium text-espresso-500 dark:text-espresso-300", className)}
       {...props}
     />
   );
@@ -119,9 +119,9 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-pointer items-center gap-2 rounded-xs py-1.5 pr-8 pl-2 text-sm text-charcoal-900 outline-none select-none",
-        "focus:bg-forest-100 focus:text-forest-900 data-[highlighted]:bg-forest-100 data-[highlighted]:text-forest-900",
-        "dark:text-ivory-100 dark:focus:bg-forest-900/60 dark:focus:text-forest-100 dark:data-[highlighted]:bg-forest-900/60 dark:data-[highlighted]:text-forest-100",
+        "relative flex w-full cursor-pointer items-center gap-2 rounded-xs py-1.5 pr-8 pl-2 text-sm text-espresso-900 outline-none select-none",
+        "focus:bg-brown-100 focus:text-brown-900 data-[highlighted]:bg-brown-100 data-[highlighted]:text-brown-900",
+        "dark:text-snow-100 dark:focus:bg-brown-900/60 dark:focus:text-brown-100 dark:data-[highlighted]:bg-brown-900/60 dark:data-[highlighted]:text-brown-100",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
@@ -129,7 +129,7 @@ function SelectItem({
     >
       <span
         data-slot="select-item-indicator"
-        className="absolute right-2 flex size-3.5 items-center justify-center text-forest-700 dark:text-forest-300"
+        className="absolute right-2 flex size-3.5 items-center justify-center text-brown-700 dark:text-brown-300"
       >
         <SelectPrimitive.ItemIndicator>
           <CheckIcon className="size-3.5" />
@@ -147,7 +147,7 @@ function SelectSeparator({
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
-      className={cn("-mx-1 my-1 h-px bg-ivory-300 dark:bg-charcoal-700", className)}
+      className={cn("-mx-1 my-1 h-px bg-snow-300 dark:bg-espresso-700", className)}
       {...props}
     />
   );
@@ -160,7 +160,7 @@ function SelectScrollUpButton({
   return (
     <SelectPrimitive.ScrollUpButton
       data-slot="select-scroll-up-button"
-      className={cn("flex cursor-default items-center justify-center py-1 text-charcoal-500", className)}
+      className={cn("flex cursor-default items-center justify-center py-1 text-espresso-500", className)}
       {...props}
     >
       <ChevronUpIcon className="size-4" />
@@ -175,7 +175,7 @@ function SelectScrollDownButton({
   return (
     <SelectPrimitive.ScrollDownButton
       data-slot="select-scroll-down-button"
-      className={cn("flex cursor-default items-center justify-center py-1 text-charcoal-500", className)}
+      className={cn("flex cursor-default items-center justify-center py-1 text-espresso-500", className)}
       {...props}
     >
       <ChevronDownIcon className="size-4" />

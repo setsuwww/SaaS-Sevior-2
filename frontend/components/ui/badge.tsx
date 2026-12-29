@@ -10,15 +10,15 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "border-forest-700/20 bg-forest-600 text-ivory-50 dark:border-forest-500/30 dark:bg-forest-500 dark:text-ivory-50",
+          "border-brown-700/20 bg-brown-600 text-snow-50 dark:border-brown-500/30 dark:bg-brown-500 dark:text-snow-50",
         secondary:
-          "border-ivory-400 bg-ivory-100 text-charcoal-800 dark:border-charcoal-700 dark:bg-charcoal-800 dark:text-ivory-100",
-        forest:
-          "border-forest-300 bg-forest-50 text-forest-800 dark:border-forest-700 dark:bg-forest-950/70 dark:text-forest-200",
+          "border-snow-400 bg-snow-100 text-espresso-800 dark:border-espresso-700 dark:bg-espresso-800 dark:text-snow-100",
+        brown:
+          "border-brown-300 bg-brown-50 text-brown-800 dark:border-brown-700 dark:bg-brown-950/70 dark:text-brown-200",
         destructive:
-          "border-destructive/30 bg-destructive text-ivory-50",
+          "border-destructive/30 bg-destructive text-snow-50",
         outline:
-          "border-ivory-400 bg-transparent text-charcoal-700 dark:border-charcoal-600 dark:text-ivory-200",
+          "border-snow-400 bg-transparent text-espresso-700 dark:border-espresso-600 dark:text-snow-200",
       },
     },
     defaultVariants: {

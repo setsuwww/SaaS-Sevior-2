@@ -1,7 +1,7 @@
 import { Calendar, Check, Copy, MailIcon, Phone } from "lucide-react";
-import { Button } from "@/_components/ui/button";
+import { Button } from "@/components/ui/button";
 
-import { TableBody, TableCell, TableRow } from "@/_components/ui/table";
+import { TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { getInitials, getPhoneFormat } from "../logic/adminDeveloperHelpers";
 
 import type { Developer } from "@/_lib/services/admin-service/users/developer.server";
@@ -35,7 +35,7 @@ export function DevelopersTableBody({
                         colSpan={4}
                         className="px-4 py-12 text-center"
                     >
-                        <p className="text-sm text-charcoal-500">
+                        <p className="text-sm text-espresso-500">
                             No developers found.
                         </p>
                     </TableCell>
@@ -52,16 +52,16 @@ export function DevelopersTableBody({
                     {/* NAME */}
                     <TableCell className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-ivory-100 text-xs font-medium text-charcoal-600">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-snow-100 text-xs font-medium text-espresso-600">
                                 {getInitials(developer.FullName)}
                             </div>
 
                             <div>
-                                <p className="font-medium text-charcoal-900">
+                                <p className="font-medium text-espresso-900">
                                     {developer.FullName}
                                 </p>
 
-                                <p className="text-xs text-charcoal-500">
+                                <p className="text-xs text-espresso-500">
                                     {developer.Role}
                                 </p>
                             </div>
@@ -74,15 +74,15 @@ export function DevelopersTableBody({
 
                             {/* EMAIL */}
                             <div className="group flex items-center gap-2 leading-none">
-                                <MailIcon className="h-3.5 w-3.5 shrink-0 text-charcoal-600" />
+                                <MailIcon className="h-3.5 w-3.5 shrink-0 text-espresso-600" />
 
-                                <span className="min-w-0 truncate text-sm text-charcoal-700">
+                                <span className="min-w-0 truncate text-sm text-espresso-700">
                                     {developer.Email}
                                 </span>
 
                                 {/* <Button type="button" size="icon" variant="ghost"
                                     onClick={() => handleCopy(developer.Email, `email-${developer.ID}`)}
-                                    className="h-5 w-5 shrink-0 opacity-0 transition group-hover:opacity-100 hover:bg-ivory-100 hover:text-charcoal-700"
+                                    className="h-5 w-5 shrink-0 opacity-0 transition group-hover:opacity-100 hover:bg-snow-100 hover:text-espresso-700"
                                 >
                                     {copiedField === `email-${developer.ID}`
                                         ? (<Check className="h-3 w-3" />)
@@ -93,16 +93,16 @@ export function DevelopersTableBody({
 
                             {/* PHONE */}
                             <div className="group flex items-center gap-2 leading-none">
-                                <Phone className="h-3 w-3 shrink-0 text-charcoal-400" />
+                                <Phone className="h-3 w-3 shrink-0 text-espresso-400" />
 
-                                <span className="min-w-0 truncate text-xs text-charcoal-500">
+                                <span className="min-w-0 truncate text-xs text-espresso-500">
                                     {getPhoneFormat(developer.Phone)}
                                 </span>
 
                                 {/* {developer.Phone && (
                                     <Button type="button" size="icon" variant="ghost"
                                         onClick={() => handleCopy(developer.Phone, `phone-${developer.ID}`)}
-                                        className="h-5 w-5 shrink-0 opacity-0 transition group-hover:opacity-100 hover:bg-ivory-100 hover:text-charcoal-700"
+                                        className="h-5 w-5 shrink-0 opacity-0 transition group-hover:opacity-100 hover:bg-snow-100 hover:text-espresso-700"
                                     >
                                         {copiedField === `phone-${developer.ID}`
                                             ? (<Check className="h-3 w-3" />)
@@ -127,8 +127,8 @@ export function DevelopersTableBody({
                         <div className="space-y-0.5">
 
                             {/* CREATED */}
-                            <div className="flex items-center gap-2 leading-none text-charcoal-700">
-                                <Calendar className="h-3.5 w-3.5 shrink-0 text-charcoal-600" />
+                            <div className="flex items-center gap-2 leading-none text-espresso-700">
+                                <Calendar className="h-3.5 w-3.5 shrink-0 text-espresso-600" />
 
                                 <span className="min-w-0 truncate text-sm">
                                     {formatDate(developer.CreatedAt)}
@@ -136,8 +136,8 @@ export function DevelopersTableBody({
                             </div>
 
                             {/* UPDATED */}
-                            <div className="flex items-center gap-2 leading-none text-charcoal-500">
-                                <Calendar className="h-3 w-3 shrink-0 text-charcoal-400" />
+                            <div className="flex items-center gap-2 leading-none text-espresso-500">
+                                <Calendar className="h-3 w-3 shrink-0 text-espresso-400" />
 
                                 <span className="min-w-0 truncate text-xs">
                                     {formatDate(developer.UpdatedAt)}

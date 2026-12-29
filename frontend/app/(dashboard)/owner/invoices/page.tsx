@@ -1,7 +1,7 @@
 "use client";
 
-import { DashboardShell } from "@/_components/layout/DashboardShell";
-import { InvoiceFilterTable } from "@/_components/modules/owner/InvoiceFilterTable";
+import { DashboardShell } from "@/components/layout/DashboardShell";
+import { InvoiceFilterTable } from "@/components/modules/owner/InvoiceFilterTable";
 
 export default function OwnerInvoicesPage() {
   return (

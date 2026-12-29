@@ -43,6 +43,7 @@ func main() {
 	}
 	authHandler := handler.NewAuthHandler(db)
 	publicHandler := handler.NewPublicHandler(db)
+	settingsHandler := handler.NewSettingsHandler(db)
 	devRepo := repository.NewDeveloperRepository(db)
 	devService := service.NewDeveloperService(devRepo)
 	ownerDevHandler := handler.NewOwnerDeveloperHandler(devService)
@@ -82,6 +83,14 @@ func main() {
 			auth.GET("/me", middleware.AuthMiddleware(), authHandler.Me)
 		}
 
+		// User account settings (all authenticated roles)
+		usersMe := v1.Group("/users/me")
+		usersMe.Use(middleware.AuthAndTenantMiddleware())
+		{
+			usersMe.PATCH("/profile", settingsHandler.UpdateMyProfile)
+			usersMe.PATCH("/password", settingsHandler.UpdateMyPassword)
+		}
+
 		// Owner Developer Management CRUD (Auth + Tenant Isolation + RBAC agency_owner)
 		ownerDevelopers := v1.Group("/owner/developers")
 		ownerDevelopers.Use(middleware.AuthAndTenantMiddleware(), middleware.RequireRole(middleware.RoleAgencyOwner))
@@ -90,6 +99,14 @@ func main() {
 			ownerDevelopers.POST("", ownerDevHandler.Create)
 			ownerDevelopers.PUT("/:id", ownerDevHandler.Update)
 			ownerDevelopers.DELETE("/:id", ownerDevHandler.Delete)
+		}
+
+		// Owner Public Agency Settings (Auth + Tenant Isolation + RBAC agency_owner)
+		ownerAgencySettings := v1.Group("/owner/agency-settings")
+		ownerAgencySettings.Use(middleware.AuthAndTenantMiddleware(), middleware.RequireRole(middleware.RoleAgencyOwner))
+		{
+			ownerAgencySettings.GET("", settingsHandler.GetOwnerAgencySettings)
+			ownerAgencySettings.PATCH("", settingsHandler.UpdateOwnerAgencySettings)
 		}
 
 		// Tenant-isolated, RBAC-protected routes

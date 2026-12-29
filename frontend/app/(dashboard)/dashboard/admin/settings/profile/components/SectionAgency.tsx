@@ -32,12 +32,12 @@ export default function SectionAgency({
     agencyImagePreview,
 }: AgencySectionProps) {
     return (
-        <div className="mt-8 rounded-sm border border-ivory-300 bg-ivory-200 p-6">
+        <div className="mt-8 rounded-sm border border-snow-300 bg-snow-200 p-6">
             {/* Agency Header */}
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div className="flex items-center gap-3">
                     <div className="relative">
-                        <div className="h-16 w-16 overflow-hidden rounded-sm border border-gray-900 bg-charcoal-800">
+                        <div className="h-16 w-16 overflow-hidden rounded-sm border border-gray-900 bg-espresso-800">
                             {agencyImagePreview ? (
                                 <img
                                     src={agencyImagePreview}
@@ -53,17 +53,17 @@ export default function SectionAgency({
                             ) : null}
 
                             <div
-                                className={`agency-fallback h-full w-full items-center justify-center bg-charcoal-800 ${agencyImagePreview ? "hidden" : "flex"
+                                className={`agency-fallback h-full w-full items-center justify-center bg-espresso-800 ${agencyImagePreview ? "hidden" : "flex"
                                     }`}
                             >
-                                <Building2 className="h-7 w-7 text-ivory-50" />
+                                <Building2 className="h-7 w-7 text-snow-50" />
                             </div>
                         </div>
                     </div>
 
                     <div>
                         <div className="flex items-center gap-2">
-                            <h2 className="text-xl font-semibold text-charcoal-900">
+                            <h2 className="text-xl font-semibold text-espresso-900">
                                 {agency.AgencyName}
                             </h2>
 
@@ -71,7 +71,7 @@ export default function SectionAgency({
                                 <span
                                     className={`rounded-sm px-2 py-1 text-xs font-semibold ${agency.Status === "ACTIVE"
                                         ? "bg-green-100 text-green-700"
-                                        : "bg-ivory-100 text-charcoal-700"
+                                        : "bg-snow-100 text-espresso-700"
                                         }`}
                                 >
                                     {agency.Status}
@@ -80,7 +80,7 @@ export default function SectionAgency({
                         </div>
 
                         {agency.AgencySlug && (
-                            <div className="flex items-center gap-1 text-sm italic text-charcoal-500">
+                            <div className="flex items-center gap-1 text-sm italic text-espresso-500">
                                 <span>#{agency.AgencySlug}</span>
                             </div>
                         )}
@@ -90,7 +90,7 @@ export default function SectionAgency({
 
             {/* Description */}
             {agency.Description && (
-                <p className="mt-5 max-w-xl text-md leading-relaxed text-charcoal-700">
+                <p className="mt-5 max-w-xl text-md leading-relaxed text-espresso-700">
                     {agency.Description}
                 </p>
             )}
@@ -99,16 +99,16 @@ export default function SectionAgency({
             <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
                 {agency.Email && (
                     <div className="flex items-center gap-3">
-                        <div className="rounded-sm bg-ivory-300 p-2">
-                            <Mail className="h-4 w-4 text-charcoal-500" />
+                        <div className="rounded-sm bg-snow-300 p-2">
+                            <Mail className="h-4 w-4 text-espresso-500" />
                         </div>
 
                         <div>
-                            <p className="text-xs font-semibold uppercase tracking-wide text-charcoal-400">
+                            <p className="text-xs font-semibold uppercase tracking-wide text-espresso-400">
                                 Agency Email
                             </p>
 
-                            <p className="mt-1 text-charcoal-700">
+                            <p className="mt-1 text-espresso-700">
                                 {agency.Email}
                             </p>
                         </div>
@@ -117,16 +117,16 @@ export default function SectionAgency({
 
                 {agency.Location && (
                     <div className="flex items-center gap-3">
-                        <div className="rounded-sm bg-ivory-300 p-2">
-                            <MapPin className="h-4 w-4 text-charcoal-500" />
+                        <div className="rounded-sm bg-snow-300 p-2">
+                            <MapPin className="h-4 w-4 text-espresso-500" />
                         </div>
 
                         <div>
-                            <p className="text-xs font-semibold uppercase tracking-wide text-charcoal-400">
+                            <p className="text-xs font-semibold uppercase tracking-wide text-espresso-400">
                                 Location
                             </p>
 
-                            <p className="mt-1 text-charcoal-700">
+                            <p className="mt-1 text-espresso-700">
                                 {agency.Location}
                             </p>
                         </div>
@@ -135,16 +135,16 @@ export default function SectionAgency({
 
                 {agency.Contact && (
                     <div className="flex items-center gap-3">
-                        <div className="rounded-sm bg-ivory-300 p-2">
-                            <Phone className="h-4 w-4 text-charcoal-500" />
+                        <div className="rounded-sm bg-snow-300 p-2">
+                            <Phone className="h-4 w-4 text-espresso-500" />
                         </div>
 
                         <div>
-                            <p className="text-xs font-semibold uppercase tracking-wide text-charcoal-400">
+                            <p className="text-xs font-semibold uppercase tracking-wide text-espresso-400">
                                 Agency Phone
                             </p>
 
-                            <p className="mt-1 text-charcoal-700">
+                            <p className="mt-1 text-espresso-700">
                                 {agency.Contact}
                             </p>
                         </div>
@@ -153,12 +153,12 @@ export default function SectionAgency({
 
                 {agency.Website && (
                     <div className="flex items-center gap-3">
-                        <div className="rounded-sm bg-ivory-300 p-2">
-                            <Globe className="h-4 w-4 text-charcoal-500" />
+                        <div className="rounded-sm bg-snow-300 p-2">
+                            <Globe className="h-4 w-4 text-espresso-500" />
                         </div>
 
                         <div className="min-w-0">
-                            <p className="text-xs font-semibold uppercase tracking-wide text-charcoal-400">
+                            <p className="text-xs font-semibold uppercase tracking-wide text-espresso-400">
                                 Website
                             </p>
 
@@ -166,7 +166,7 @@ export default function SectionAgency({
                                 href={agency.Website}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="mt-1 block break-all text-forest-600 hover:underline"
+                                className="mt-1 block break-all text-brown-600 hover:underline"
                             >
                                 {agency.Website}
                             </a>
@@ -176,24 +176,24 @@ export default function SectionAgency({
             </div>
 
             {/* Subscription */}
-            <div className="mt-6 border-t border-ivory-300 pt-5">
+            <div className="mt-6 border-t border-snow-300 pt-5">
                 <div className="flex flex-wrap gap-8">
                     <div>
-                        <p className="text-xs uppercase tracking-wide text-charcoal-400">
+                        <p className="text-xs uppercase tracking-wide text-espresso-400">
                             Subscription Plan
                         </p>
 
-                        <p className="mt-1 text-sm font-semibold capitalize text-charcoal-800">
+                        <p className="mt-1 text-sm font-semibold capitalize text-espresso-800">
                             {agency.SubscriptionPlan || "-"}
                         </p>
                     </div>
 
                     <div>
-                        <p className="text-xs uppercase tracking-wide text-charcoal-400">
+                        <p className="text-xs uppercase tracking-wide text-espresso-400">
                             Subscription Status
                         </p>
 
-                        <p className="mt-1 text-sm font-semibold text-charcoal-800">
+                        <p className="mt-1 text-sm font-semibold text-espresso-800">
                             {agency.SubscriptionStatus || "-"}
                         </p>
                     </div>

@@ -186,3 +186,61 @@ export function deleteOwnerDeveloper(id: string): Promise<ApiEnvelope<null>> {
     method: "DELETE",
   });
 }
+
+export interface UpdateMyProfilePayload {
+  full_name: string;
+  username: string;
+  avatar_url?: string;
+  github_username?: string;
+  job_badge?: string;
+}
+
+export interface UpdateMyPasswordPayload {
+  current_password: string;
+  new_password: string;
+  confirm_password?: string;
+}
+
+export interface UpdateAgencySettingsPayload {
+  name: string;
+  description?: string;
+  phone?: string;
+  email?: string;
+  portfolio_url?: string;
+  logo_url?: string;
+  banner_url?: string;
+}
+
+export function updateMyProfile(
+  payload: UpdateMyProfilePayload
+): Promise<ApiEnvelope<SessionUser>> {
+  return apiFetch<SessionUser>("/users/me/profile", {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateMyPassword(
+  payload: UpdateMyPasswordPayload
+): Promise<ApiEnvelope<null>> {
+  return apiFetch<null>("/users/me/password", {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function getOwnerAgencySettings(): Promise<ApiEnvelope<PublicAgency>> {
+  return apiFetch<PublicAgency>("/owner/agency-settings", {
+    method: "GET",
+  });
+}
+
+export function updateOwnerAgencySettings(
+  payload: UpdateAgencySettingsPayload
+): Promise<ApiEnvelope<PublicAgency>> {
+  return apiFetch<PublicAgency>("/owner/agency-settings", {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+

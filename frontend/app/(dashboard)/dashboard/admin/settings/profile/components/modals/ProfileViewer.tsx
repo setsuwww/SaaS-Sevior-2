@@ -1,6 +1,6 @@
 "use client";
 
-import { Dialog, DialogContent, DialogTitle } from "@/_components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { VisuallyHidden } from "radix-ui";
 
 interface ProfileViewerProps {
@@ -29,7 +29,7 @@ export function ProfileViewer({ open, onOpenChange, fullName, image, avatarClass
                         <div
                             className={`flex h-80 w-80 items-center justify-center rounded-sm bg-gradient-to-br ${avatarClassName}`}
                         >
-                            <span className="text-8xl font-bold text-ivory-50">
+                            <span className="text-8xl font-bold text-snow-50">
                                 {fullName?.charAt(0) || "A"}
                             </span>
                         </div>

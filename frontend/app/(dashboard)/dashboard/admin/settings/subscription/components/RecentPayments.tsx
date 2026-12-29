@@ -23,20 +23,20 @@ export default function RecentPayments({
     totalPayments,
 }: RecentPaymentsProps) {
     return (
-        <div className="rounded-sm border border-ivory-300 bg-ivory-50 shadow-xs">
+        <div className="rounded-sm border border-snow-300 bg-snow-50 shadow-xs">
             {/* Header */}
-            <div className="flex items-center justify-between gap-4 border-b border-ivory-300 p-5">
+            <div className="flex items-center justify-between gap-4 border-b border-snow-300 p-5">
                 <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-orange-50">
                         <ClockFading className="h-5 w-5 text-orange-500" />
                     </div>
 
                     <div>
-                        <h2 className="font-semibold text-charcoal-900">
+                        <h2 className="font-semibold text-espresso-900">
                             Recent Payments
                         </h2>
 
-                        <p className="text-sm text-charcoal-500">
+                        <p className="text-sm text-espresso-500">
                             Displaying your 5 recent payments
                         </p>
                     </div>
@@ -45,7 +45,7 @@ export default function RecentPayments({
                 {totalPayments > 0 && (
                     <Link
                         href="/dashboard/admin/subscription/history"
-                        className="text-sm font-medium text-forest-600 transition-colors hover:text-forest-700"
+                        className="text-sm font-medium text-brown-600 transition-colors hover:text-brown-700"
                     >
                         View History
                     </Link>
@@ -55,15 +55,15 @@ export default function RecentPayments({
             {/* Content */}
             {payments.length === 0 ? (
                 <div className="p-10 text-center">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-sm bg-ivory-100">
-                        <Receipt className="h-5 w-5 text-charcoal-400" />
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-sm bg-snow-100">
+                        <Receipt className="h-5 w-5 text-espresso-400" />
                     </div>
 
-                    <p className="mt-3 text-sm font-medium text-charcoal-700">
+                    <p className="mt-3 text-sm font-medium text-espresso-700">
                         There is no Transaction
                     </p>
 
-                    <p className="mt-1 text-sm text-charcoal-500">
+                    <p className="mt-1 text-sm text-espresso-500">
                         Your transaction history will appear here.
                     </p>
                 </div>
@@ -73,15 +73,15 @@ export default function RecentPayments({
 
             {/* Footer */}
             {totalPayments > 5 && (
-                <div className="flex items-center justify-between border-t border-ivory-300 px-5 py-4">
-                    <p className="text-xs text-charcoal-500">
+                <div className="flex items-center justify-between border-t border-snow-300 px-5 py-4">
+                    <p className="text-xs text-espresso-500">
                         Menampilkan 5 dari {totalPayments}{" "}
                         pembayaran
                     </p>
 
                     <Link
                         href="/dashboard/admin/subscription/history"
-                        className="text-xs font-medium text-forest-600 hover:text-forest-700"
+                        className="text-xs font-medium text-brown-600 hover:text-brown-700"
                     >
                         Lihat semua pembayaran
                     </Link>

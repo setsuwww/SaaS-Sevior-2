@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { FolderKanban } from "lucide-react";
-import { DashboardShell } from "@/_components/layout/DashboardShell";
-import { ProjectApprovalModal } from "@/_components/modules/owner/ProjectApprovalModal";
-import { EmptyState } from "@/_components/shared/EmptyState";
-import { Badge, Button } from "@/_components/ui";
+import { DashboardShell } from "@/components/layout/DashboardShell";
+import { ProjectApprovalModal } from "@/components/modules/owner/ProjectApprovalModal";
+import { EmptyState } from "@/components/shared/EmptyState";
+import { Badge, Button } from "@/components/ui";
 import { getOwnerProjects } from "@/_lib/auth/apiClient";
 import type { TenantProject } from "@/_lib/auth/session";
 
@@ -45,7 +45,7 @@ export default function OwnerProjectsPage() {
             <Button
               type="button"
               onClick={() => setApprovalOpen(true)}
-              className="h-9 px-4 rounded-sm bg-forest-600 hover:bg-forest-700 text-ivory-50 border border-forest-700 text-xs font-semibold"
+              className="h-9 px-4 rounded-sm bg-brown-600 hover:bg-brown-700 text-snow-50 border border-brown-700 text-xs font-semibold"
             >
               Review Pending Request
             </Button>
@@ -58,7 +58,7 @@ export default function OwnerProjectsPage() {
           )}
 
           {loading ? (
-            <div className="h-40 rounded-sm border border-ivory-300 dark:border-charcoal-800 bg-ivory-100 dark:bg-charcoal-900 animate-pulse" />
+            <div className="h-40 rounded-sm border border-snow-300 dark:border-espresso-800 bg-snow-100 dark:bg-espresso-900 animate-pulse" />
           ) : projects.length === 0 ? (
             <EmptyState
               icon={FolderKanban}
@@ -70,20 +70,20 @@ export default function OwnerProjectsPage() {
               {projects.map((project) => (
                 <article
                   key={project.id}
-                  className="rounded-sm border border-ivory-400 dark:border-charcoal-700 bg-ivory-50 dark:bg-charcoal-900 p-5 space-y-2"
+                  className="rounded-sm border border-snow-400 dark:border-espresso-700 bg-snow-50 dark:bg-espresso-900 p-5 space-y-2"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <h2 className="text-base font-bold text-charcoal-900 dark:text-ivory-100">
+                    <h2 className="text-base font-bold text-espresso-900 dark:text-snow-100">
                       {project.title}
                     </h2>
                     <Badge
                       variant="outline"
-                      className="rounded-xs border-forest-300 bg-forest-100 text-forest-800 dark:border-forest-700 dark:bg-forest-900/60 dark:text-forest-200 shrink-0"
+                      className="rounded-xs border-brown-300 bg-brown-100 text-brown-800 dark:border-brown-700 dark:bg-brown-900/60 dark:text-brown-200 shrink-0"
                     >
                       {project.lifecycle_stage}
                     </Badge>
                   </div>
-                  <p className="text-xs text-charcoal-600 dark:text-charcoal-300 leading-relaxed">
+                  <p className="text-xs text-espresso-600 dark:text-espresso-300 leading-relaxed">
                     {project.description}
                   </p>
                 </article>

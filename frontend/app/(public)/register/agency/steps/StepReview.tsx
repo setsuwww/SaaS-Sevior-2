@@ -13,13 +13,13 @@ export function StepReview() {
         return (
             <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
                 <div className="flex flex-col items-center justify-center py-16 text-center animate-in fade-in zoom-in duration-500">
-                    <div className="w-16 h-16 rounded-sm bg-forest-100 dark:bg-forest-900/50 flex items-center justify-center mb-6 animate-pulse">
-                        <Building2 className="w-8 h-8 text-forest-600 dark:text-forest-400" />
+                    <div className="w-16 h-16 rounded-sm bg-brown-100 dark:bg-brown-900/50 flex items-center justify-center mb-6 animate-pulse">
+                        <Building2 className="w-8 h-8 text-brown-600 dark:text-brown-400" />
                     </div>
-                    <h3 className="text-2xl font-bold text-charcoal-900 dark:text-ivory-50 mb-2">
+                    <h3 className="text-2xl font-bold text-espresso-900 dark:text-snow-50 mb-2">
                         {isCreating ? "Creating your account..." : "Automatically signing in..."}
                     </h3>
-                    <p className="text-charcoal-500 dark:text-charcoal-400 max-w-md">
+                    <p className="text-espresso-500 dark:text-espresso-400 max-w-md">
                         {isCreating
                             ? "We are setting up your workspace, provisioning resources, and preparing your dashboard."
                             : "Securing your session and redirecting you to the dashboard..."}

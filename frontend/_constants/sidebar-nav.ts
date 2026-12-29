@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   MessageSquare,
   Receipt,
+  Settings,
   ShieldCheck,
   UserCog,
   Users,
@@ -58,6 +59,11 @@ const AGENCY_OWNER_NAV: SidebarRoleConfig = {
       href: "/owner/invoices",
       icon: Receipt,
     },
+    {
+      title: "Settings",
+      href: "/settings",
+      icon: Settings,
+    },
   ],
 };
 
@@ -89,6 +95,11 @@ const DEVELOPER_NAV: SidebarRoleConfig = {
       href: "/developer/profile",
       icon: UserCog,
     },
+    {
+      title: "Settings",
+      href: "/settings",
+      icon: Settings,
+    },
   ],
 };
 
@@ -110,6 +121,11 @@ const CLIENT_NAV: SidebarRoleConfig = {
       href: "/client/my-projects",
       icon: CheckCircle2,
     },
+    {
+      title: "Settings",
+      href: "/settings",
+      icon: Settings,
+    },
   ],
 };
 
@@ -125,6 +141,11 @@ const ADMIN_NAV: SidebarRoleConfig = {
       title: "Agencies",
       href: "/admin/agencies",
       icon: Building2,
+    },
+    {
+      title: "Settings",
+      href: "/settings",
+      icon: Settings,
     },
   ],
 };
@@ -175,6 +196,10 @@ export function getRouteBreadcrumb(pathname: string): {
       }
       return { section: group.config.label, title: "Workspace" };
     }
+  }
+
+  if (cleanPath === "/settings" || cleanPath.startsWith("/settings/")) {
+    return { section: "Account", title: "Settings" };
   }
 
   return { section: "Sevior", title: "Dashboard" };

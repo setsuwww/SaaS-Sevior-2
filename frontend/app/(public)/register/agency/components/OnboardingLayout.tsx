@@ -1,5 +1,5 @@
 import React from "react";
-import { Card } from "@/_components/ui/card";
+import { Card } from "@/components/ui/card";
 import { useAgencyOnboarding } from "../steps/logic/useAgencyOnboarding";
 import { ProgressHeader } from "./ProgressHeader";
 import { FooterActions } from "./FooterActions";
@@ -8,11 +8,11 @@ export function OnboardingLayout({ children }: { children: React.ReactNode }) {
     const { submitting } = useAgencyOnboarding();
 
     return (
-        <div className="min-h-screen bg-ivory-200 dark:bg-black py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center selection:bg-forest-600/30">
+        <div className="min-h-screen bg-snow-200 dark:bg-black py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center selection:bg-brown-600/30">
             <div className="w-full max-w-4xl relative">
                 <ProgressHeader />
 
-                <div className="shadow-2xl shadow-gray-200/50 dark:shadow-none border-0 rounded-sm overflow-hidden bg-ivory-50 dark:bg-zinc-950 ring-1 ring-gray-200 dark:ring-gray-800">
+                <div className="shadow-2xl shadow-gray-200/50 dark:shadow-none border-0 rounded-sm overflow-hidden bg-snow-50 dark:bg-zinc-950 ring-1 ring-gray-200 dark:ring-gray-800">
                     <div className="p-8">
                         {children}
                     </div>

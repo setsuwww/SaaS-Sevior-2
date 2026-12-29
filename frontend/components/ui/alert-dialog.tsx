@@ -36,7 +36,7 @@ function AlertDialogOverlay({
     <AlertDialogPrimitive.Overlay
       data-slot="alert-dialog-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-charcoal-950/60 backdrop-blur-[1px]",
+        "fixed inset-0 z-50 bg-espresso-950/60 backdrop-blur-[1px]",
         "data-[state=open]:animate-in data-[state=open]:fade-in-0",
         "data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
         className
@@ -60,8 +60,8 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         data-size={size}
         className={cn(
-          "group/alert-dialog-content fixed top-[50%] left-[50%] z-50 grid w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-sm border border-ivory-400 bg-ivory-50 p-6 text-charcoal-900 shadow-lg duration-200 outline-none",
-          "dark:border-charcoal-700 dark:bg-charcoal-900 dark:text-ivory-100",
+          "group/alert-dialog-content fixed top-[50%] left-[50%] z-50 grid w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-sm border border-snow-400 bg-snow-50 p-6 text-espresso-900 shadow-lg duration-200 outline-none",
+          "dark:border-espresso-700 dark:bg-espresso-900 dark:text-snow-100",
           "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
           "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
           "data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-md",
@@ -110,7 +110,7 @@ function AlertDialogTitle({
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
       className={cn(
-        "text-base font-semibold text-charcoal-900 dark:text-ivory-50",
+        "text-base font-semibold text-espresso-900 dark:text-snow-50",
         className
       )}
       {...props}
@@ -126,7 +126,7 @@ function AlertDialogDescription({
     <AlertDialogPrimitive.Description
       data-slot="alert-dialog-description"
       className={cn(
-        "text-sm leading-relaxed text-charcoal-600 dark:text-charcoal-300",
+        "text-sm leading-relaxed text-espresso-600 dark:text-espresso-300",
         className
       )}
       {...props}

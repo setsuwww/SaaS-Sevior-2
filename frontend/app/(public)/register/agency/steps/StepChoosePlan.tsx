@@ -20,19 +20,19 @@ export function StepChoosePlan() {
                                 })
                             }
                             className={`h-full md:h-auto cursor-pointer rounded-sm p-6 transition-all duration-300 flex flex-col border-2 ${isSelected
-                                ? "bg-forest-50/50 dark:bg-forest-900/20 border-forest-500 shadow-lg shadow-teal-500/10 scale-[1.02]"
-                                : "bg-ivory-50 dark:bg-zinc-900 border-ivory-300 dark:border-charcoal-800 hover:border-forest-300"
+                                ? "bg-brown-50/50 dark:bg-brown-900/20 border-brown-500 shadow-lg shadow-teal-500/10 scale-[1.02]"
+                                : "bg-snow-50 dark:bg-zinc-900 border-snow-300 dark:border-espresso-800 hover:border-brown-300"
                                 }`}
                         >
                             <div className="mb-4">
-                                <h4 className="text-xl font-bold text-charcoal-900 dark:text-ivory-50 mb-1">
+                                <h4 className="text-xl font-bold text-espresso-900 dark:text-snow-50 mb-1">
                                     {plan.name}
                                 </h4>
 
-                                <div className="flex items-baseline text-3xl font-extrabold text-charcoal-900 dark:text-ivory-50">
+                                <div className="flex items-baseline text-3xl font-extrabold text-espresso-900 dark:text-snow-50">
                                     {plan.price}
 
-                                    <span className="text-sm font-medium text-charcoal-500 ml-1">
+                                    <span className="text-sm font-medium text-espresso-500 ml-1">
                                         {plan.period}
                                     </span>
                                 </div>
@@ -44,12 +44,12 @@ export function StepChoosePlan() {
                                     .map((feature) => (
                                         <li
                                             key={feature.name}
-                                            className="flex items-start text-sm text-charcoal-600 dark:text-gray-300"
+                                            className="flex items-start text-sm text-espresso-600 dark:text-gray-300"
                                         >
                                             <CheckCircle2
                                                 className={`w-4 h-4 mr-2 shrink-0 mt-0.5 ${isSelected
-                                                    ? "text-forest-500"
-                                                    : "text-charcoal-400"
+                                                    ? "text-brown-500"
+                                                    : "text-espresso-400"
                                                     }`}
                                             />
 

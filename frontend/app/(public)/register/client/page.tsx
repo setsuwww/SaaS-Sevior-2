@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authService } from "@/_lib/services/auth.service";
 
-import { Input } from "@/_components/ui/input";
-import { Label } from "@/_components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { OnboardingLayout } from "./components/OnboardingLayout";
 import toast from "react-hot-toast";
@@ -87,7 +87,7 @@ export default function ClientRegistrationPage() {
     return (
         <OnboardingLayout loading={isSubmitting}>
             <div className="flex justify-between items-center mb-8">
-                <h4 className="text-sm font-semibold text-forest-600 uppercase tracking-wider">1. Account Profile</h4>
+                <h4 className="text-sm font-semibold text-brown-600 uppercase tracking-wider">1. Account Profile</h4>
             </div>
 
             {error && (
@@ -106,7 +106,7 @@ export default function ClientRegistrationPage() {
                         disabled={isSubmitting}
                         value={form.full_name}
                         onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                        className="h-11 bg-ivory-50 border-ivory-300 dark:bg-charcoal-900 dark:border-charcoal-800 disabled:opacity-50"
+                        className="h-11 bg-snow-50 border-snow-300 dark:bg-espresso-900 dark:border-espresso-800 disabled:opacity-50"
                     />
                 </div>
                 <div className="space-y-3">
@@ -118,7 +118,7 @@ export default function ClientRegistrationPage() {
                         disabled={isSubmitting}
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        className="h-11 bg-ivory-50 border-ivory-300 dark:bg-charcoal-900 dark:border-charcoal-800 disabled:opacity-50"
+                        className="h-11 bg-snow-50 border-snow-300 dark:bg-espresso-900 dark:border-espresso-800 disabled:opacity-50"
                     />
                 </div>
                 <div className="space-y-3">
@@ -130,7 +130,7 @@ export default function ClientRegistrationPage() {
                         disabled={isSubmitting}
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        className="h-11 bg-ivory-50 border-ivory-300 dark:bg-charcoal-900 dark:border-charcoal-800 disabled:opacity-50"
+                        className="h-11 bg-snow-50 border-snow-300 dark:bg-espresso-900 dark:border-espresso-800 disabled:opacity-50"
                     />
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -144,7 +144,7 @@ export default function ClientRegistrationPage() {
                             disabled={isSubmitting}
                             value={form.password}
                             onChange={(e) => setForm({ ...form, password: e.target.value })}
-                            className="h-11 bg-ivory-50 border-ivory-300 dark:bg-charcoal-900 dark:border-charcoal-800 disabled:opacity-50"
+                            className="h-11 bg-snow-50 border-snow-300 dark:bg-espresso-900 dark:border-espresso-800 disabled:opacity-50"
                         />
                     </div>
                     <div className="space-y-3">
@@ -157,7 +157,7 @@ export default function ClientRegistrationPage() {
                             disabled={isSubmitting}
                             value={form.confirm_password}
                             onChange={(e) => setForm({ ...form, confirm_password: e.target.value })}
-                            className="h-11 bg-ivory-50 border-ivory-300 dark:bg-charcoal-900 dark:border-charcoal-800 disabled:opacity-50"
+                            className="h-11 bg-snow-50 border-snow-300 dark:bg-espresso-900 dark:border-espresso-800 disabled:opacity-50"
                         />
                     </div>
                 </div>
@@ -166,7 +166,7 @@ export default function ClientRegistrationPage() {
                     <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full flex items-center justify-center space-x-2 h-12 rounded-sm bg-forest-600 hover:bg-forest-700 text-ivory-50 font-semibold transition-all disabled:opacity-80 disabled:cursor-not-allowed shadow-md shadow-teal-500/20"
+                        className="w-full flex items-center justify-center space-x-2 h-12 rounded-sm bg-brown-600 hover:bg-brown-700 text-snow-50 font-semibold transition-all disabled:opacity-80 disabled:cursor-not-allowed shadow-md shadow-teal-500/20"
                     >
                         {status === "creating" && (
                             <>

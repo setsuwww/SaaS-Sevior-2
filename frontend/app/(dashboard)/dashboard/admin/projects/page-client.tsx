@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { Folders, LayoutGrid, List } from "lucide-react";
 
-import { ButtonGroup } from "@/_components/ui/button-group"
+import { ButtonGroup } from "@/components/ui/button-group"
 
-import { Button } from "@/_components/ui/button"
+import { Button } from "@/components/ui/button"
 
 import { ProjectsGrid } from "./components/ProjectsGrid";
-import { SectionHeader } from "@/_components/ui/common/SectionHeader";
+import { SectionHeader } from "@/components/ui/common/SectionHeader";
 
 import { ProjectsTable } from "./components/ProjectsTable";
 import { useRouter } from "next/navigation";
@@ -39,7 +39,7 @@ export default function ProjectsView({ projects, projectCount }: ProjectsViewPro
                     <Button type="button" variant="outline" onClick={() => router.push("/dashboard/admin/projects/requests")}>
                         Requested Project
                         {projectCount !== 0 && (
-                            <span className="ml-1 inline-flex min-w-4 items-center justify-center rounded-xs bg-red-500 px-1.5 py-0.5 text-xs font-semibold leading-none text-ivory-50">
+                            <span className="ml-1 inline-flex min-w-4 items-center justify-center rounded-xs bg-red-500 px-1.5 py-0.5 text-xs font-semibold leading-none text-snow-50">
                                 {projectCount}
                             </span>
                         )}
@@ -69,7 +69,7 @@ export default function ProjectsView({ projects, projectCount }: ProjectsViewPro
 
             {/* Content */}
             {view === "table" ? (
-                <div className="overflow-hidden rounded-sm border border-ivory-300 bg-ivory-50">
+                <div className="overflow-hidden rounded-sm border border-snow-300 bg-snow-50">
                     <ProjectsTable
                         projects={projects}
                         handleOpenDetail={(project) => {
@@ -87,7 +87,7 @@ export default function ProjectsView({ projects, projectCount }: ProjectsViewPro
                     />
                 </div>
             ) : (
-                <div className="overflow-hidden rounded-sm border border-ivory-300 bg-ivory-50">
+                <div className="overflow-hidden rounded-sm border border-snow-300 bg-snow-50">
                     <ProjectsGrid projects={projects} />
                 </div>
             )}

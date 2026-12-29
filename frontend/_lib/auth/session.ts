@@ -32,6 +32,14 @@ export interface PublicAgency {
   id: string;
   name: string;
   slug: string;
+  logo_url?: string | null;
+  banner_url?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  portfolio_url?: string | null;
+  description?: string | null;
+  average_rating?: number;
+  total_reviews?: number;
 }
 
 export interface TenantProject {
@@ -46,10 +54,18 @@ export interface TenantProject {
   updated_at: string;
 }
 
+export interface PaginationMeta {
+  page: number;
+  limit: number;
+  total_items: number;
+  total_pages: number;
+}
+
 export interface ApiEnvelope<T> {
   success: boolean;
   message: string;
   data: T;
+  meta?: PaginationMeta;
   error_code?: string;
 }
 

@@ -8,6 +8,14 @@ type Agency struct {
 	Name             string    `gorm:"type:varchar(150);not null" json:"name"`
 	Slug             string    `gorm:"type:varchar(150);uniqueIndex;not null" json:"slug"`
 	SubscriptionTier string    `gorm:"type:varchar(20);not null;default:'free'" json:"subscription_tier"`
+	LogoURL          *string   `gorm:"type:text" json:"logo_url"`
+	BannerURL        *string   `gorm:"type:text" json:"banner_url"`
+	Phone            *string   `gorm:"type:varchar(30)" json:"phone"`
+	Email            *string   `gorm:"type:varchar(150)" json:"email"`
+	PortfolioURL     *string   `gorm:"type:text" json:"portfolio_url"`
+	Description      *string   `gorm:"type:text" json:"description"`
+	AverageRating    float64   `gorm:"type:numeric(3,2);default:0" json:"average_rating"`
+	TotalReviews     int       `gorm:"default:0" json:"total_reviews"`
 	CreatedAt        time.Time `json:"created_at"`
 	UpdatedAt        time.Time `json:"updated_at"`
 }
@@ -16,11 +24,20 @@ func (Agency) TableName() string {
 	return "agencies"
 }
 
-// PublicAgency exposes ONLY non-sensitive directory fields (id, name, slug).
+// PublicAgency exposes public storefront fields for directory and showcase pages
+// without leaking internal tenant data (subscription tier, developers, projects, comments, or invoices).
 type PublicAgency struct {
-	ID   string `json:"id"`
-	Name string `json:"name"`
-	Slug string `json:"slug"`
+	ID            string  `json:"id"`
+	Name          string  `json:"name"`
+	Slug          string  `json:"slug"`
+	LogoURL       *string `json:"logo_url"`
+	BannerURL     *string `json:"banner_url"`
+	Phone         *string `json:"phone"`
+	Email         *string `json:"email"`
+	PortfolioURL  *string `json:"portfolio_url"`
+	Description   *string `json:"description"`
+	AverageRating float64 `json:"average_rating"`
+	TotalReviews  int     `json:"total_reviews"`
 }
 
 // User represents a platform user in the PostgreSQL `users` table.

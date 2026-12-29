@@ -5,6 +5,12 @@ import type {
   SessionUser,
   TenantProject,
 } from "./session";
+import type {
+  DeveloperCreatePayload,
+  DeveloperQueryParams,
+  DeveloperRecord,
+  DeveloperUpdatePayload,
+} from "@/types/developer";
 
 const DEFAULT_BACKEND_API_URL = "http://localhost:8080/api/v1";
 
@@ -109,6 +115,12 @@ export function getPublicAgencies(): Promise<ApiEnvelope<PublicAgency[]>> {
   });
 }
 
+export function getPublicAgencyBySlug(slug: string): Promise<ApiEnvelope<PublicAgency>> {
+  return apiFetch<PublicAgency>(`/public/agencies/${encodeURIComponent(slug)}`, {
+    method: "GET",
+  });
+}
+
 export function getOwnerProjects(): Promise<ApiEnvelope<TenantProject[]>> {
   return apiFetch<TenantProject[]>("/owner/projects", {
     method: "GET",
@@ -118,5 +130,59 @@ export function getOwnerProjects(): Promise<ApiEnvelope<TenantProject[]>> {
 export function getOwnerProjectById(projectId: string): Promise<ApiEnvelope<TenantProject>> {
   return apiFetch<TenantProject>(`/owner/projects/${encodeURIComponent(projectId)}`, {
     method: "GET",
+  });
+}
+
+export function getOwnerDevelopers(
+  params: DeveloperQueryParams = {}
+): Promise<ApiEnvelope<DeveloperRecord[]>> {
+  const query = new URLSearchParams();
+  if (params.search && params.search.trim() !== "") {
+    query.set("search", params.search.trim());
+  }
+  if (params.job_badge && params.job_badge !== "all") {
+    query.set("job_badge", params.job_badge);
+  }
+  if (params.sort_by) {
+    query.set("sort_by", params.sort_by);
+  }
+  if (params.order) {
+    query.set("order", params.order);
+  }
+  if (params.page) {
+    query.set("page", String(params.page));
+  }
+  if (params.limit) {
+    query.set("limit", String(params.limit));
+  }
+
+  const suffix = query.toString() ? `?${query.toString()}` : "";
+  return apiFetch<DeveloperRecord[]>(`/owner/developers${suffix}`, {
+    method: "GET",
+  });
+}
+
+export function createOwnerDeveloper(
+  payload: DeveloperCreatePayload
+): Promise<ApiEnvelope<DeveloperRecord>> {
+  return apiFetch<DeveloperRecord>("/owner/developers", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateOwnerDeveloper(
+  id: string,
+  payload: DeveloperUpdatePayload
+): Promise<ApiEnvelope<DeveloperRecord>> {
+  return apiFetch<DeveloperRecord>(`/owner/developers/${encodeURIComponent(id)}`, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteOwnerDeveloper(id: string): Promise<ApiEnvelope<null>> {
+  return apiFetch<null>(`/owner/developers/${encodeURIComponent(id)}`, {
+    method: "DELETE",
   });
 }

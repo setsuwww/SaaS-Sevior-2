@@ -1,5 +1,5 @@
 import { serverFetch } from "@/_lib/serverFetch";
-import { SubscriptionPlan } from "@/app/(auth)/register/agency/types";
+import { SubscriptionPlan } from "@/app/(public)/register/agency/types";
 
 export interface SubscriptionSummary {
     id: number;

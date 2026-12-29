@@ -209,7 +209,7 @@ func TestTenantIsolation_BlocksCrossAgencyAccess(t *testing.T) {
 	}
 }
 
-func TestPublicAgenciesDirectory_ExposesOnlyIDNameSlug(t *testing.T) {
+func TestPublicAgenciesDirectory_ExposesOnlyPublicStorefrontFields(t *testing.T) {
 	router := setupTestRouter()
 
 	req := httptest.NewRequest(http.MethodGet, "/api/v1/public/agencies", nil)
@@ -231,14 +231,29 @@ func TestPublicAgenciesDirectory_ExposesOnlyIDNameSlug(t *testing.T) {
 		t.Fatalf("unexpected response payload: %s", rec.Body.String())
 	}
 
-	allowedKeys := map[string]bool{"id": true, "name": true, "slug": true}
+	allowedKeys := map[string]bool{
+		"id":             true,
+		"name":           true,
+		"slug":           true,
+		"logo_url":       true,
+		"banner_url":     true,
+		"phone":          true,
+		"email":          true,
+		"portfolio_url":  true,
+		"description":    true,
+		"average_rating": true,
+		"total_reviews":  true,
+	}
+	forbiddenKeys := []string{"subscription_tier", "password_hash", "developers", "projects", "comments", "invoices"}
 	for _, item := range payload.Data {
-		if len(item) != 3 {
-			t.Errorf("expected exactly 3 keys (id, name, slug), got %v", item)
-		}
 		for k := range item {
 			if !allowedKeys[k] {
 				t.Errorf("unexpected leaked field %q in public agencies response", k)
+			}
+		}
+		for _, fk := range forbiddenKeys {
+			if _, leaked := item[fk]; leaked {
+				t.Errorf("forbidden internal field %q leaked in public agencies response", fk)
 			}
 		}
 	}

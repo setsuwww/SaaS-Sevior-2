@@ -12,7 +12,9 @@ import (
 	"backend/internal/handler"
 	"backend/internal/middleware"
 	"backend/internal/model"
+	"backend/internal/repository"
 	"backend/internal/seeder"
+	"backend/internal/service"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
@@ -41,6 +43,9 @@ func main() {
 	}
 	authHandler := handler.NewAuthHandler(db)
 	publicHandler := handler.NewPublicHandler(db)
+	devRepo := repository.NewDeveloperRepository(db)
+	devService := service.NewDeveloperService(devRepo)
+	ownerDevHandler := handler.NewOwnerDeveloperHandler(devService)
 
 	r := gin.Default()
 	r.Use(cors.New(cors.Config{
@@ -61,10 +66,11 @@ func main() {
 
 	v1 := r.Group("/api/v1")
 	{
-		// Public Directory Exception (exposes ONLY id, name, slug)
+		// Public Directory Exception (exposes public storefront profile only)
 		public := v1.Group("/public")
 		{
 			public.GET("/agencies", publicHandler.ListAgencies)
+			public.GET("/agencies/:slug", publicHandler.GetAgencyBySlug)
 		}
 
 		// Authentication endpoints
@@ -74,6 +80,16 @@ func main() {
 			auth.POST("/login", authHandler.Login)
 			auth.POST("/logout", authHandler.Logout)
 			auth.GET("/me", middleware.AuthMiddleware(), authHandler.Me)
+		}
+
+		// Owner Developer Management CRUD (Auth + Tenant Isolation + RBAC agency_owner)
+		ownerDevelopers := v1.Group("/owner/developers")
+		ownerDevelopers.Use(middleware.AuthAndTenantMiddleware(), middleware.RequireRole(middleware.RoleAgencyOwner))
+		{
+			ownerDevelopers.GET("", ownerDevHandler.List)
+			ownerDevelopers.POST("", ownerDevHandler.Create)
+			ownerDevelopers.PUT("/:id", ownerDevHandler.Update)
+			ownerDevelopers.DELETE("/:id", ownerDevHandler.Delete)
 		}
 
 		// Tenant-isolated, RBAC-protected routes

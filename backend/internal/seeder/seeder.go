@@ -20,10 +20,14 @@ func strPtr(s string) *string {
 }
 
 // SeedDatabase populates idempotent development and multi-tenant testing records
-// using GORM FirstOrCreate so it can safely be executed multiple times.
+// using GORM AutoMigrate and FirstOrCreate so it can safely be executed multiple times.
 func SeedDatabase(db *gorm.DB) error {
 	if db == nil {
 		return fmt.Errorf("database instance is nil")
+	}
+
+	if err := db.AutoMigrate(&model.Agency{}, &model.User{}, &model.Project{}); err != nil {
+		return fmt.Errorf("failed to auto-migrate database schema: %w", err)
 	}
 
 	hashedBytes, err := bcrypt.GenerateFromPassword([]byte(DefaultSeedPassword), bcrypt.DefaultCost)
@@ -32,23 +36,60 @@ func SeedDatabase(db *gorm.DB) error {
 	}
 	passwordHash := string(hashedBytes)
 
-	// 1. Seed 2 Tenant Agencies
-	agency1 := model.Agency{
+	// 1. Seed 2 Tenant Agencies with complete public showcase profiles
+	agency1Seed := model.Agency{
 		Name:             "Nusantara Digital Studio",
 		Slug:             "nusantara-digital",
 		SubscriptionTier: "pro",
+		LogoURL:          strPtr("/images/agencies/nusantara-logo.jpg"),
+		BannerURL:        strPtr("/images/agencies/nusantara-banner.jpg"),
+		Phone:            strPtr("+62 21 5550 1842"),
+		Email:            strPtr("hello@nusantara.dev"),
+		PortfolioURL:     strPtr("https://nusantara.dev/portfolio"),
+		Description:      strPtr("Full-cycle product engineering studio specializing in multi-tenant B2B platforms, Go microservices, and Next.js enterprise interfaces."),
+		AverageRating:    4.9,
+		TotalReviews:     24,
 	}
 
-	if err := db.Where(model.Agency{Slug: agency1.Slug}).Attrs(agency1).FirstOrCreate(&agency1).Error; err != nil {
+	var agency1 model.Agency
+	if err = db.Where(model.Agency{Slug: agency1Seed.Slug}).Assign(model.Agency{
+		LogoURL:       agency1Seed.LogoURL,
+		BannerURL:     agency1Seed.BannerURL,
+		Phone:         agency1Seed.Phone,
+		Email:         agency1Seed.Email,
+		PortfolioURL:  agency1Seed.PortfolioURL,
+		Description:   agency1Seed.Description,
+		AverageRating: agency1Seed.AverageRating,
+		TotalReviews:  agency1Seed.TotalReviews,
+	}).Attrs(agency1Seed).FirstOrCreate(&agency1).Error; err != nil {
 		return fmt.Errorf("failed to seed agency nusantara-digital: %w", err)
 	}
 
-	agency2 := model.Agency{
+	agency2Seed := model.Agency{
 		Name:             "Garuda Creative Labs",
 		Slug:             "garuda-creative",
 		SubscriptionTier: "enterprise",
+		LogoURL:          strPtr("/images/agencies/garuda-logo.jpg"),
+		BannerURL:        strPtr("/images/agencies/garuda-banner.jpg"),
+		Phone:            strPtr("+62 22 4208 9130"),
+		Email:            strPtr("studio@garuda.dev"),
+		PortfolioURL:     strPtr("https://garuda.dev/work"),
+		Description:      strPtr("Design-forward software consultancy delivering analytics suites, design systems, and cloud-native SaaS applications for regional leaders."),
+		AverageRating:    4.8,
+		TotalReviews:     18,
 	}
-	if err := db.Where(model.Agency{Slug: agency2.Slug}).Attrs(agency2).FirstOrCreate(&agency2).Error; err != nil {
+
+	var agency2 model.Agency
+	if err = db.Where(model.Agency{Slug: agency2Seed.Slug}).Assign(model.Agency{
+		LogoURL:       agency2Seed.LogoURL,
+		BannerURL:     agency2Seed.BannerURL,
+		Phone:         agency2Seed.Phone,
+		Email:         agency2Seed.Email,
+		PortfolioURL:  agency2Seed.PortfolioURL,
+		Description:   agency2Seed.Description,
+		AverageRating: agency2Seed.AverageRating,
+		TotalReviews:  agency2Seed.TotalReviews,
+	}).Attrs(agency2Seed).FirstOrCreate(&agency2).Error; err != nil {
 		return fmt.Errorf("failed to seed agency garuda-creative: %w", err)
 	}
 
@@ -193,7 +234,7 @@ func SeedDatabase(db *gorm.DB) error {
 	usersByEmail := make(map[string]model.User, len(userSeeds))
 	for _, seed := range userSeeds {
 		var user model.User
-		if err := db.Where(model.User{Email: seed.record.Email}).Attrs(seed.record).FirstOrCreate(&user).Error; err != nil {
+		if err = db.Where(model.User{Email: seed.record.Email}).Attrs(seed.record).FirstOrCreate(&user).Error; err != nil {
 			return fmt.Errorf("failed to seed user %s: %w", seed.record.Email, err)
 		}
 		usersByEmail[user.Email] = user
@@ -225,7 +266,7 @@ func SeedDatabase(db *gorm.DB) error {
 	seededProjects := make([]model.Project, 0, len(projectSeeds))
 	for _, proj := range projectSeeds {
 		var existing model.Project
-		if err := db.Where(model.Project{
+		if err = db.Where(model.Project{
 			AgencyID: proj.AgencyID,
 			ClientID: proj.ClientID,
 			Title:    proj.Title,
@@ -236,18 +277,20 @@ func SeedDatabase(db *gorm.DB) error {
 	}
 
 	// 4. Print seeded credentials and tenant summary
-	sep := strings.Repeat("=", 86)
+	sep := strings.Repeat("=", 98)
 	fmt.Println()
 	fmt.Println(sep)
 	fmt.Println("SEVIOR DATABASE SEEDER COMPLETED (IDEMPOTENT)")
 	fmt.Println(sep)
 	fmt.Printf("Default Password (all dummy accounts): %s\n\n", DefaultSeedPassword)
 
-	fmt.Println("Agencies:")
-	fmt.Printf("  - %-26s | slug: %-18s | tier: %-10s | id: %s\n", agency1.Name, agency1.Slug, agency1.SubscriptionTier, agency1.ID)
-	fmt.Printf("  - %-26s | slug: %-18s | tier: %-10s | id: %s\n\n", agency2.Name, agency2.Slug, agency2.SubscriptionTier, agency2.ID)
+	fmt.Println("Agencies (with Public Showcase Profile):")
+	for _, ag := range []model.Agency{agency1, agency2} {
+		fmt.Printf("  - %-26s | slug: %-18s | tier: %-10s | rating: %.1f (%d reviews) | id: %s\n",
+			ag.Name, ag.Slug, ag.SubscriptionTier, ag.AverageRating, ag.TotalReviews, ag.ID)
+	}
 
-	fmt.Println("Accounts:")
+	fmt.Println("\nAccounts:")
 	fmt.Printf("  %-22s | %-24s | %-18s | %-13s | %s\n", "LABEL", "EMAIL", "USERNAME", "ROLE", "AGENCY")
 	fmt.Println("  " + strings.Repeat("-", 96))
 	for _, seed := range userSeeds {

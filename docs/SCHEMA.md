@@ -24,6 +24,14 @@ CREATE TABLE agencies (
     name VARCHAR(150) NOT NULL,
     slug VARCHAR(150) UNIQUE NOT NULL,
     subscription_tier VARCHAR(20) NOT NULL DEFAULT 'free', -- free, pro, enterprise
+    logo_url TEXT,
+    banner_url TEXT,
+    phone VARCHAR(30),
+    email VARCHAR(150),
+    portfolio_url TEXT,
+    description TEXT,
+    average_rating NUMERIC(3,2) NOT NULL DEFAULT 0,
+    total_reviews INT NOT NULL DEFAULT 0,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

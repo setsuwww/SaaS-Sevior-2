@@ -24,7 +24,7 @@ describe("session helpers & persistent redirect rules", () => {
     expect(getDashboardPathForRole("agency_owner")).toBe("/owner/dashboard");
     expect(getDashboardPathForRole("developer")).toBe("/developer/dashboard");
     expect(getDashboardPathForRole("client")).toBe("/client/dashboard");
-    expect(getDashboardPathForRole("internal_admin")).toBe("/owner/dashboard");
+    expect(getDashboardPathForRole("admin")).toBe("/owner/dashboard");
   });
 
   it("decodes valid unexpired sevior_session tokens and rejects expired or malformed ones", () => {

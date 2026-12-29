@@ -75,7 +75,7 @@ func main() {
 		protected.Use(middleware.AuthMiddleware(), middleware.TenantMiddleware())
 		{
 			admin := protected.Group("/admin")
-			admin.Use(middleware.RequireRole(middleware.RoleInternalAdmin))
+			admin.Use(middleware.RequireRole(middleware.Admin))
 			{
 				admin.GET("/health", func(c *gin.Context) {
 					c.JSON(http.StatusOK, gin.H{

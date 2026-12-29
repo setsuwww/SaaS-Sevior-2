@@ -2,7 +2,7 @@ export const SESSION_COOKIE_NAME = "sevior_session";
 export const SESSION_MAX_AGE_SECONDS = 7 * 24 * 3600;
 
 export type SessionRole =
-  | "internal_admin"
+  | "admin"
   | "agency_owner"
   | "developer"
   | "client";
@@ -54,7 +54,7 @@ export interface ApiEnvelope<T> {
 }
 
 const VALID_ROLES: ReadonlySet<string> = new Set<SessionRole>([
-  "internal_admin",
+  "admin",
   "agency_owner",
   "developer",
   "client",
@@ -84,7 +84,7 @@ export function normalizeLegacyRole(value: unknown): SessionRole | null {
     case "CLIENT":
       return "client";
     case "SUPER_ADMIN":
-      return "internal_admin";
+      return "admin";
     default:
       return null;
   }
@@ -98,7 +98,7 @@ export function getDashboardPathForRole(role: SessionRole): string {
       return "/developer/dashboard";
     case "client":
       return "/client/dashboard";
-    case "internal_admin":
+    case "admin":
       return "/owner/dashboard";
   }
 }
@@ -201,15 +201,15 @@ export function resolveAuthRedirect(
     return `/login?callbackUrl=${encodeURIComponent(pathname)}`;
   }
 
-  if (session && pathname.startsWith("/owner") && session.role !== "agency_owner" && session.role !== "internal_admin") {
+  if (session && pathname.startsWith("/owner") && session.role !== "agency_owner" && session.role !== "admin") {
     return getDashboardPathForRole(session.role);
   }
 
-  if (session && pathname.startsWith("/developer") && session.role !== "developer" && session.role !== "internal_admin") {
+  if (session && pathname.startsWith("/developer") && session.role !== "developer" && session.role !== "admin") {
     return getDashboardPathForRole(session.role);
   }
 
-  if (session && pathname.startsWith("/client") && session.role !== "client" && session.role !== "internal_admin") {
+  if (session && pathname.startsWith("/client") && session.role !== "client" && session.role !== "admin") {
     return getDashboardPathForRole(session.role);
   }
 

@@ -14,14 +14,14 @@ func GetAgencyID(c *gin.Context) string {
 }
 
 // TenantMiddleware enforces strict multi-tenant isolation using agency_id from JWT claims.
-// It rejects requests missing agency_id (except internal_admin) and blocks cross-tenant
+// It rejects requests missing agency_id (except admin) and blocks cross-tenant
 // attempts via route param or query param agency_id mismatch.
 func TenantMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		role := c.GetString("role")
 		agencyID := GetAgencyID(c)
 
-		if role == RoleInternalAdmin {
+		if role == Admin {
 			c.Next()
 			return
 		}
@@ -68,7 +68,7 @@ func TenantMiddleware() gin.HandlerFunc {
 // ValidateResourceAgency verifies that a loaded record's agency_id matches the JWT claim.
 // Returns true if access is allowed; writes 403 Forbidden and returns false otherwise.
 func ValidateResourceAgency(c *gin.Context, resourceAgencyID string) bool {
-	if c.GetString("role") == RoleInternalAdmin {
+	if c.GetString("role") == Admin {
 		return true
 	}
 	jwtAgencyID := GetAgencyID(c)
@@ -87,7 +87,7 @@ func ValidateResourceAgency(c *gin.Context, resourceAgencyID string) bool {
 // extracted exclusively from the verified JWT claims in gin.Context.
 func TenantScope(c *gin.Context) func(db *gorm.DB) *gorm.DB {
 	return func(db *gorm.DB) *gorm.DB {
-		if c.GetString("role") == RoleInternalAdmin {
+		if c.GetString("role") == Admin {
 			return db
 		}
 		agencyID := GetAgencyID(c)

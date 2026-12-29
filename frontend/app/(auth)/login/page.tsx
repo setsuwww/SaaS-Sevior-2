@@ -62,7 +62,7 @@ export default function LoginPage() {
                 };
                 toast.success("Welcome back!", { duration: 3000 });
                 const role = payload.data.role;
-                if (role === "agency_owner" || role === "internal_admin") {
+                if (role === "agency_owner" || role === "admin") {
                     router.push("/owner/dashboard");
                 } else if (role === "developer") {
                     router.push("/developer/dashboard");

@@ -89,7 +89,7 @@ func (h *AuthHandler) Register(c *gin.Context) {
 	if role == "" {
 		role = middleware.RoleAgencyOwner
 	}
-	// Never allow public self-registration as internal_admin.
+	// Never allow public self-registration as admin.
 	if role != middleware.RoleAgencyOwner && role != middleware.RoleClient && role != middleware.RoleDeveloper {
 		c.JSON(http.StatusForbidden, gin.H{
 			"success":    false,

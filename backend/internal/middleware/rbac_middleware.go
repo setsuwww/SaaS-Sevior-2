@@ -8,10 +8,10 @@ import (
 
 // Supported RBAC roles matching docs/SCHEMA.md.
 const (
-	RoleInternalAdmin = "internal_admin"
-	RoleAgencyOwner   = "agency_owner"
-	RoleDeveloper     = "developer"
-	RoleClient        = "client"
+	Admin           = "admin"
+	RoleAgencyOwner = "agency_owner"
+	RoleDeveloper   = "developer"
+	RoleClient      = "client"
 )
 
 // RequireRole restricts endpoint access to callers holding one of allowedRoles.

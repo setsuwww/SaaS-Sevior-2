@@ -108,7 +108,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
     const requestedRole = (body?.role ?? "agency_owner").trim();
     if (
       !isSessionRole(requestedRole) ||
-      requestedRole === "internal_admin"
+      requestedRole === "admin"
     ) {
       return NextResponse.json(
         {

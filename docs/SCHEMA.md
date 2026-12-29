@@ -36,7 +36,7 @@ CREATE TABLE users (
     username VARCHAR(100) UNIQUE NOT NULL,
     email VARCHAR(150) UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
-    role VARCHAR(30) NOT NULL CHECK (role IN ('internal_admin', 'agency_owner', 'developer', 'client')),
+    role VARCHAR(30) NOT NULL CHECK (role IN ('admin', 'agency_owner', 'developer', 'client')),
     avatar_url TEXT,
     job_badge VARCHAR(100) DEFAULT 'Web Development', -- e.g., Web Development, Software Engineering
     github_username VARCHAR(100),

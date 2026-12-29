@@ -24,3 +24,4 @@ AI Coding Agent Rules & Guardrails
 • Rule 4.1 (No any Type): Strict TypeScript mode enabled. Define explicit interfaces in src/types/ matching docs/servers/API_CONTRACT.md.
 • Rule 4.2 (Debounced Search): All search inputs in tables (Developers, Invoices, Git Logs) must use a 300ms debounce hook before triggering API requests.
 • Rule 4.3 (Standardized API Envelope): All Go endpoints must return JSON using the exact envelope defined in docs/servers/API_CONTRACT.md.
+• Rule 4.4 (Strict Separation): STRICT SEPARATION: Never create Next.js Route Handlers (app/api/**/route.ts). All backend logic and REST endpoints must reside exclusively in backend/ (Golang).

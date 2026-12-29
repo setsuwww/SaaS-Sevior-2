@@ -31,20 +31,20 @@ export default function SubscriptionStats({
     return (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {/* Current Plan */}
-            <div className="rounded-sm border border-gray-200 bg-white p-5 shadow-xs">
+            <div className="rounded-sm border border-ivory-300 bg-ivory-50 p-5 shadow-xs">
                 <div className="flex items-center justify-between">
                     <div>
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-charcoal-500">
                             Current Plan
                         </p>
 
-                        <h2 className="mt-1 text-xl font-bold text-gray-900">
+                        <h2 className="mt-1 text-xl font-bold text-charcoal-900">
                             {subscription.plan}
                         </h2>
                     </div>
 
-                    <div className="flex h-11 w-11 items-center justify-center rounded-sm bg-teal-50">
-                        <CreditCard className="h-5 w-5 text-teal-600" />
+                    <div className="flex h-11 w-11 items-center justify-center rounded-sm bg-forest-50">
+                        <CreditCard className="h-5 w-5 text-forest-600" />
                     </div>
                 </div>
 
@@ -60,17 +60,17 @@ export default function SubscriptionStats({
             </div>
 
             {/* Remaining */}
-            <div className="rounded-sm border border-gray-200 bg-white p-5 shadow-xs">
+            <div className="rounded-sm border border-ivory-300 bg-ivory-50 p-5 shadow-xs">
                 <div className="flex items-center justify-between">
                     <div>
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-charcoal-500">
                             Remaining
                         </p>
 
                         <h2
                             className={`mt-1 text-2xl font-bold ${isExpired
                                 ? "text-red-600"
-                                : "text-gray-900"
+                                : "text-charcoal-900"
                                 }`}
                         >
                             {isExpired
@@ -84,21 +84,21 @@ export default function SubscriptionStats({
                     </div>
                 </div>
 
-                <p className="mt-3 text-xs text-gray-500">
+                <p className="mt-3 text-xs text-charcoal-500">
                     Expires on{" "}
                     {formatDate(subscription.end_date)}
                 </p>
             </div>
 
             {/* Price */}
-            <div className="rounded-sm border border-gray-200 bg-white p-5 shadow-xs">
+            <div className="rounded-sm border border-ivory-300 bg-ivory-50 p-5 shadow-xs">
                 <div className="flex items-center justify-between">
                     <div>
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-charcoal-500">
                             Subscription Price
                         </p>
 
-                        <h2 className="mt-1 text-xl font-bold text-gray-900">
+                        <h2 className="mt-1 text-xl font-bold text-charcoal-900">
                             {formatCurrency(subscription.price)}
                         </h2>
                     </div>
@@ -108,7 +108,7 @@ export default function SubscriptionStats({
                     </div>
                 </div>
 
-                <p className="mt-3 text-xs text-gray-500">
+                <p className="mt-3 text-xs text-charcoal-500">
                     Current subscription price
                 </p>
             </div>

@@ -2,80 +2,87 @@ import { ShieldCheck, Zap, BarChart3, CreditCard, BrickWallShield, Eye } from "l
 
 const services = [
   {
+    index: "01",
     title: "Multi-Tenant Architecture",
-    description: "Safely isolate client data while managing hundreds of projects.",
-    icon: <BrickWallShield className="w-6 h-6 text-rose-600" />,
-    color: "bg-rose-50 group-hover:bg-rose-100",
-    colorHover: "hover:bg-gradient-to-tr from-rose-50 via-white to-white",
+    description: "Safely isolate agency data with strict JWT-scoped queries across hundreds of concurrent client projects.",
+    icon: BrickWallShield,
   },
   {
+    index: "02",
     title: "Role-Based Access Control",
-    description: "Assign Super Admin, Admin, Developer, and Client roles with granular permission levels.",
-    icon: <ShieldCheck className="w-6 h-6 text-green-600" />,
-    color: "bg-green-50 group-hover:bg-green-100",
-    colorHover: "hover:bg-gradient-to-tr from-green-50 via-white to-white",
+    description: "Enforce distinct workspaces for Internal Admin, Agency Owner, Developer, and Client roles.",
+    icon: ShieldCheck,
   },
   {
-    title: "Real-Time Analytics",
-    description: "Visualize agency performance, project budgets, and task completion rates instantly.",
-    icon: <BarChart3 className="w-6 h-6 text-sky-600" />,
-    color: "bg-sky-50 group-hover:bg-sky-100",
-    colorHover: "hover:bg-gradient-to-tr from-sky-50 via-white to-white",
+    index: "03",
+    title: "Multi-View Project Tracking",
+    description: "Switch seamlessly between analytics charts, data tables, Kanban boards, and milestone timelines.",
+    icon: BarChart3,
   },
   {
-    title: "Automated Billing",
-    description: "Track subscriptions, generate invoices, and handle recurring payments effortlessly.",
-    icon: <CreditCard className="w-6 h-6 text-purple-600" />,
-    color: "bg-purple-50 group-hover:bg-purple-100",
-    colorHover: "hover:bg-gradient-to-tr from-purple-50 via-white to-white",
+    index: "04",
+    title: "Invoice & Billing Control",
+    description: "Create project invoices, track payment states, and filter records by date range and status.",
+    icon: CreditCard,
   },
   {
-    title: "Visibility Access",
-    description: "Offering clients a way to view the project progress made by developers.",
-    icon: <Eye className="w-6 h-6 text-orange-600" />,
-    color: "bg-orange-50 group-hover:bg-orange-100",
-    colorHover: "hover:bg-gradient-to-tr from-orange-50 via-white to-white",
+    index: "05",
+    title: "Client Git Visibility",
+    description: "Audit branch, commit, push, and pull events from GitHub webhooks without cluttering client views.",
+    icon: Eye,
   },
   {
-    title: "High Performance",
-    description: "Powered by Golang and Next.js, experience sub-millisecond response times.",
-    icon: <Zap className="w-6 h-6 text-yellow-600" />,
-    color: "bg-yellow-50 group-hover:bg-yellow-100",
-    colorHover: "hover:bg-gradient-to-tr from-yellow-50 via-white to-white",
+    index: "06",
+    title: "Golang & Next.js Core",
+    description: "Strict separation between the Gin REST API backend and Next.js App Router frontend.",
+    icon: Zap,
   },
 ];
 
 export function Services() {
   return (
-    <section id="services" className="py-24 bg-slate-50 dark:bg-slate-950">
+    <section
+      id="services"
+      className="py-24 bg-ivory-200 dark:bg-charcoal-950 border-b border-ivory-400 dark:border-charcoal-800"
+    >
       <div className="container mx-auto px-6 max-w-7xl">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-sm font-bold text-teal-600 uppercase tracking-widest mb-3">Sevior's Services</h2>
-          <h3 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-4">
-            Everything you need to run your Agency.
-          </h3>
-          <p className="text-slate-600 dark:text-slate-400 text-lg">
-            Powerful features designed to automate the boring stuff so you can focus on writing great code and delivering value.
+        <div className="max-w-2xl mb-14">
+          <p className="text-xs font-semibold tracking-wider text-forest-700 dark:text-forest-300 mb-3">
+            Platform Capabilities
+          </p>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-charcoal-900 dark:text-ivory-100 mb-4 text-balance">
+            Everything required to run an engineering agency.
+          </h2>
+          <p className="text-charcoal-600 dark:text-charcoal-300 text-base md:text-lg leading-relaxed">
+            Built for accountability across every stage—from initial client request through final production handover.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {services.map((service, index) => (
-            <div
-              key={index}
-              className={`${service.colorHover} bg-white rounded-sm p-8 border border-slate-400 ring ring-offset-4 ring-slate-200 dark:border-slate-800 shadow-xs hover:shadow-sm hover:-translate-y-1 transition-all duration-300 group`}
-            >
-              <div className={`w-14 h-14 rounded-sm group-hover:rounded-md ${service.color} flex items-center justify-center mb-6 transform group-hover:scale-120 transition-transform duration-300`}>
-                {service.icon}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {services.map((service) => {
+            const Icon = service.icon;
+            return (
+              <div
+                key={service.index}
+                className="bg-ivory-50 dark:bg-charcoal-900 rounded-sm p-7 border border-ivory-400 dark:border-charcoal-700 transition-colors hover:border-forest-600 dark:hover:border-forest-500 flex flex-col"
+              >
+                <div className="flex items-center justify-between mb-6">
+                  <div className="w-10 h-10 rounded-sm bg-forest-100 dark:bg-forest-900/60 border border-forest-200 dark:border-forest-800 flex items-center justify-center">
+                    <Icon className="w-5 h-5 text-forest-700 dark:text-forest-300" />
+                  </div>
+                  <span className="text-xs font-mono tabular-nums text-charcoal-400 dark:text-charcoal-500">
+                    {service.index}.
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-charcoal-900 dark:text-ivory-100 mb-2.5">
+                  {service.title}
+                </h3>
+                <p className="text-sm text-charcoal-600 dark:text-charcoal-300 leading-relaxed">
+                  {service.description}
+                </p>
               </div>
-              <h4 className="text-xl font-bold text-slate-600 dark:text-white mb-3">
-                {service.title}
-              </h4>
-              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                {service.description}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

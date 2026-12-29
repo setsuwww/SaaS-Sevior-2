@@ -3,8 +3,8 @@ export default function LoadingProject() {
         <main className="space-y-8">
             {/* Header */}
             <div className="space-y-2">
-                <div className="h-7 w-40 animate-pulse rounded-md bg-muted" />
-                <div className="h-4 w-72 animate-pulse rounded-md bg-muted" />
+                <div className="h-7 w-40 animate-pulse rounded-sm bg-muted" />
+                <div className="h-4 w-72 animate-pulse rounded-sm bg-muted" />
             </div>
 
             {/* Skeleton */}
@@ -12,12 +12,12 @@ export default function LoadingProject() {
                 {Array.from({ length: 6 }).map((_, index) => (
                     <div
                         key={index}
-                        className="rounded-xl border bg-card p-6"
+                        className="rounded-sm border bg-card p-6"
                     >
                         <div className="space-y-5">
                             {/* Title */}
                             <div className="flex items-center gap-3">
-                                <div className="size-10 animate-pulse rounded-lg bg-muted" />
+                                <div className="size-10 animate-pulse rounded-sm bg-muted" />
 
                                 <div className="space-y-2">
                                     <div className="h-4 w-32 animate-pulse rounded bg-muted" />
@@ -38,13 +38,13 @@ export default function LoadingProject() {
                                     <div className="h-3 w-8 animate-pulse rounded bg-muted" />
                                 </div>
 
-                                <div className="h-2 w-full animate-pulse rounded-full bg-muted" />
+                                <div className="h-2 w-full animate-pulse rounded-sm bg-muted" />
                             </div>
 
                             {/* Stats */}
                             <div className="grid grid-cols-2 gap-3">
-                                <div className="h-16 animate-pulse rounded-lg bg-muted/60" />
-                                <div className="h-16 animate-pulse rounded-lg bg-muted/60" />
+                                <div className="h-16 animate-pulse rounded-sm bg-muted/60" />
+                                <div className="h-16 animate-pulse rounded-sm bg-muted/60" />
                             </div>
                         </div>
                     </div>

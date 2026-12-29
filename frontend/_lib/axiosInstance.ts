@@ -1,11 +1,12 @@
 import axios, { AxiosInstance } from "axios";
 import { RefreshResponse } from "@/types/Auth";
 
-export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ||
-  (typeof window === "undefined"
-    ? process.env.INTERNAL_API_URL || "http://127.0.0.1:3000"
-    : "");
+export const API_URL = (
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api/v1"
+)
+  .trim()
+  .replace(/\/+$/, "")
+  .replace(/\/api\/v1$/, "");
 
 export const authApi: AxiosInstance = axios.create({
   baseURL: `${API_URL}/auth`,

@@ -58,7 +58,7 @@ export function ProjectsCard({
             <CardHeader className="space-y-4">
                 <div className="flex items-start justify-between gap-4">
                     <div className="flex min-w-0 items-start gap-3">
-                        <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted">
+                        <div className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-muted">
                             <FolderKanban className="size-5 text-muted-foreground" />
                         </div>
 
@@ -106,7 +106,7 @@ export function ProjectsCard({
 
                 {/* Project information */}
                 <div className="grid grid-cols-2 gap-3">
-                    <div className="rounded-lg bg-muted/50 p-3">
+                    <div className="rounded-sm bg-muted/50 p-3">
                         <div className="mb-1 flex items-center gap-2 text-xs text-muted-foreground">
                             <CircleDollarSign className="size-3.5" />
                             Budget
@@ -117,7 +117,7 @@ export function ProjectsCard({
                         </p>
                     </div>
 
-                    <div className="rounded-lg bg-muted/50 p-3">
+                    <div className="rounded-sm bg-muted/50 p-3">
                         <div className="mb-1 flex items-center gap-2 text-xs text-muted-foreground">
                             <CalendarDays className="size-3.5" />
                             Deadline

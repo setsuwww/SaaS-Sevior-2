@@ -43,38 +43,38 @@ export default function AgenciesList() {
     }, []);
 
     return (
-        <div className="min-h-screen bg-gray-50/50">
+        <div className="min-h-screen bg-ivory-200/50">
             <AgenciesFilterSearch />
 
             <div className="max-w-[1600px] mx-auto p-6 lg:p-8">
                 {loading ? (
                     <div className="py-20 text-center">
-                        <div className="mx-auto w-8 h-8 border-4 border-gray-200 border-t-teal-500 rounded-full animate-spin" />
+                        <div className="mx-auto w-8 h-8 border-4 border-ivory-300 border-t-forest-600 rounded-full animate-spin" />
 
-                        <p className="mt-4 text-gray-500">
+                        <p className="mt-4 text-charcoal-500">
                             Loading agencies...
                         </p>
                     </div>
                 ) : error ? (
-                    <div className="bg-white border border-red-200 rounded-2xl p-12 text-center">
+                    <div className="bg-ivory-50 border border-red-200 rounded-sm p-12 text-center">
                         <h3 className="text-xl font-bold text-red-600">
                             Failed to load agencies
                         </h3>
 
-                        <p className="mt-2 text-gray-500">
+                        <p className="mt-2 text-charcoal-500">
                             {error}
                         </p>
                     </div>
                 ) : (
                     <>
                         <div className="mb-6 flex justify-between items-center">
-                            <h3 className="flex items-center gap-2 text-sm text-gray-500">
+                            <h3 className="flex items-center gap-2 text-sm text-charcoal-500">
                                 <Building2 className="h-4 w-4" />
                                 <span>:</span>
                                 <span>{agencies.length} Agencies Found</span>
                             </h3>
 
-                            <select className="bg-transparent text-sm font-semibold text-gray-700 focus:outline-none cursor-pointer">
+                            <select className="bg-transparent text-sm font-semibold text-charcoal-700 focus:outline-none cursor-pointer">
                                 <option>Sort by: Recommended</option>
                                 <option>Sort by: Highest Rated</option>
                                 <option>Sort by: Most Projects</option>
@@ -82,12 +82,12 @@ export default function AgenciesList() {
                         </div>
 
                         {agencies.length === 0 ? (
-                            <div className="bg-white border border-gray-200 rounded-2xl p-12 text-center">
-                                <h3 className="text-xl font-bold text-gray-900">
+                            <div className="bg-ivory-50 border border-ivory-300 rounded-sm p-12 text-center">
+                                <h3 className="text-xl font-bold text-charcoal-900">
                                     No agencies found
                                 </h3>
 
-                                <p className="mt-2 text-gray-500">
+                                <p className="mt-2 text-charcoal-500">
                                     There are currently no active agencies available.
                                 </p>
                             </div>

@@ -39,8 +39,8 @@ export function ChangePasswordDialog({ open, onClose, register, errors, onSubmit
         >
             <DialogContent>
                 <DialogHeader>
-                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-md bg-teal-50">
-                        <LockKeyhole className="h-5 w-5 text-teal-600" />
+                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-sm bg-forest-50">
+                        <LockKeyhole className="h-5 w-5 text-forest-600" />
                     </div>
 
                     <DialogTitle>
@@ -177,7 +177,7 @@ export function ChangePasswordDialog({ open, onClose, register, errors, onSubmit
                         <Button
                             type="submit"
                             disabled={submitting}
-                            className="bg-teal-600 hover:bg-teal-700"
+                            className="bg-forest-600 hover:bg-forest-700"
                         >
                             {submitting
                                 ? "Changing..."

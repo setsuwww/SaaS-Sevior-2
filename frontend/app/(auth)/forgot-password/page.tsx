@@ -40,12 +40,12 @@ export default function ForgotPasswordPage() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950 p-4 selection:bg-teal-500/30 relative">
+        <div className="min-h-screen flex items-center justify-center bg-ivory-200 dark:bg-charcoal-950 p-4 selection:bg-forest-600/30 relative">
             {/* Back Navigation */}
             <div className="absolute top-6 left-6 md:top-8 md:left-10">
                 <Link
                     href="/login"
-                    className="inline-flex items-center text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-md p-1 -ml-1"
+                    className="inline-flex items-center text-sm font-medium text-charcoal-500 dark:text-charcoal-400 hover:text-forest-600 dark:hover:text-forest-400 transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-600 rounded-sm p-1 -ml-1"
                 >
                     <ArrowLeft className="w-4 h-4 mr-2 transition-transform duration-300 group-hover:-translate-x-1" />
                     Back to login
@@ -54,17 +54,17 @@ export default function ForgotPasswordPage() {
 
             <div className="w-full max-w-md">
                 <div className="flex justify-center mb-8">
-                    <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl sm:rounded-3xl flex items-center justify-center overflow-hidden">
+                    <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-sm sm:rounded-sm flex items-center justify-center overflow-hidden">
                         <Image src="/1.png" alt="Sevior Logo" fill className="object-cover" />
                     </div>
                 </div>
 
-                <Card className="shadow-xl border-gray-200/60 dark:border-gray-800">
+                <Card className="shadow-xl border-ivory-300/60 dark:border-charcoal-800">
                     <CardHeader className="text-center pb-6">
-                        <CardTitle className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+                        <CardTitle className="text-2xl font-bold tracking-tight text-charcoal-900 dark:text-ivory-50">
                             Reset Password
                         </CardTitle>
-                        <CardDescription className="text-gray-500">
+                        <CardDescription className="text-charcoal-500">
                             Enter your email to receive a password reset link
                         </CardDescription>
                     </CardHeader>
@@ -72,11 +72,11 @@ export default function ForgotPasswordPage() {
                     <CardContent>
                         {isSuccess ? (
                             <div className="flex flex-col items-center justify-center text-center space-y-4 py-4">
-                                <div className="w-16 h-16 bg-teal-50 dark:bg-teal-900/20 text-teal-600 dark:text-teal-400 rounded-full flex items-center justify-center mb-2">
+                                <div className="w-16 h-16 bg-forest-50 dark:bg-forest-900/20 text-forest-600 dark:text-forest-400 rounded-sm flex items-center justify-center mb-2">
                                     <MailCheck className="w-8 h-8" />
                                 </div>
-                                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Check your email</h3>
-                                <p className="text-gray-500 dark:text-gray-400 text-sm max-w-[300px]">
+                                <h3 className="text-lg font-semibold text-charcoal-900 dark:text-ivory-50">Check your email</h3>
+                                <p className="text-charcoal-500 dark:text-charcoal-400 text-sm max-w-[300px]">
                                     If an account exists for that email, we have sent a password reset link. Please check your inbox.
                                 </p>
                                 <div className="pt-4">
@@ -90,13 +90,13 @@ export default function ForgotPasswordPage() {
                         ) : (
                             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
                                 <div className="space-y-2">
-                                    <Label htmlFor="email" className="text-gray-700 dark:text-gray-300">Email</Label>
+                                    <Label htmlFor="email" className="text-charcoal-700 dark:text-gray-300">Email</Label>
                                     <Input
                                         id="email"
                                         type="email"
                                         placeholder="name@example.com"
                                         disabled={isSubmitting}
-                                        className={`transition-colors ${errors.email ? "border-red-500 focus-visible:ring-red-500" : "focus-visible:ring-teal-500"}`}
+                                        className={`transition-colors ${errors.email ? "border-red-500 focus-visible:ring-red-500" : "focus-visible:ring-forest-600"}`}
                                         {...register("email")}
                                     />
                                     {errors.email && (
@@ -107,7 +107,7 @@ export default function ForgotPasswordPage() {
                                 <Button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="w-full h-11 text-base font-semibold bg-teal-600 hover:bg-teal-700 text-white transition-all shadow-md shadow-teal-500/20"
+                                    className="w-full h-11 text-base font-semibold bg-forest-600 hover:bg-forest-700 text-ivory-50 transition-all shadow-md shadow-teal-500/20"
                                 >
                                     {isSubmitting ? (
                                         <>

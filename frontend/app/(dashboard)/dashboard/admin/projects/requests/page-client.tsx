@@ -42,7 +42,7 @@ export default function ProjectRequestView({ requests }: ProjectRequestViewProps
 
             {/* Content */}
             {view === "table" ? (
-                <div className="overflow-hidden rounded-sm border border-gray-200 bg-white">
+                <div className="overflow-hidden rounded-sm border border-ivory-300 bg-ivory-50">
                     <ProjectRequestTable
                         requests={requests}
                         handleOpenDetail={handleOpenDetail}
@@ -50,7 +50,7 @@ export default function ProjectRequestView({ requests }: ProjectRequestViewProps
                     />
                 </div>
             ) : (
-                <div className="overflow-hidden rounded-sm border border-gray-200 bg-white">
+                <div className="overflow-hidden rounded-sm border border-ivory-300 bg-ivory-50">
                     <ProjectsRequestGrid requests={requests} />
                 </div>
             )}

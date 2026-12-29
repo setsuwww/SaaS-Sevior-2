@@ -77,7 +77,7 @@ export function ProjectRequestDetail({
 
                 <div className="space-y-6 px-6 py-6">
                     {/* CLIENT */}
-                    <section className="rounded-xl border bg-muted/30 p-5">
+                    <section className="rounded-sm border bg-muted/30 p-5">
                         <div className="mb-4">
                             <h3 className="font-semibold">
                                 Client Information
@@ -99,7 +99,7 @@ export function ProjectRequestDetail({
                                     alt={request.clientName}
                                 />
 
-                                <AvatarFallback className="text-lg bg-teal-600 text-white">
+                                <AvatarFallback className="text-lg bg-forest-600 text-ivory-50">
                                     {clientInitial}
                                 </AvatarFallback>
                             </Avatar>
@@ -143,8 +143,8 @@ export function ProjectRequestDetail({
 
                         <div className="space-y-5 rounded-sm border p-5">
                             <div className="flex items-center gap-2">
-                                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-teal-700 shadow-sm">
-                                    <FolderArchive className="h-4 w-4 text-white" />
+                                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-forest-700 shadow-sm">
+                                    <FolderArchive className="h-4 w-4 text-ivory-50" />
                                 </div>
 
                                 <h2 className="text-lg font-semibold flex items-center">
@@ -164,7 +164,7 @@ export function ProjectRequestDetail({
 
                             <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
                                 <div className="flex items-center space-x-2">
-                                    <div className="flex items-center justify-center w-8 h-8 rounded-full text-sky-600 bg-sky-50">
+                                    <div className="flex items-center justify-center w-8 h-8 rounded-sm text-sky-600 bg-sky-50">
                                         <TagIcon className="w-4 h-4" />
                                     </div>
                                     <div>
@@ -179,7 +179,7 @@ export function ProjectRequestDetail({
                                 </div>
 
                                 <div className="flex items-center space-x-2">
-                                    <div className="flex items-center justify-center w-8 h-8 rounded-full text-lime-600 bg-lime-50">
+                                    <div className="flex items-center justify-center w-8 h-8 rounded-sm text-lime-600 bg-lime-50">
                                         <DollarSign className="w-4 h-4" />
                                     </div>
                                     <div>
@@ -196,7 +196,7 @@ export function ProjectRequestDetail({
                                 </div>
 
                                 <div className="flex items-center space-x-2">
-                                    <div className="flex items-center justify-center w-8 h-8 rounded-full text-lime-600 bg-lime-50">
+                                    <div className="flex items-center justify-center w-8 h-8 rounded-sm text-lime-600 bg-lime-50">
                                         <DollarSign className="w-4 h-4" />
                                     </div>
                                     <div>
@@ -215,7 +215,7 @@ export function ProjectRequestDetail({
 
                             <div className="grid grid-cols-1 gap-5 border-t pt-5 sm:grid-cols-3">
                                 <div className="flex items-center space-x-2">
-                                    <div className="flex items-center justify-center w-8 h-8 rounded-full text-red-600 bg-red-50">
+                                    <div className="flex items-center justify-center w-8 h-8 rounded-sm text-red-600 bg-red-50">
                                         <Calendar className="w-4 h-4" />
                                     </div>
                                     <div>
@@ -232,7 +232,7 @@ export function ProjectRequestDetail({
                                 </div>
 
                                 <div className="flex items-center space-x-2">
-                                    <div className="flex items-center justify-center w-8 h-8 rounded-full text-olive-600 bg-olive-50">
+                                    <div className="flex items-center justify-center w-8 h-8 rounded-sm text-olive-600 bg-olive-50">
                                         <Paperclip className="w-4 h-4" />
                                     </div>
                                     <div>
@@ -277,7 +277,7 @@ export function ProjectRequestDetail({
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-5 rounded-xl border p-5 sm:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-5 rounded-sm border p-5 sm:grid-cols-3">
                             <div>
                                 <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                                     Request ID

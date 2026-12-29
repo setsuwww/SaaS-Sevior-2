@@ -21,9 +21,9 @@ export default function Loading() {
             </div>
 
             {/* TABLE */}
-            <div className="overflow-hidden rounded-sm border border-gray-200 bg-white">
+            <div className="overflow-hidden rounded-sm border border-ivory-300 bg-ivory-50">
                 {/* TABLE HEADER */}
-                <div className="border-b border-gray-200 px-6 py-4">
+                <div className="border-b border-ivory-300 px-6 py-4">
                     <div className="grid grid-cols-5 gap-4">
                         <Skeleton className="h-4 w-24 rounded-sm" />
                         <Skeleton className="h-4 w-28 rounded-sm" />
@@ -34,7 +34,7 @@ export default function Loading() {
                 </div>
 
                 {/* TABLE ROWS */}
-                <div className="divide-y divide-gray-100">
+                <div className="divide-y divide-ivory-300">
                     {Array.from({ length: 6 }).map((_, index) => (
                         <div
                             key={index}
@@ -42,7 +42,7 @@ export default function Loading() {
                         >
                             {/* DEVELOPER */}
                             <div className="flex items-center gap-3">
-                                <Skeleton className="h-9 w-9 shrink-0 rounded-full" />
+                                <Skeleton className="h-9 w-9 shrink-0 rounded-sm" />
 
                                 <div className="space-y-2">
                                     <Skeleton className="h-4 w-28 rounded-sm" />
@@ -57,7 +57,7 @@ export default function Loading() {
                             <Skeleton className="h-4 w-28 rounded-sm" />
 
                             {/* STATUS */}
-                            <Skeleton className="h-6 w-16 rounded-full" />
+                            <Skeleton className="h-6 w-16 rounded-sm" />
 
                             {/* ACTIONS */}
                             <div className="ml-auto flex items-center gap-2">

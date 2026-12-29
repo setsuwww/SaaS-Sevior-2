@@ -25,12 +25,12 @@ export function AgencyCard({ agency }: AgencyCardProps) {
     const projectsCompleted = 0;
 
     return (
-        <div className="overflow-hidden rounded-2xl border border-border bg-card">
+        <div className="overflow-hidden rounded-sm border border-border bg-card">
             {/* Banner */}
             <div className={`relative h-20 bg-gradient-to-r ${theme.banner}`}>
                 {/* Avatar */}
                 <div className="absolute -bottom-10 left-6">
-                    <div className="h-20 w-20 overflow-hidden rounded-full border-4 border-card bg-card shadow-sm">
+                    <div className="h-20 w-20 overflow-hidden rounded-sm border-4 border-card bg-card shadow-sm">
                         {agency.ProfileImage ? (
                             <img
                                 src={getImageUrl(agency.ProfileImage) ?? "/default-profile.png"}
@@ -39,7 +39,7 @@ export function AgencyCard({ agency }: AgencyCardProps) {
                             />
                         ) : (
                             <div className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${theme.avatar}`}>
-                                <span className="text-3xl font-bold text-white">
+                                <span className="text-3xl font-bold text-ivory-50">
                                     {agency.AgencyName?.charAt(0) || "A"}
                                 </span>
                             </div>
@@ -50,17 +50,17 @@ export function AgencyCard({ agency }: AgencyCardProps) {
 
             {/* Content */}
             <div className="px-6 pb-6 pt-14">
-                <h3 className="text-xl font-bold text-gray-600">
+                <h3 className="text-xl font-bold text-charcoal-600">
                     {agency.AgencyName}
                 </h3>
 
                 <div className="mt-2 flex flex-col gap-1">
-                    <p className="flex items-center gap-2 text-sm text-gray-500">
+                    <p className="flex items-center gap-2 text-sm text-charcoal-500">
                         <Phone className="h-4 w-4" />
                         {getPhoneFormat(agency.Contact)}
                     </p>
 
-                    <p className="flex items-center gap-2 text-sm text-gray-500">
+                    <p className="flex items-center gap-2 text-sm text-charcoal-500">
                         <MailIcon className="h-4 w-4" />
                         {agency.Email}
                     </p>
@@ -72,7 +72,7 @@ export function AgencyCard({ agency }: AgencyCardProps) {
                         {agency.OwnerName}
                     </p>
 
-                    <div className="h-1 w-1 rounded-full bg-gray-500" />
+                    <div className="h-1 w-1 rounded-full bg-charcoal-400" />
 
                     <div className="flex items-center gap-1 text-xs text-red-700">
                         <MapPin className="h-3 w-3" />
@@ -82,15 +82,15 @@ export function AgencyCard({ agency }: AgencyCardProps) {
                     </div>
                 </div>
 
-                <p className="mt-4 text-sm line-clamp-3 leading-relaxed text-gray-500">
+                <p className="mt-4 text-sm line-clamp-3 leading-relaxed text-charcoal-500">
                     {agency.Description || "No description available."}
                 </p>
 
                 <div className="mt-4">
                     <div className="flex items-center gap-2">
-                        <Folder className="h-4 w-4 text-gray-600" />
+                        <Folder className="h-4 w-4 text-charcoal-600" />
 
-                        <p className="text-xs font-medium text-gray-700">
+                        <p className="text-xs font-medium text-charcoal-700">
                             {projectsCompleted} Projects Completed
                         </p>
                     </div>

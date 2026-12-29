@@ -39,7 +39,7 @@ export default function ProjectsView({ projects, projectCount }: ProjectsViewPro
                     <Button type="button" variant="outline" onClick={() => router.push("/dashboard/admin/projects/requests")}>
                         Requested Project
                         {projectCount !== 0 && (
-                            <span className="ml-1 inline-flex min-w-4 items-center justify-center rounded-xs bg-red-500 px-1.5 py-0.5 text-xs font-semibold leading-none text-white">
+                            <span className="ml-1 inline-flex min-w-4 items-center justify-center rounded-xs bg-red-500 px-1.5 py-0.5 text-xs font-semibold leading-none text-ivory-50">
                                 {projectCount}
                             </span>
                         )}
@@ -69,7 +69,7 @@ export default function ProjectsView({ projects, projectCount }: ProjectsViewPro
 
             {/* Content */}
             {view === "table" ? (
-                <div className="overflow-hidden rounded-sm border border-gray-200 bg-white">
+                <div className="overflow-hidden rounded-sm border border-ivory-300 bg-ivory-50">
                     <ProjectsTable
                         projects={projects}
                         handleOpenDetail={(project) => {
@@ -87,7 +87,7 @@ export default function ProjectsView({ projects, projectCount }: ProjectsViewPro
                     />
                 </div>
             ) : (
-                <div className="overflow-hidden rounded-sm border border-gray-200 bg-white">
+                <div className="overflow-hidden rounded-sm border border-ivory-300 bg-ivory-50">
                     <ProjectsGrid projects={projects} />
                 </div>
             )}

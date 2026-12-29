@@ -12,7 +12,7 @@ export function ProjectsRequestGrid({
             {requests.map((request) => (
                 <div
                     key={request.id}
-                    className="rounded-xl border bg-card p-5"
+                    className="rounded-sm border bg-card p-5"
                 >
                     <div className="space-y-4">
                         {/* PROJECT */}

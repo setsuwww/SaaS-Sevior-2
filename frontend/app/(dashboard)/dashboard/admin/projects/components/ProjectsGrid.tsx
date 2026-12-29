@@ -8,7 +8,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
             {projects.map((project) => (
                 <div
                     key={project.id}
-                    className="rounded-xl border bg-card p-5"
+                    className="rounded-sm border bg-card p-5"
                 >
                     <div className="space-y-4">
                         <div>
@@ -32,9 +32,9 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
                                 </span>
                             </div>
 
-                            <div className="h-2 overflow-hidden rounded-full bg-muted">
+                            <div className="h-2 overflow-hidden rounded-sm bg-muted">
                                 <div
-                                    className="h-full rounded-full bg-primary"
+                                    className="h-full rounded-sm bg-primary"
                                     style={{
                                         width: `${project.progress ?? 0}%`,
                                     }}

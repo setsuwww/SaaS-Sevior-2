@@ -87,11 +87,11 @@ export default function ClientRegistrationPage() {
     return (
         <OnboardingLayout loading={isSubmitting}>
             <div className="flex justify-between items-center mb-8">
-                <h4 className="text-sm font-semibold text-teal-600 uppercase tracking-wider">1. Account Profile</h4>
+                <h4 className="text-sm font-semibold text-forest-600 uppercase tracking-wider">1. Account Profile</h4>
             </div>
 
             {error && (
-                <div className="mb-6 p-3 rounded-lg border border-red-200 bg-red-50 dark:border-red-900/50 dark:bg-red-900/20 flex items-start gap-3">
+                <div className="mb-6 p-3 rounded-sm border border-red-200 bg-red-50 dark:border-red-900/50 dark:bg-red-900/20 flex items-start gap-3">
                     <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
                     <p className="text-sm font-medium text-red-800 dark:text-red-300">{error}</p>
                 </div>
@@ -106,7 +106,7 @@ export default function ClientRegistrationPage() {
                         disabled={isSubmitting}
                         value={form.full_name}
                         onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                        className="h-11 bg-white border-gray-200 dark:bg-gray-900 dark:border-gray-800 disabled:opacity-50"
+                        className="h-11 bg-ivory-50 border-ivory-300 dark:bg-charcoal-900 dark:border-charcoal-800 disabled:opacity-50"
                     />
                 </div>
                 <div className="space-y-3">
@@ -118,7 +118,7 @@ export default function ClientRegistrationPage() {
                         disabled={isSubmitting}
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        className="h-11 bg-white border-gray-200 dark:bg-gray-900 dark:border-gray-800 disabled:opacity-50"
+                        className="h-11 bg-ivory-50 border-ivory-300 dark:bg-charcoal-900 dark:border-charcoal-800 disabled:opacity-50"
                     />
                 </div>
                 <div className="space-y-3">
@@ -130,7 +130,7 @@ export default function ClientRegistrationPage() {
                         disabled={isSubmitting}
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        className="h-11 bg-white border-gray-200 dark:bg-gray-900 dark:border-gray-800 disabled:opacity-50"
+                        className="h-11 bg-ivory-50 border-ivory-300 dark:bg-charcoal-900 dark:border-charcoal-800 disabled:opacity-50"
                     />
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -144,7 +144,7 @@ export default function ClientRegistrationPage() {
                             disabled={isSubmitting}
                             value={form.password}
                             onChange={(e) => setForm({ ...form, password: e.target.value })}
-                            className="h-11 bg-white border-gray-200 dark:bg-gray-900 dark:border-gray-800 disabled:opacity-50"
+                            className="h-11 bg-ivory-50 border-ivory-300 dark:bg-charcoal-900 dark:border-charcoal-800 disabled:opacity-50"
                         />
                     </div>
                     <div className="space-y-3">
@@ -157,7 +157,7 @@ export default function ClientRegistrationPage() {
                             disabled={isSubmitting}
                             value={form.confirm_password}
                             onChange={(e) => setForm({ ...form, confirm_password: e.target.value })}
-                            className="h-11 bg-white border-gray-200 dark:bg-gray-900 dark:border-gray-800 disabled:opacity-50"
+                            className="h-11 bg-ivory-50 border-ivory-300 dark:bg-charcoal-900 dark:border-charcoal-800 disabled:opacity-50"
                         />
                     </div>
                 </div>
@@ -166,7 +166,7 @@ export default function ClientRegistrationPage() {
                     <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full flex items-center justify-center space-x-2 h-12 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold transition-all disabled:opacity-80 disabled:cursor-not-allowed shadow-md shadow-teal-500/20"
+                        className="w-full flex items-center justify-center space-x-2 h-12 rounded-sm bg-forest-600 hover:bg-forest-700 text-ivory-50 font-semibold transition-all disabled:opacity-80 disabled:cursor-not-allowed shadow-md shadow-teal-500/20"
                     >
                         {status === "creating" && (
                             <>

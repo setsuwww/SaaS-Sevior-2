@@ -12,8 +12,8 @@ export function SectionHeaderSkeleton({
     return (
         <div className="flex items-center gap-4">
             {/* ICON */}
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-teal-700/10">
-                <Icon className="h-6 w-6 animate-pulse text-teal-700/40" />
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-forest-700/10">
+                <Icon className="h-6 w-6 animate-pulse text-forest-700/40" />
             </div>
 
             {/* TITLE */}

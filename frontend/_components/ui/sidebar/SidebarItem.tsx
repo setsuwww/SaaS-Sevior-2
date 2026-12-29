@@ -24,15 +24,15 @@ export function SidebarItem({ title, href, icon: Icon, isCollapsed }: SidebarIte
                 onClick={() => {
                     if (window.innerWidth < 1024) setIsOpen(false);
                 }}
-                className={`flex items-center rounded-md transition-colors relative group h-10 ${isCollapsed ? "justify-center w-10 mx-auto" : "px-3"
+                className={`flex items-center rounded-sm transition-colors relative group h-10 ${isCollapsed ? "justify-center w-10 mx-auto" : "px-3"
                     } ${isActive
-                        ? "text-gray-800 font-medium"
-                        : "text-gray-500 hover:text-gray-900 font-normal"
+                        ? "text-charcoal-800 font-medium"
+                        : "text-charcoal-500 hover:text-charcoal-900 font-normal"
                     }`}
             >
                 {Icon && (
                     <Icon
-                        className={`w-5 h-5 shrink-0 ${isCollapsed ? "" : "mr-3"} ${isActive ? "text-teal-600" : "text-gray-400 group-hover:text-gray-600"
+                        className={`w-5 h-5 shrink-0 ${isCollapsed ? "" : "mr-3"} ${isActive ? "text-forest-600" : "text-charcoal-400 group-hover:text-charcoal-600"
                             }`}
                     />
                 )}

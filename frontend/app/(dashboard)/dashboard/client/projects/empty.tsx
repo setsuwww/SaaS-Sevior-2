@@ -1,6 +1,6 @@
 export default function EmptyProject() {
    return (
-      <div className="flex mt-6 min-h-48 items-center justify-center rounded-xl border border-dashed">
+      <div className="flex mt-6 min-h-48 items-center justify-center rounded-sm border border-dashed">
          <div className="text-center">
             <h3 className="text-sm font-medium">
                No projects yet

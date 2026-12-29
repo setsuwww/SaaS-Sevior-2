@@ -38,10 +38,10 @@ export function getStatusClass(status: string) {
             return "border-red-200 bg-red-50 text-red-700";
 
         case "expired":
-            return "border-gray-200 bg-gray-100 text-gray-600";
+            return "border-ivory-300 bg-ivory-100 text-charcoal-600";
 
         default:
-            return "border-gray-200 bg-gray-50 text-gray-600";
+            return "border-ivory-300 bg-ivory-200 text-charcoal-600";
     }
 }
 

@@ -25,7 +25,7 @@ export function AgenciesFilterSearch() {
                     <Input
                         type="search"
                         placeholder="Search by agency-name ..."
-                        className="h-9 w-full bg-gray-50 sm:w-[360px]"
+                        className="h-9 w-full bg-ivory-200 sm:w-[360px]"
                     />
                 </div>
             }

@@ -42,16 +42,16 @@ export function DeveloperEditModal({
 }: DeveloperEditModalProps) {
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-sm bg-white p-6 shadow-xl">
+            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-sm bg-ivory-50 p-6 shadow-xl">
 
                 {/* HEADER */}
                 <div className="mb-6 flex items-start justify-between">
                     <div>
-                        <h2 className="text-lg font-semibold text-gray-900">
+                        <h2 className="text-lg font-semibold text-charcoal-900">
                             Edit Developer
                         </h2>
 
-                        <p className="mt-1 text-sm text-gray-500">
+                        <p className="mt-1 text-sm text-charcoal-500">
                             Update {developer.FullName}'s information.
                         </p>
                     </div>
@@ -60,7 +60,7 @@ export function DeveloperEditModal({
                         type="button"
                         onClick={handleClose}
                         disabled={submitting}
-                        className="text-gray-400 transition hover:text-gray-700 disabled:cursor-not-allowed"
+                        className="text-charcoal-400 transition hover:text-charcoal-700 disabled:cursor-not-allowed"
                     >
                         <X className="h-5 w-5" />
                     </button>
@@ -79,7 +79,7 @@ export function DeveloperEditModal({
                 >
                     {/* FULL NAME */}
                     <div>
-                        <label className="mb-1.5 block text-sm font-medium text-gray-800">
+                        <label className="mb-1.5 block text-sm font-medium text-charcoal-800">
                             Full Name
                         </label>
 
@@ -98,7 +98,7 @@ export function DeveloperEditModal({
 
                     {/* EMAIL */}
                     <div>
-                        <label className="mb-1.5 block text-sm font-medium text-gray-800">
+                        <label className="mb-1.5 block text-sm font-medium text-charcoal-800">
                             Email
                         </label>
 
@@ -117,7 +117,7 @@ export function DeveloperEditModal({
 
                     {/* PHONE */}
                     <div>
-                        <label className="mb-1.5 block text-sm font-medium text-gray-800">
+                        <label className="mb-1.5 block text-sm font-medium text-charcoal-800">
                             Phone
                         </label>
 
@@ -136,7 +136,7 @@ export function DeveloperEditModal({
 
                     {/* BIOGRAPHY */}
                     <div>
-                        <label className="mb-1.5 block text-sm font-medium text-gray-800">
+                        <label className="mb-1.5 block text-sm font-medium text-charcoal-800">
                             Biography
                         </label>
 
@@ -150,13 +150,13 @@ export function DeveloperEditModal({
                             }
                             rows={4}
                             disabled={submitting}
-                            className="w-full resize-none rounded-sm border border-gray-200 px-3 py-2 text-sm outline-none transition focus:border-gray-400 disabled:bg-gray-100"
+                            className="w-full resize-none rounded-sm border border-ivory-300 px-3 py-2 text-sm outline-none transition focus:border-ivory-500 disabled:bg-ivory-100"
                         />
                     </div>
 
                     {/* STATUS */}
                     <div>
-                        <label className="mb-1.5 block text-sm font-medium text-gray-800">
+                        <label className="mb-1.5 block text-sm font-medium text-charcoal-800">
                             Status
                         </label>
 
@@ -173,7 +173,7 @@ export function DeveloperEditModal({
                                 )
                             }
                             disabled={submitting}
-                            className="w-full rounded-sm border border-gray-200 px-3 py-2 text-sm outline-none transition focus:border-gray-400 disabled:bg-gray-100"
+                            className="w-full rounded-sm border border-ivory-300 px-3 py-2 text-sm outline-none transition focus:border-ivory-500 disabled:bg-ivory-100"
                         >
                             <option value="ACTIVE">
                                 Active
@@ -186,7 +186,7 @@ export function DeveloperEditModal({
                     </div>
 
                     {/* FOOTER */}
-                    <div className="flex justify-end gap-2 border-t border-gray-200 pt-5">
+                    <div className="flex justify-end gap-2 border-t border-ivory-300 pt-5">
                         <Button
                             type="button"
                             variant="outline"

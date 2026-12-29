@@ -137,13 +137,13 @@ describe("apiClient credentials & envelope handling", () => {
     expect(res.success).toBe(true);
     expect(res.data[0]).toEqual({ id: "1", name: "Sevior Alpha Studio", slug: "sevior-alpha" });
     expect(fetchSpy).toHaveBeenCalledWith(
-      "/api/v1/public/agencies",
+      "http://localhost:8080/api/v1/public/agencies",
       expect.objectContaining({ credentials: "include" })
     );
   });
 
   it("throws typed error with status and errorCode when API returns 403", async () => {
-    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
       new Response(
         JSON.stringify({
           success: false,
@@ -160,5 +160,9 @@ describe("apiClient credentials & envelope handling", () => {
       status: 403,
       errorCode: "TENANT_ISOLATION_VIOLATION",
     });
+    expect(fetchSpy).toHaveBeenCalledWith(
+      "http://localhost:8080/api/v1/owner/projects/proj-beta-001",
+      expect.objectContaining({ credentials: "include" })
+    );
   });
 });

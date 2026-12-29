@@ -13,6 +13,7 @@ async function refreshAccessToken(): Promise<string> {
             headers: {
                 Cookie: cookieStore.toString(),
             },
+            credentials: "include",
             cache: "no-store",
         }
     );
@@ -43,6 +44,7 @@ export async function serverFetch<T>(
                 Cookie: cookieStore.toString(),
                 Authorization: `Bearer ${accessToken}`,
             },
+            credentials: "include",
             cache: "no-store",
         }
     );
@@ -59,6 +61,7 @@ export async function serverFetch<T>(
                     Cookie: cookieStore.toString(),
                     Authorization: `Bearer ${accessToken}`,
                 },
+                credentials: "include",
                 cache: "no-store",
             }
         );

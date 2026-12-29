@@ -1,0 +1,150 @@
+================================================================================
+PANDUAN INSTALASI & PENJALANAN FRONTEND (NEXT.JS) — SEVIOR SAAS
+================================================================================
+
+Dokumen ini menjelaskan langkah lengkap menyiapkan, menjalankan, menguji, dan
+membangun aplikasi frontend Sevior yang berada di folder `frontend/`.
+
+Catatan Arsitektur Penting (Strict Separation):
+- Aplikasi ini TIDAK menggunakan Bun (`bun.lock` telah dihapus) dan sepenuhnya
+  menggunakan npm (`package-lock.json`).
+- Aplikasi ini TIDAK memiliki Next.js API Route Handlers (`app/api/` maupun
+  `src/app/api/`). Seluruh endpoint REST (`/api/v1/*`) dilayani langsung oleh
+  backend Golang (Gin) pada `http://localhost:8080/api/v1` menggunakan
+  `credentials: "include"` untuk cookie sesi HttpOnly (`sevior_session`).
+
+
+1. PRASYARAT SISTEM
+--------------------------------------------------------------------------------
+Pastikan perangkat Anda sudah terpasang:
+- Node.js versi 20 LTS atau lebih baru (disarankan v20.x atau v22.x)
+  Cek versi:
+      node -v
+- npm versi 10 atau lebih baru (biasanya sudah terpasang bersama Node.js)
+  Cek versi:
+      npm -v
+- Git (untuk mengkloning repository)
+- Backend Golang sudah berjalan di `http://localhost:8080` agar fitur login,
+  register, direktori agensi publik, dan dashboard dapat berfungsi penuh.
+  (Lihat `backend/instruction.txt` untuk panduan setup backend.)
+
+
+2. INSTALASI DEPENDENCIES
+--------------------------------------------------------------------------------
+Karena repository ini menggunakan npm workspaces pada root proyek, Anda cukup
+menjalankan instalasi dari root repository:
+
+    npm install
+
+Jika Anda ingin menjalankan instalasi cepat tanpa mengunduh binary browser
+Cypress (sekitar ~500MB), gunakan perintah berikut:
+
+    CYPRESS_INSTALL_BINARY=0 npm install
+
+(Pada Windows PowerShell):
+    $env:CYPRESS_INSTALL_BINARY="0"; npm install
+
+Jika Anda berada langsung di dalam folder `frontend/` dan ingin memasang ulang
+dependencies saja:
+    cd frontend
+    npm install
+
+
+3. KONFIGURASI ENVIRONMENT (.env.local)
+--------------------------------------------------------------------------------
+Buat file baru bernama `.env.local` di dalam folder `frontend/`:
+    frontend/.env.local
+
+Isi dengan konfigurasi berikut:
+
+    NEXT_PUBLIC_API_URL=http://localhost:8080/api/v1
+
+Penjelasan variabel:
+- NEXT_PUBLIC_API_URL : URL dasar server REST API backend Golang (Gin).
+  Pastikan tidak ada trailing slash (`/`) di akhir URL dan pastikan backend
+  mengizinkan origin `http://localhost:3000` pada konfigurasi CORS dengan
+  `AllowCredentials: true`.
+
+Catatan:
+- File `.env.local` bersifat rahasia/lokal dan TIDAK boleh di-commit ke Git.
+- Jangan pernah menambahkan API key pribadi (service role key, database URL,
+  JWT secret) ke variabel berawalan `NEXT_PUBLIC_`.
+
+
+4. MENJALANKAN DEVELOPMENT SERVER
+--------------------------------------------------------------------------------
+Dari root repository:
+    npm run dev
+
+Atau dari dalam folder `frontend/`:
+    cd frontend
+    npm run dev
+
+Setelah server berjalan, buka browser dan akses:
+    http://localhost:3000
+
+Halaman utama:
+- Landing Page       : http://localhost:3000/
+- Halaman Login      : http://localhost:3000/login
+- Pilihan Registrasi : http://localhost:3000/register
+- Dashboard Owner    : http://localhost:3000/owner/dashboard
+- Dashboard Developer: http://localhost:3000/developer/dashboard
+- Dashboard Client   : http://localhost:3000/client/dashboard
+
+
+5. BUILD & MENJALANKAN MODE PRODUCTION
+--------------------------------------------------------------------------------
+Untuk membuat build produksi Next.js:
+    npm run build
+
+Untuk menjalankan hasil build produksi di port 3000:
+    npm run start
+
+
+6. MENJALANKAN AUTOMATED TESTING
+--------------------------------------------------------------------------------
+A. Unit Test (Vitest + React Testing Library)
+   Menguji helper sesi JWT, redirect rules `middleware.ts`, serta pengiriman
+   `credentials: "include"` pada API client:
+
+       npm run test
+
+B. End-to-End Test (Cypress)
+   Pastikan:
+   1. Backend Golang berjalan di `http://localhost:8080`
+   2. Frontend Next.js berjalan di `http://localhost:3000`
+   3. Binary Cypress sudah terpasang (jika sebelumnya memakai
+      `CYPRESS_INSTALL_BINARY=0`, jalankan `npx cypress install` terlebih dulu)
+
+   Lalu jalankan:
+       npm run test:e2e
+
+   Jika backend berjalan di URL lain, Anda bisa mengirim variabel `API_URL`:
+       npx cypress run --env API_URL=http://localhost:8080/api/v1
+
+
+7. PEMERIKSAAN LINT & DESIGN SYSTEM
+--------------------------------------------------------------------------------
+- Menjalankan ESLint:
+      npm run lint
+
+- Design System Tailwind v4 didefinisikan pada `frontend/app/globals.css`:
+  * ivory    (Base #f3ecda di ivory-200, tanpa #ffffff murni)
+  * charcoal (Base #272928 di charcoal-900)
+  * forest   (Base #3d634d di forest-600)
+  * Radius tajam: hanya `rounded-xs` (2px) atau `rounded-sm` (4px).
+
+
+8. TROUBLESHOOTING UMUM
+--------------------------------------------------------------------------------
+- Error CORS atau cookie `sevior_session` tidak tersimpan:
+  Pastikan `FRONTEND_URL="http://localhost:3000"` di `backend/.env`, dan akses
+  aplikasi melalui `http://localhost:3000` (bukan `127.0.0.1:3000` agar domain
+  cookie konsisten).
+- Halaman login/dashboard gagal mengambil data:
+  Pastikan server backend aktif dan `NEXT_PUBLIC_API_URL` mengarah ke
+  `http://localhost:8080/api/v1`.
+- Error `Cannot read properties of null (reading 'matches')` saat `npm install`:
+  Hapus sisa `node_modules` lama (terutama bekas Bun), lalu jalankan ulang
+  `npm install` agar `package-lock.json` dibuat ulang dengan bersih.
+================================================================================

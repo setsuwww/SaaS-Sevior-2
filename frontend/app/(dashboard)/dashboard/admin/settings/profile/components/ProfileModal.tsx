@@ -52,20 +52,20 @@ export default function ProfileModal({
     const theme = PROFILE_THEMES[profileTheme] ?? PROFILE_THEMES["slate-teal"];
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-            <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-sm bg-white">
+            <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-sm bg-ivory-50">
                 <form onSubmit={onSubmit}>
                     {/* Header */}
-                    <div className="flex items-center justify-between border-b border-gray-200 p-6">
+                    <div className="flex items-center justify-between border-b border-ivory-300 p-6">
                         <div className="flex items-center gap-4">
-                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-teal-700 shadow-sm">
-                                <Building2 className="h-6 w-6 text-white" />
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-forest-700 shadow-sm">
+                                <Building2 className="h-6 w-6 text-ivory-50" />
                             </div>
                             <div>
-                                <h2 className="text-xl font-bold text-gray-900">
+                                <h2 className="text-xl font-bold text-charcoal-900">
                                     Edit Profile
                                 </h2>
 
-                                <p className="text-sm text-gray-500">
+                                <p className="text-sm text-charcoal-500">
                                     Update your personal and agency information.
                                 </p>
                             </div>
@@ -74,7 +74,7 @@ export default function ProfileModal({
                         <button
                             type="button"
                             onClick={onClose}
-                            className="rounded-sm p-2 transition-colors hover:bg-gray-100"
+                            className="rounded-sm p-2 transition-colors hover:bg-ivory-100"
                         >
                             <X className="h-5 w-5" />
                         </button>
@@ -83,11 +83,11 @@ export default function ProfileModal({
                     <div className="space-y-6 p-6">
                         <section>
                             <div className="mb-5">
-                                <h3 className="text-lg font-semibold text-gray-900">
+                                <h3 className="text-lg font-semibold text-charcoal-900">
                                     Banner Appearance
                                 </h3>
 
-                                <p className="text-sm text-gray-500">
+                                <p className="text-sm text-charcoal-500">
                                     Choose a color theme for your profile banner.
                                 </p>
                             </div>
@@ -101,14 +101,14 @@ export default function ProfileModal({
                                         <button key={theme} type="button" onClick={() => onProfileThemeChange(theme)}
                                             className="group flex flex-col items-center gap-2"
                                         >
-                                            <div className={`relative h-12 w-12 rounded-full bg-gradient-to-br ${config.avatar} transition-all duration-200
+                                            <div className={`relative h-12 w-12 rounded-sm bg-gradient-to-br ${config.avatar} transition-all duration-200
                                                     ${isSelected
                                                     ? "ring-2 ring-gray-400 ring-offset-2"
                                                     : "hover:scale-105"
                                                 }`}
                                             >
                                                 <div className="flex h-full w-full items-center justify-center">
-                                                    <span className="text-sm font-semibold text-white">
+                                                    <span className="text-sm font-semibold text-ivory-50">
                                                         A
                                                     </span>
                                                 </div>
@@ -116,8 +116,8 @@ export default function ProfileModal({
 
                                             <span
                                                 className={`text-xs font-medium ${isSelected
-                                                    ? "text-gray-900"
-                                                    : "text-gray-500"
+                                                    ? "text-charcoal-900"
+                                                    : "text-charcoal-500"
                                                     }`}
                                             >
                                                 {config.label}
@@ -132,7 +132,7 @@ export default function ProfileModal({
 
                         <section>
                             <div className="flex items-center gap-5">
-                                <div className="h-16 w-16 overflow-hidden rounded-full border border-gray-200 bg-gray-100">
+                                <div className="h-16 w-16 overflow-hidden rounded-sm border border-ivory-300 bg-ivory-100">
                                     {userImagePreview ? (
                                         <img
                                             src={userImagePreview}
@@ -141,7 +141,7 @@ export default function ProfileModal({
                                         />
                                     ) : (
                                         <div className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${PROFILE_THEMES[profileTheme].avatar}`}>
-                                            <span className="text-2xl font-bold text-white">
+                                            <span className="text-2xl font-bold text-ivory-50">
                                                 {profile.FullName?.charAt(
                                                     0,
                                                 ) || "A"}
@@ -166,7 +166,7 @@ export default function ProfileModal({
 
                                     {userImage && (
                                         <div className="mt-2 flex items-center gap-2">
-                                            <p className="text-xs text-gray-500">
+                                            <p className="text-xs text-charcoal-500">
                                                 {userImage.name}
                                             </p>
 
@@ -182,7 +182,7 @@ export default function ProfileModal({
                                         </div>
                                     )}
 
-                                    <p className="mt-1 text-xs text-gray-400">
+                                    <p className="mt-1 text-xs text-charcoal-400">
                                         PNG, JPG or WEBP
                                     </p>
                                 </div>
@@ -194,13 +194,13 @@ export default function ProfileModal({
                         {/* ================================================= */}
 
                         <section>
-                            <h3 className="mb-4 text-lg font-semibold text-gray-900">
+                            <h3 className="mb-4 text-lg font-semibold text-charcoal-900">
                                 Personal Information
                             </h3>
 
                             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                 <div>
-                                    <Label className="mb-2 block text-sm font-medium text-gray-700">
+                                    <Label className="mb-2 block text-sm font-medium text-charcoal-700">
                                         Full Name
                                     </Label>
 
@@ -209,7 +209,7 @@ export default function ProfileModal({
                                             required:
                                                 "Full name is required.",
                                         })}
-                                        className="w-full rounded-sm border border-gray-300 px-4 py-2.5 outline-none focus:ring-2 focus:ring-teal-500"
+                                        className="w-full rounded-sm border border-ivory-400 px-4 py-2.5 outline-none focus:ring-2 focus:ring-forest-600"
                                     />
 
                                     {errors.fullName && (
@@ -220,12 +220,12 @@ export default function ProfileModal({
                                 </div>
 
                                 <div>
-                                    <Label className="mb-2 block text-sm font-medium text-gray-700">
+                                    <Label className="mb-2 block text-sm font-medium text-charcoal-700">
                                         Email
                                     </Label>
 
                                     <Input type="email" {...register("email", { required: "Email is required." })}
-                                        className="w-full rounded-sm border border-gray-300 px-4 py-2.5 outline-none focus:ring-2 focus:ring-teal-500" />
+                                        className="w-full rounded-sm border border-ivory-400 px-4 py-2.5 outline-none focus:ring-2 focus:ring-forest-600" />
 
                                     {errors.email && (
                                         <p className="mt-1 text-xs text-red-500">
@@ -235,18 +235,18 @@ export default function ProfileModal({
                                 </div>
 
                                 <div>
-                                    <Label className="mb-2 block text-sm font-medium text-gray-700">
+                                    <Label className="mb-2 block text-sm font-medium text-charcoal-700">
                                         Phone
                                     </Label>
 
                                     <Input {...register("phone")}
-                                        className="w-full rounded-sm border border-gray-300 px-4 py-2.5 outline-none focus:ring-2 focus:ring-teal-500"
+                                        className="w-full rounded-sm border border-ivory-400 px-4 py-2.5 outline-none focus:ring-2 focus:ring-forest-600"
                                     />
                                 </div>
                             </div>
 
                             <div className="mt-4">
-                                <Label className="mb-2 block text-sm font-medium text-gray-700">
+                                <Label className="mb-2 block text-sm font-medium text-charcoal-700">
                                     Biography
                                 </Label>
 
@@ -257,14 +257,14 @@ export default function ProfileModal({
                         </section>
 
                         {profile.Agency && (
-                            <section className="border-t border-gray-200 pt-6">
-                                <h3 className="mb-4 text-lg font-semibold text-gray-900">
+                            <section className="border-t border-ivory-300 pt-6">
+                                <h3 className="mb-4 text-lg font-semibold text-charcoal-900">
                                     Agency Information
                                 </h3>
 
                                 {/* Agency Image */}
                                 <div className="mb-6 flex items-center gap-5">
-                                    <div className="h-14 w-14 overflow-hidden rounded-full border border-gray-200 bg-gray-800">
+                                    <div className="h-14 w-14 overflow-hidden rounded-sm border border-ivory-300 bg-charcoal-800">
                                         {agencyImagePreview ? (
                                             <img
                                                 src={agencyImagePreview}
@@ -273,7 +273,7 @@ export default function ProfileModal({
                                             />
                                         ) : (
                                             <div className="flex h-full w-full items-center justify-center">
-                                                <Building2 className="h-7 w-7 text-white" />
+                                                <Building2 className="h-7 w-7 text-ivory-50" />
                                             </div>
                                         )}
                                     </div>
@@ -292,7 +292,7 @@ export default function ProfileModal({
 
                                         {agencyImage && (
                                             <div className="mt-2 flex items-center gap-2">
-                                                <p className="text-xs text-gray-500">
+                                                <p className="text-xs text-charcoal-500">
                                                     {agencyImage.name}
                                                 </p>
 
@@ -305,7 +305,7 @@ export default function ProfileModal({
                                             </div>
                                         )}
 
-                                        <p className="mt-1 text-xs text-gray-400">
+                                        <p className="mt-1 text-xs text-charcoal-400">
                                             PNG, JPG or WEBP
                                         </p>
                                     </div>
@@ -313,72 +313,72 @@ export default function ProfileModal({
 
                                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                     <div>
-                                        <Label className="mb-2 block text-sm font-medium text-gray-700">
+                                        <Label className="mb-2 block text-sm font-medium text-charcoal-700">
                                             Agency Name
                                         </Label>
 
                                         <Input {...register("agencyName")}
-                                            className="w-full rounded-sm border border-gray-300 px-4 py-2.5"
+                                            className="w-full rounded-sm border border-ivory-400 px-4 py-2.5"
                                         />
                                     </div>
 
                                     <div>
-                                        <Label className="mb-2 block text-sm font-medium text-gray-700">
+                                        <Label className="mb-2 block text-sm font-medium text-charcoal-700">
                                             Agency Slug
                                         </Label>
 
                                         <div className="relative">
-                                            <Hash className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                                            <Hash className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-charcoal-400" />
 
                                             <Input {...register("agencySlug")}
-                                                className="w-full rounded-sm border border-gray-300 py-2.5 pl-9 pr-4"
+                                                className="w-full rounded-sm border border-ivory-400 py-2.5 pl-9 pr-4"
                                             />
                                         </div>
                                     </div>
 
                                     <div>
-                                        <Label className="mb-2 block text-sm font-medium text-gray-700">
+                                        <Label className="mb-2 block text-sm font-medium text-charcoal-700">
                                             Contact
                                         </Label>
 
                                         <Input {...register("agencyContact")}
-                                            className="w-full rounded-sm border border-gray-300 px-4 py-2.5"
+                                            className="w-full rounded-sm border border-ivory-400 px-4 py-2.5"
                                         />
                                     </div>
 
                                     <div>
-                                        <Label className="mb-2 block text-sm font-medium text-gray-700">
+                                        <Label className="mb-2 block text-sm font-medium text-charcoal-700">
                                             Agency Email
                                         </Label>
 
                                         <Input type="email" {...register("agencyEmail")}
-                                            className="w-full rounded-sm border border-gray-300 px-4 py-2.5"
+                                            className="w-full rounded-sm border border-ivory-400 px-4 py-2.5"
                                         />
                                     </div>
 
                                     <div>
-                                        <Label className="mb-2 block text-sm font-medium text-gray-700">
+                                        <Label className="mb-2 block text-sm font-medium text-charcoal-700">
                                             Location
                                         </Label>
 
                                         <Input {...register("agencyLocation")}
-                                            className="w-full rounded-sm border border-gray-300 px-4 py-2.5"
+                                            className="w-full rounded-sm border border-ivory-400 px-4 py-2.5"
                                         />
                                     </div>
 
                                     <div>
-                                        <Label className="mb-2 block text-sm font-medium text-gray-700">
+                                        <Label className="mb-2 block text-sm font-medium text-charcoal-700">
                                             Website
                                         </Label>
 
                                         <Input type="url" {...register("agencyWebsite")}
-                                            className="w-full rounded-sm border border-gray-300 px-4 py-2.5"
+                                            className="w-full rounded-sm border border-ivory-400 px-4 py-2.5"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="mt-4">
-                                    <Label className="mb-2 block text-sm font-medium text-gray-700">
+                                    <Label className="mb-2 block text-sm font-medium text-charcoal-700">
                                         Description
                                     </Label>
 
@@ -391,7 +391,7 @@ export default function ProfileModal({
                     </div>
 
                     {/* Footer */}
-                    <div className="flex gap-3 border-t border-gray-200 p-6">
+                    <div className="flex gap-3 border-t border-ivory-300 p-6">
                         <Button
                             type="button"
                             onClick={onClose} variant="outline"
@@ -403,7 +403,7 @@ export default function ProfileModal({
                         <Button
                             type="submit"
                             disabled={saving}
-                            className="flex-1 h-10 bg-teal-600 hover:bg-teal-700 border border-teal-600 hover:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="flex-1 h-10 bg-forest-600 hover:bg-forest-700 border border-forest-600 hover:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-600 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {saving
                                 ? (<><Loader className="h-4 w-4 animate-spin" />Saving...</>)

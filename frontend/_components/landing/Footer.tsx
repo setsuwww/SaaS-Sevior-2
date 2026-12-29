@@ -1,84 +1,85 @@
 import Link from "next/link";
-import Image from "next/image";
-import { Twitter, Linkedin, Github, LayoutDashboard } from "lucide-react";
+import { Twitter, Linkedin, Github } from "lucide-react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-white dark:bg-black border-t border-slate-200 dark:border-slate-900 pt-16 pb-8">
+    <footer className="bg-ivory-100 dark:bg-charcoal-950 pt-16 pb-10">
       <div className="container mx-auto px-6 max-w-7xl">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-14">
           {/* Brand Info */}
           <div className="md:col-span-1">
-            <Link href="/" className="flex items-center group mb-4">
-              <div className="relative w-14 h-14 rotate-[2deg] rounded-lg flex items-center justify-center overflow-hidden">
-                <Image src="/1.png" alt="Sevior Logo" fill className="object-cover" />
-              </div>
-              <span className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                Sevior<span className="text-teal-600">.</span>
-              </span>
+            <Link
+              href="/"
+              className="text-xl font-extrabold tracking-tight text-charcoal-900 dark:text-ivory-100 inline-block mb-3"
+            >
+              Sevior<span className="text-forest-600">.</span>
             </Link>
-            <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">
-              The premium management platform for modern development agencies. Build faster, manage better.
+            <p className="text-charcoal-600 dark:text-charcoal-400 text-sm mb-5 leading-relaxed">
+              Multi-tenant management platform built for modern development agencies.
             </p>
-            <div className="flex space-x-4">
-              <a href="#" className="text-slate-400 hover:text-teal-600 transition-colors">
-                <Twitter className="w-5 h-5" />
+            <div className="flex items-center gap-3">
+              <a
+                href="#contact"
+                aria-label="Twitter"
+                className="w-8 h-8 rounded-xs border border-ivory-400 dark:border-charcoal-700 flex items-center justify-center text-charcoal-600 hover:text-forest-600 hover:border-forest-600 dark:text-charcoal-400 dark:hover:text-forest-400 transition-colors"
+              >
+                <Twitter className="w-4 h-4" />
               </a>
-              <a href="#" className="text-slate-400 hover:text-teal-600 transition-colors">
-                <Linkedin className="w-5 h-5" />
+              <a
+                href="#contact"
+                aria-label="LinkedIn"
+                className="w-8 h-8 rounded-xs border border-ivory-400 dark:border-charcoal-700 flex items-center justify-center text-charcoal-600 hover:text-forest-600 hover:border-forest-600 dark:text-charcoal-400 dark:hover:text-forest-400 transition-colors"
+              >
+                <Linkedin className="w-4 h-4" />
               </a>
-              <a href="#" className="text-slate-400 hover:text-teal-600 transition-colors">
-                <Github className="w-5 h-5" />
+              <a
+                href="#contact"
+                aria-label="GitHub"
+                className="w-8 h-8 rounded-xs border border-ivory-400 dark:border-charcoal-700 flex items-center justify-center text-charcoal-600 hover:text-forest-600 hover:border-forest-600 dark:text-charcoal-400 dark:hover:text-forest-400 transition-colors"
+              >
+                <Github className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          {/* Links Group 1 */}
+          {/* Product */}
           <div>
-            <h4 className="font-bold text-slate-900 dark:text-white mb-4">Product</h4>
-            <ul className="space-y-3">
-              <li><a href="#features" className="text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 text-sm transition-colors">Features</a></li>
-              <li><a href="#pricing" className="text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 text-sm transition-colors">Pricing</a></li>
-              <li><a href="#changelog" className="text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 text-sm transition-colors">Changelog</a></li>
-              <li><a href="#docs" className="text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 text-sm transition-colors">Documentation</a></li>
+            <h4 className="font-bold text-sm text-charcoal-900 dark:text-ivory-100 mb-4">Product</h4>
+            <ul className="space-y-2.5 text-sm">
+              <li><a href="#services" className="text-charcoal-600 dark:text-charcoal-400 hover:text-forest-600 dark:hover:text-forest-300 transition-colors">Capabilities</a></li>
+              <li><a href="#agencies" className="text-charcoal-600 dark:text-charcoal-400 hover:text-forest-600 dark:hover:text-forest-300 transition-colors">Agency Directory</a></li>
+              <li><a href="#pricing" className="text-charcoal-600 dark:text-charcoal-400 hover:text-forest-600 dark:hover:text-forest-300 transition-colors">Pricing</a></li>
+              <li><a href="#testimonials" className="text-charcoal-600 dark:text-charcoal-400 hover:text-forest-600 dark:hover:text-forest-300 transition-colors">Testimonials</a></li>
             </ul>
           </div>
 
-          {/* Links Group 2 */}
+          {/* Company */}
           <div>
-            <h4 className="font-bold text-slate-900 dark:text-white mb-4">Company</h4>
-            <ul className="space-y-3">
-              <li><a href="#about" className="text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 text-sm transition-colors">About Us</a></li>
-              <li><a href="#careers" className="text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 text-sm transition-colors">Careers</a></li>
-              <li><a href="#blog" className="text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 text-sm transition-colors">Blog</a></li>
-              <li><a href="#contact" className="text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 text-sm transition-colors">Contact</a></li>
+            <h4 className="font-bold text-sm text-charcoal-900 dark:text-ivory-100 mb-4">Company</h4>
+            <ul className="space-y-2.5 text-sm">
+              <li><a href="#about" className="text-charcoal-600 dark:text-charcoal-400 hover:text-forest-600 dark:hover:text-forest-300 transition-colors">About</a></li>
+              <li><a href="#contact" className="text-charcoal-600 dark:text-charcoal-400 hover:text-forest-600 dark:hover:text-forest-300 transition-colors">Contact</a></li>
+              <li><Link href="/login" className="text-charcoal-600 dark:text-charcoal-400 hover:text-forest-600 dark:hover:text-forest-300 transition-colors">Sign In</Link></li>
+              <li><Link href="/register" className="text-charcoal-600 dark:text-charcoal-400 hover:text-forest-600 dark:hover:text-forest-300 transition-colors">Register</Link></li>
             </ul>
           </div>
 
-          {/* Links Group 3 */}
+          {/* Legal */}
           <div>
-            <h4 className="font-bold text-slate-900 dark:text-white mb-4">Legal</h4>
-            <ul className="space-y-3">
-              <li><a href="#terms" className="text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 text-sm transition-colors">Terms of Service</a></li>
-              <li><a href="#privacy" className="text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 text-sm transition-colors">Privacy Policy</a></li>
-              <li><a href="#cookies" className="text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 text-sm transition-colors">Cookie Policy</a></li>
+            <h4 className="font-bold text-sm text-charcoal-900 dark:text-ivory-100 mb-4">Legal</h4>
+            <ul className="space-y-2.5 text-sm">
+              <li><a href="#contact" className="text-charcoal-600 dark:text-charcoal-400 hover:text-forest-600 dark:hover:text-forest-300 transition-colors">Terms of Service</a></li>
+              <li><a href="#contact" className="text-charcoal-600 dark:text-charcoal-400 hover:text-forest-600 dark:hover:text-forest-300 transition-colors">Privacy Policy</a></li>
+              <li><a href="#contact" className="text-charcoal-600 dark:text-charcoal-400 hover:text-forest-600 dark:hover:text-forest-300 transition-colors">Security</a></li>
             </ul>
           </div>
-
         </div>
 
-        <div className="border-t border-slate-200 dark:border-slate-900 pt-8 flex flex-col md:flex-row items-center justify-between">
-          <p className="text-sm text-slate-500 dark:text-slate-400 mb-4 md:mb-0">
-            &copy; {currentYear} Sevior. All rights reserved.
-          </p>
-          <div className="flex items-center space-x-2 text-sm text-slate-500 dark:text-slate-400">
-            <span>Built with</span>
-            <span className="text-red-500">❤️</span>
-            <span>for development agencies.</span>
-          </div>
+        <div className="border-t border-ivory-400 dark:border-charcoal-800 pt-7 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-charcoal-500 dark:text-charcoal-400">
+          <p>&copy; {currentYear} Sevior. All rights reserved.</p>
+          <p>Multi-tenant SaaS for software agencies</p>
         </div>
       </div>
     </footer>

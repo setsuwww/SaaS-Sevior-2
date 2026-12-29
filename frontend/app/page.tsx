@@ -10,7 +10,7 @@ import { PublicAgencyDirectory } from "@/_components/landing/PublicAgencyDirecto
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white dark:bg-black font-sans selection:bg-teal-500/30">
+    <div className="min-h-screen bg-ivory-200 text-charcoal-900 dark:bg-charcoal-950 dark:text-ivory-100 font-sans selection:bg-forest-600/20 selection:text-charcoal-900">
       <Navbar />
 
       <main>

@@ -25,24 +25,24 @@ export default function RecentPaymentsTable({
         <div className="overflow-x-auto">
             <table className="w-full text-sm">
                 <thead>
-                    <tr className="border-b border-gray-100 bg-gray-50/70">
-                        <th className="px-5 py-3 text-left font-medium text-gray-500">
+                    <tr className="border-b border-ivory-300 bg-ivory-200/70">
+                        <th className="px-5 py-3 text-left font-medium text-charcoal-500">
                             ID
                         </th>
 
-                        <th className="px-5 py-3 text-left font-medium text-gray-500">
+                        <th className="px-5 py-3 text-left font-medium text-charcoal-500">
                             Amount
                         </th>
 
-                        <th className="px-5 py-3 text-left font-medium text-gray-500">
+                        <th className="px-5 py-3 text-left font-medium text-charcoal-500">
                             Status
                         </th>
 
-                        <th className="px-5 py-3 text-left font-medium text-gray-500">
+                        <th className="px-5 py-3 text-left font-medium text-charcoal-500">
                             Payment Date
                         </th>
 
-                        <th className="px-5 py-3 text-left font-medium text-gray-500">
+                        <th className="px-5 py-3 text-left font-medium text-charcoal-500">
                             Created
                         </th>
                     </tr>
@@ -52,13 +52,13 @@ export default function RecentPaymentsTable({
                     {payments.map((payment) => (
                         <tr
                             key={payment.id}
-                            className="border-b border-gray-100 last:border-0"
+                            className="border-b border-ivory-300 last:border-0"
                         >
-                            <td className="px-5 py-4 font-medium text-gray-900">
+                            <td className="px-5 py-4 font-medium text-charcoal-900">
                                 #{payment.id}
                             </td>
 
-                            <td className="px-5 py-4 text-gray-700">
+                            <td className="px-5 py-4 text-charcoal-700">
                                 {formatCurrency(payment.amount)}
                             </td>
 
@@ -72,11 +72,11 @@ export default function RecentPaymentsTable({
                                 </span>
                             </td>
 
-                            <td className="px-5 py-4 text-gray-600">
+                            <td className="px-5 py-4 text-charcoal-600">
                                 {formatDate(payment.payment_date)}
                             </td>
 
-                            <td className="px-5 py-4 text-gray-600">
+                            <td className="px-5 py-4 text-charcoal-600">
                                 {formatDate(payment.created_at)}
                             </td>
                         </tr>

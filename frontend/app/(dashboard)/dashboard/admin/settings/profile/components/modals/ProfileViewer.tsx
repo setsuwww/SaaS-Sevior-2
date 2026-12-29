@@ -27,9 +27,9 @@ export function ProfileViewer({ open, onOpenChange, fullName, image, avatarClass
                         />
                     ) : (
                         <div
-                            className={`flex h-80 w-80 items-center justify-center rounded-full bg-gradient-to-br ${avatarClassName}`}
+                            className={`flex h-80 w-80 items-center justify-center rounded-sm bg-gradient-to-br ${avatarClassName}`}
                         >
-                            <span className="text-8xl font-bold text-white">
+                            <span className="text-8xl font-bold text-ivory-50">
                                 {fullName?.charAt(0) || "A"}
                             </span>
                         </div>

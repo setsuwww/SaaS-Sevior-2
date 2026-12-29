@@ -43,7 +43,7 @@ export default function SectionUser({ profile, userImagePreview, onEdit, isImage
                         <button
                             type="button"
                             onClick={() => onImagePreviewOpenChange(true)}
-                            className="group relative h-32 w-32 overflow-hidden rounded-full border-4 border-white bg-white shadow-lg focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                            className="group relative h-32 w-32 overflow-hidden rounded-sm border-4 border-ivory-100 bg-ivory-50 shadow-lg focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
                         >
                             {userImagePreview ? (
                                 <img
@@ -55,23 +55,23 @@ export default function SectionUser({ profile, userImagePreview, onEdit, isImage
                                 <div
                                     className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${theme.avatar}`}
                                 >
-                                    <span className="text-4xl font-bold text-white">
+                                    <span className="text-4xl font-bold text-ivory-50">
                                         {profile.FullName?.charAt(0) || "A"}
                                     </span>
                                 </div>
                             )}
 
                             <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/25">
-                                <Eye strokeWidth={1.5} className="size-6 text-white opacity-0 transition-opacity group-hover:opacity-100" />
+                                <Eye strokeWidth={1.5} className="size-6 text-ivory-50 opacity-0 transition-opacity group-hover:opacity-100" />
                             </div>
                         </button>
 
                         <button
                             type="button"
                             onClick={onEdit}
-                            className="absolute bottom-0 right-0 rounded-full border-2 border-white bg-teal-600 p-2 shadow-md transition-colors hover:bg-teal-700"
+                            className="absolute bottom-0 right-0 rounded-sm border-2 border-ivory-100 bg-forest-600 p-2 shadow-md transition-colors hover:bg-forest-700"
                         >
-                            <SquarePen className="h-4 w-4 text-white" />
+                            <SquarePen className="h-4 w-4 text-ivory-50" />
                         </button>
                     </div>
                 </div>
@@ -82,7 +82,7 @@ export default function SectionUser({ profile, userImagePreview, onEdit, isImage
                 <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                     <div>
                         <div className="flex items-center">
-                            <h1 className="text-3xl font-bold text-gray-900">
+                            <h1 className="text-3xl font-bold text-charcoal-900">
                                 {profile.FullName}
                             </h1>
 
@@ -94,13 +94,13 @@ export default function SectionUser({ profile, userImagePreview, onEdit, isImage
                             </Badge>
                         </div>
 
-                        <div className="mt-2 flex items-center gap-2 text-gray-600">
+                        <div className="mt-2 flex items-center gap-2 text-charcoal-600">
                             <Mail className="h-4 w-4" />
                             <span>{profile.Email}</span>
                         </div>
 
                         {profile.Phone && (
-                            <div className="mt-2 flex items-center gap-2 text-gray-600">
+                            <div className="mt-2 flex items-center gap-2 text-charcoal-600">
                                 <Phone className="h-4 w-4" />
                                 <span>{profile.Phone}</span>
                             </div>
@@ -110,7 +110,7 @@ export default function SectionUser({ profile, userImagePreview, onEdit, isImage
                     <button
                         type="button"
                         onClick={onEdit}
-                        className="flex items-center justify-center gap-2 rounded-sm bg-teal-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-700"
+                        className="flex items-center justify-center gap-2 rounded-sm bg-forest-600 px-4 py-2 text-sm font-medium text-ivory-50 transition-colors hover:bg-forest-700"
                     >
                         <SquarePen className="h-4 w-4" />
                         Edit Profile
@@ -120,14 +120,14 @@ export default function SectionUser({ profile, userImagePreview, onEdit, isImage
                 {profile.Biography && (
                     <div className="mt-10">
                         <div className="mb-2 flex items-center gap-2">
-                            <FileText className="h-4 w-4 text-gray-500" />
+                            <FileText className="h-4 w-4 text-charcoal-500" />
 
-                            <h3 className="font-semibold text-gray-900">
+                            <h3 className="font-semibold text-charcoal-900">
                                 Biography
                             </h3>
                         </div>
 
-                        <p className="leading-relaxed text-gray-600">
+                        <p className="leading-relaxed text-charcoal-600">
                             {profile.Biography}
                         </p>
                     </div>

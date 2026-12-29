@@ -1,0 +1,201 @@
+================================================================================
+PANDUAN INSTALASI & PENJALANAN BACKEND (GOLANG GIN) — SEVIOR SAAS
+================================================================================
+
+Dokumen ini menjelaskan langkah lengkap menyiapkan database Supabase,
+konfigurasi environment, migrasi skema SQL, instalasi dependencies, serta
+menjalankan dan menguji server backend Golang (Gin + GORM) di folder `backend/`.
+
+PENTING:
+- Jangan menghapus atau mengubah logika koneksi database di
+  `backend/internal/config/database.go`.
+- Jangan menimpa atau meng-commit file `backend/.env` yang berisi kredensial
+  aktif ke dalam repository Git.
+
+
+1. PRASYARAT SISTEM
+--------------------------------------------------------------------------------
+Pastikan perangkat Anda sudah terpasang:
+- Golang versi 1.23 atau lebih baru
+  Cek versi:
+      go version
+- Air (tool live-reload untuk development Golang)
+  Instalasi Air:
+      go install github.com/air-verse/air@latest
+  Cek versi:
+      air -v
+  (Pastikan direktori `$GOPATH/bin` atau `~/go/bin` sudah ada di `PATH`.)
+- Akun Supabase (https://supabase.com) dengan 1 project aktif.
+- Git & curl (opsional, untuk pengujian endpoint cepat).
+
+
+2. INSTALASI DEPENDENCIES
+--------------------------------------------------------------------------------
+Masuk ke folder `backend/`, lalu unduh dan rapikan seluruh modul Golang:
+
+    cd backend
+    go mod tidy
+
+Perintah ini akan menyinkronkan `go.mod` dan `go.sum` (Gin, CORS, JWT v5,
+godotenv, GORM, dan driver PostgreSQL pgx).
+
+
+3. KONFIGURASI `backend/.env`
+--------------------------------------------------------------------------------
+Salin file contoh jika belum memiliki `backend/.env`:
+
+    cp .env.example .env
+
+(Pada Windows PowerShell):
+    Copy-Item .env.example .env
+
+Contoh isi `backend/.env`:
+
+    PORT=8080
+    GIN_MODE=debug
+
+    DATABASE_URL="postgresql://postgres.<PROJECT_REF>:<ENCODED_PASSWORD>@aws-0-<REGION>.pooler.supabase.com:5432/postgres"
+
+    JWT_SECRET="ganti_dengan_string_acak_panjang_minimal_32_karakter"
+
+    SUPABASE_URL="https://<PROJECT_REF>.supabase.co"
+    SUPABASE_SERVICE_ROLE_KEY="<SERVICE_ROLE_KEY_DARI_DASHBOARD_SUPABASE>"
+    SUPABASE_STORAGE_BUCKET="sevior-deliverables"
+
+    GITHUB_ACCESS_TOKEN="ghp_your_github_token"
+    GITHUB_WEBHOOK_SECRET="sevior_webhook_secret"
+    FRONTEND_URL="http://localhost:3000"
+
+
+3A. Cara Mengambil Session Pooler URI dari Supabase (Menghindari Error IPv6)
+--------------------------------------------------------------------------------
+Banyak jaringan lokal/ISP tidak mendukung koneksi IPv6 langsung ke Supabase
+Direct Connection (`db.<ref>.supabase.co`). Oleh karena itu, WAJIB gunakan
+**Session Pooler** (IPv4 compatible):
+
+1. Buka Dashboard Supabase > pilih project Anda.
+2. Klik tombol **Connect** di bagian atas halaman.
+3. Pilih tab **Connection string** -> **URI**.
+4. Pada bagian **Method**, pilih **Session pooler** (port `5432`, BUKAN
+   Transaction pooler port `6543` jika memakai prepared statements GORM).
+5. Salin URI yang formatnya menyerupai:
+       postgresql://postgres.<PROJECT_REF>:[YOUR-PASSWORD]@aws-0-<REGION>.pooler.supabase.com:5432/postgres
+6. Ganti `[YOUR-PASSWORD]` dengan password database Anda yang sudah di-URL-encode.
+
+
+3B. Cara URL-Encode Karakter Spesial pada Password Database
+--------------------------------------------------------------------------------
+Jika password database Supabase Anda mengandung karakter spesial, karakter
+tersebut HARUS di-URL-encode agar URI valid dan tidak gagal di-parse oleh pgx:
+
+    Karakter    ->   Hasil URL-Encode
+    ---------------------------------
+    @           ->   %40
+    #           ->   %23
+    %           ->   %25
+    /           ->   %2F
+    :           ->   %3A
+    ?           ->   %3F
+    &           ->   %26
+    =           ->   %3D
+    +           ->   %2B
+    (spasi)     ->   %20
+
+Contoh:
+Jika password asli adalah `@MyP@ss#2026`, maka hasil URL-encode adalah:
+    %40MyP%40ss%232026
+
+Sehingga `DATABASE_URL` menjadi:
+    DATABASE_URL="postgresql://postgres.abcdefghijklmn:%40MyP%40ss%232026@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres"
+
+
+3C. Setup Supabase Storage Bucket (`sevior-deliverables`)
+--------------------------------------------------------------------------------
+Backend menggunakan Supabase Storage untuk menyimpan file handover project
+(`.zip` archive) sesuai Rule 2.2:
+
+1. Buka Dashboard Supabase > menu **Storage**.
+2. Klik **New bucket**.
+3. Isi nama bucket persis:
+       sevior-deliverables
+4. Atur visibility ke **Private** (disarankan) karena akses upload/download
+   dikelola oleh backend menggunakan `SUPABASE_SERVICE_ROLE_KEY`.
+5. Ambil kredensial API di **Project Settings > API**:
+   - **Project URL** -> tempel ke `SUPABASE_URL`
+   - **service_role (secret)** -> tempel ke `SUPABASE_SERVICE_ROLE_KEY`
+     (PERINGATAN: Jangan pernah menaruh service role key di frontend!)
+
+
+3D. Membuat JWT Secret yang Aman
+--------------------------------------------------------------------------------
+Buat string acak kuat untuk `JWT_SECRET`, misalnya melalui terminal:
+
+    openssl rand -hex 32
+
+Tempel hasilnya ke `JWT_SECRET="..."` di `backend/.env`.
+
+
+4. MIGRASI DATABASE SQL KE SUPABASE SQL EDITOR
+--------------------------------------------------------------------------------
+1. Pastikan seluruh definisi tabel dan kolom mengacu pada dokumentasi
+   `docs/SCHEMA.md` serta model GORM di `backend/internal/model/models.go`.
+2. Buka Dashboard Supabase > menu **SQL Editor** > klik **New query**.
+3. Jalankan skrip DDL pembuatan tabel (`agencies`, `users`, `projects`,
+   `project_requests`, `tasks`, `invoices`, `git_logs`, `comments`, dll.)
+   dengan memastikan aturan Multi-Tenancy (Rule 1.1):
+   - Setiap tabel milik agensi WAJIB memiliki kolom `agency_id` sebagai
+     foreign key ke `agencies(id)`.
+4. Klik **Run** dan pastikan tidak ada error SQL.
+5. Periksa menu **Table Editor** untuk memastikan tabel sudah terbentuk lengkap.
+6. Selain migrasi manual SQL di atas, jalankan server backend agar koneksi
+   database GORM terverifikasi dengan baik.
+
+
+5. MENJALANKAN SERVER BACKEND
+--------------------------------------------------------------------------------
+Pastikan Anda berada di dalam folder `backend/`:
+
+A. Mode standar:
+       go run cmd/api/main.go
+
+B. Mode live-reload (menggunakan Air):
+       air
+
+Secara default server backend berjalan pada:
+    http://localhost:8080
+
+Verifikasi cepat bahwa backend hidup dan endpoint publik bekerja:
+    curl http://localhost:8080/api/v1/public/agencies
+
+Respons yang diharapkan adalah HTTP 200 dengan envelope JSON standar yang
+HANYA mengekspos `id`, `name`, dan `slug` agensi (tanpa membocorkan data
+internal lainnya).
+
+
+6. MENJALANKAN UNIT & MIDDLEWARE TEST
+--------------------------------------------------------------------------------
+Untuk menjalankan seluruh unit test backend (termasuk pengujian autentikasi
+cookie/Bearer token, RBAC, dan isolasi multi-tenant di
+`internal/middleware/middleware_test.go`):
+
+    cd backend
+    go test -v ./...
+
+Pastikan seluruh test case berstatus `PASS`.
+
+
+7. TROUBLESHOOTING UMUM
+--------------------------------------------------------------------------------
+- Error `network is unreachable` atau timeout IPv6 saat konek Postgres:
+  Pastikan `DATABASE_URL` memakai **Session pooler** (`*.pooler.supabase.com:5432`),
+  bukan Direct Connection (`db.*.supabase.co:5432`).
+- Error `invalid URI` / `password authentication failed`:
+  Periksa apakah password mengandung karakter spesial (`@`, `#`, `/`, `%`, dll.)
+  dan sudah di-URL-encode dengan benar.
+- Error `403 Forbidden` pada request lintas agensi atau cookie tidak terkirim:
+  Pastikan `FRONTEND_URL="http://localhost:3000"` sesuai origin frontend Anda
+  dan JWT token valid dengan klaim `agency_id` dan `role`.
+- Error upload file deliverable `.zip`:
+  Pastikan bucket `sevior-deliverables` sudah dibuat di Supabase Storage dan
+  `SUPABASE_SERVICE_ROLE_KEY` benar.
+================================================================================

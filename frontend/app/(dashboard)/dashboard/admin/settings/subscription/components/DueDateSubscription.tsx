@@ -21,20 +21,20 @@ export default function DueDateSubscription({
     isExpired,
 }: DueDateSubscriptionProps) {
     return (
-        <div className="rounded-sm border border-gray-200 bg-white shadow-xs">
+        <div className="rounded-sm border border-ivory-300 bg-ivory-50 shadow-xs">
             {/* Header */}
-            <div className="border-b border-gray-100 p-5">
+            <div className="border-b border-ivory-300 p-5">
                 <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-teal-50">
-                        <CalendarDays className="h-5 w-5 text-teal-600" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-forest-50">
+                        <CalendarDays className="h-5 w-5 text-forest-600" />
                     </div>
 
                     <div>
-                        <h2 className="font-semibold text-gray-900">
+                        <h2 className="font-semibold text-charcoal-900">
                             Subscription Details
                         </h2>
 
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-charcoal-500">
                             Your subscription period information
                         </p>
                     </div>
@@ -51,42 +51,42 @@ export default function DueDateSubscription({
                 />
 
                 {/* Start Date */}
-                <div className="rounded-sm border border-gray-200 bg-gray-50/70 p-5">
+                <div className="rounded-sm border border-ivory-300 bg-ivory-200/70 p-5">
                     <div className="flex items-center justify-between gap-3">
                         <div>
-                            <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
+                            <p className="text-xs font-medium uppercase tracking-wide text-charcoal-400">
                                 Start Date
                             </p>
 
-                            <p className="mt-3 text-xl font-semibold text-gray-900">
+                            <p className="mt-3 text-xl font-semibold text-charcoal-900">
                                 {formatDate(
                                     subscription.start_date,
                                 )}
                             </p>
 
-                            <p className="mt-1 text-sm text-gray-500">
+                            <p className="mt-1 text-sm text-charcoal-500">
                                 Subscription started
                             </p>
                         </div>
 
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-gray-200 bg-white text-gray-500 shadow-xs">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-ivory-300 bg-ivory-50 text-charcoal-500 shadow-xs">
                             <CalendarDays className="h-4 w-4" />
                         </div>
                     </div>
                 </div>
 
                 {/* End Date */}
-                <div className="rounded-sm border border-gray-200 bg-gray-50/70 p-5">
+                <div className="rounded-sm border border-ivory-300 bg-ivory-200/70 p-5">
                     <div className="flex items-center justify-between gap-3">
                         <div>
-                            <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
+                            <p className="text-xs font-medium uppercase tracking-wide text-charcoal-400">
                                 End Date
                             </p>
 
                             <p
                                 className={`mt-3 text-xl font-semibold ${isExpired
                                     ? "text-red-600"
-                                    : "text-gray-900"
+                                    : "text-charcoal-900"
                                     }`}
                             >
                                 {formatDate(
@@ -94,15 +94,15 @@ export default function DueDateSubscription({
                                 )}
                             </p>
 
-                            <p className="mt-1 text-sm text-gray-500">
+                            <p className="mt-1 text-sm text-charcoal-500">
                                 Subscription expires
                             </p>
                         </div>
 
                         <div
-                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border bg-white shadow-xs ${isExpired
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border bg-ivory-50 shadow-xs ${isExpired
                                 ? "border-red-200 text-red-500"
-                                : "border-gray-200 text-gray-500"
+                                : "border-ivory-300 text-charcoal-500"
                                 }`}
                         >
                             <CalendarDays className="h-4 w-4" />

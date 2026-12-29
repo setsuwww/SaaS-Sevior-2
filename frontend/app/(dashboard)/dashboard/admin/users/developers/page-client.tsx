@@ -86,7 +86,7 @@ export default function DevelopersPageClient({initialDevelopers}: DevelopersPage
                     />
                 </div>
 
-                <p className="shrink-0 text-sm text-gray-500">
+                <p className="shrink-0 text-sm text-charcoal-500">
                     {filteredDevelopers.length}{" "}
                     {filteredDevelopers.length === 1
                         ? "developer"
@@ -95,7 +95,7 @@ export default function DevelopersPageClient({initialDevelopers}: DevelopersPage
             </div>
 
             {/* TABLE */}
-            <div className="overflow-hidden rounded-sm border border-gray-200 bg-white">
+            <div className="overflow-hidden rounded-sm border border-ivory-300 bg-ivory-50">
                 <DevelopersTable
                     developers={filteredDevelopers}
                     copiedField={copiedField}

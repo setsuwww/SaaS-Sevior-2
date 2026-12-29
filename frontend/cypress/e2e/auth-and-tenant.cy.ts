@@ -1,6 +1,8 @@
+const apiUrl = (Cypress.env("API_URL") as string | undefined) || "http://localhost:8080/api/v1";
+
 describe("Authentication, Persistent Session, and Multi-Tenant Isolation", () => {
   it("exposes ONLY id, name, and slug in the public agencies directory on the front page", () => {
-    cy.request("/api/v1/public/agencies").then((response) => {
+    cy.request(`${apiUrl}/public/agencies`).then((response) => {
       expect(response.status).to.eq(200);
       expect(response.body.success).to.eq(true);
       expect(response.body.data).to.be.an("array").and.not.be.empty;
@@ -21,7 +23,7 @@ describe("Authentication, Persistent Session, and Multi-Tenant Isolation", () =>
     const ownerEmail = `owner.${uniqueId}@example.com`;
     const agencyName = `Cypress Studio ${uniqueId}`;
 
-    cy.request("POST", "/api/v1/auth/register", {
+    cy.request("POST", `${apiUrl}/auth/register`, {
       full_name: "Cypress Owner",
       email: ownerEmail,
       password: "password123",
@@ -65,7 +67,7 @@ describe("Authentication, Persistent Session, and Multi-Tenant Isolation", () =>
     // Agency B MUST receive 403 when attempting to read Agency A's resource.
     cy.request({
       method: "GET",
-      url: "/api/v1/owner/projects/proj-alpha-001",
+      url: `${apiUrl}/owner/projects/proj-alpha-001`,
       failOnStatusCode: false,
     }).then((response) => {
       expect(response.status).to.eq(403);
@@ -73,7 +75,7 @@ describe("Authentication, Persistent Session, and Multi-Tenant Isolation", () =>
     });
 
     // Agency B can only list its own projects.
-    cy.request("GET", "/api/v1/owner/projects").then((response) => {
+    cy.request("GET", `${apiUrl}/owner/projects`).then((response) => {
       expect(response.status).to.eq(200);
       const titles = response.body.data.map((p: { title: string }) => p.title);
       expect(titles).to.include("Beta Enterprise Billing Suite");

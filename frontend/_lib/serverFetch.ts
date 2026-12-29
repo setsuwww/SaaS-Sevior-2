@@ -51,6 +51,7 @@ export async function serverFetch<T>(
         {
             ...options,
             headers,
+            credentials: "include",
             cache: "no-store",
         }
     );

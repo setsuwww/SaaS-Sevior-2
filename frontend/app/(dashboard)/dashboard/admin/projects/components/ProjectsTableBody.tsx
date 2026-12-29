@@ -67,9 +67,9 @@ export function ProjectsTableBody({
                     {/* PROGRESS */}
                     <TableCell className="px-4 py-4">
                         <div className="flex items-center gap-2">
-                            <div className="h-2 w-24 overflow-hidden rounded-full bg-muted">
+                            <div className="h-2 w-24 overflow-hidden rounded-sm bg-muted">
                                 <div
-                                    className="h-full rounded-full bg-primary transition-all"
+                                    className="h-full rounded-sm bg-primary transition-all"
                                     style={{
                                         width: `${Math.min(
                                             Math.max(project.progress ?? 0, 0),

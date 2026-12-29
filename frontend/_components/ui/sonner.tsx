@@ -100,7 +100,7 @@ function CustomToast({
         "gap-3",
         "overflow-hidden",
         "rounded-l-sm",
-        "rounded-r-xl",
+        "rounded-r-sm",
         "border",
         "border-border/60",
         "border-l-2",
@@ -166,7 +166,7 @@ function CustomToast({
                     size-6
                     items-center
                     justify-center
-                    rounded-md
+                    rounded-sm
                     text-muted-foreground
                     transition-colors
                     hover:bg-muted

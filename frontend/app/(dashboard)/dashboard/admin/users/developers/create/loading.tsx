@@ -39,7 +39,7 @@ export default function Loading() {
                             className="grid grid-cols-5 items-center gap-4 px-6 py-4"
                         >
                             <div className="flex items-center gap-3">
-                                <Skeleton className="h-9 w-9 shrink-0 rounded-full" />
+                                <Skeleton className="h-9 w-9 shrink-0 rounded-sm" />
 
                                 <div className="space-y-2">
                                     <Skeleton className="h-4 w-28 rounded-sm" />
@@ -51,7 +51,7 @@ export default function Loading() {
 
                             <Skeleton className="h-4 w-28 rounded-sm" />
 
-                            <Skeleton className="h-6 w-16 rounded-full" />
+                            <Skeleton className="h-6 w-16 rounded-sm" />
 
                             <div className="ml-auto flex items-center gap-2">
                                 <Skeleton className="h-8 w-8 rounded-sm" />

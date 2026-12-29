@@ -83,7 +83,7 @@ export function ProjectsModalRequest({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-            <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-background shadow-xl">
+            <div className="w-full max-w-lg overflow-hidden rounded-sm border border-border bg-background shadow-xl">
                 {/* Header */}
                 <div className="flex items-center justify-between border-b px-6 py-4">
                     <div>

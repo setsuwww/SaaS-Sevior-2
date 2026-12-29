@@ -6,7 +6,24 @@ import type {
   TenantProject,
 } from "./session";
 
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
+const DEFAULT_BACKEND_API_URL = "http://localhost:8080/api/v1";
+
+function normalizeApiBaseUrl(rawUrl: string | undefined): string {
+  const trimmed = (rawUrl || DEFAULT_BACKEND_API_URL).trim().replace(/\/+$/, "");
+  return trimmed.endsWith("/api/v1") ? trimmed : `${trimmed}/api/v1`;
+}
+
+export const API_BASE_URL = normalizeApiBaseUrl(process.env.NEXT_PUBLIC_API_URL);
+
+function buildBackendUrl(path: string): string {
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const relativePath = normalizedPath.startsWith("/api/v1/")
+    ? normalizedPath.slice("/api/v1".length)
+    : normalizedPath === "/api/v1"
+      ? ""
+      : normalizedPath;
+  return `${API_BASE_URL}${relativePath}`;
+}
 
 export interface RegisterPayload {
   full_name: string;
@@ -33,7 +50,7 @@ export async function apiFetch<T>(
     headers.set("Content-Type", "application/json");
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(buildBackendUrl(path), {
     ...init,
     headers,
     credentials: "include",
@@ -61,45 +78,45 @@ export async function apiFetch<T>(
 }
 
 export function registerAccount(payload: RegisterPayload): Promise<ApiEnvelope<SessionUser>> {
-  return apiFetch<SessionUser>("/api/v1/auth/register", {
+  return apiFetch<SessionUser>("/auth/register", {
     method: "POST",
     body: JSON.stringify(payload),
   });
 }
 
 export function loginAccount(payload: LoginPayload): Promise<ApiEnvelope<SessionUser>> {
-  return apiFetch<SessionUser>("/api/v1/auth/login", {
+  return apiFetch<SessionUser>("/auth/login", {
     method: "POST",
     body: JSON.stringify(payload),
   });
 }
 
 export function getCurrentSession(): Promise<ApiEnvelope<SessionUser>> {
-  return apiFetch<SessionUser>("/api/v1/auth/me", {
+  return apiFetch<SessionUser>("/auth/me", {
     method: "GET",
   });
 }
 
 export function logoutAccount(): Promise<ApiEnvelope<null>> {
-  return apiFetch<null>("/api/v1/auth/logout", {
+  return apiFetch<null>("/auth/logout", {
     method: "POST",
   });
 }
 
 export function getPublicAgencies(): Promise<ApiEnvelope<PublicAgency[]>> {
-  return apiFetch<PublicAgency[]>("/api/v1/public/agencies", {
+  return apiFetch<PublicAgency[]>("/public/agencies", {
     method: "GET",
   });
 }
 
 export function getOwnerProjects(): Promise<ApiEnvelope<TenantProject[]>> {
-  return apiFetch<TenantProject[]>("/api/v1/owner/projects", {
+  return apiFetch<TenantProject[]>("/owner/projects", {
     method: "GET",
   });
 }
 
 export function getOwnerProjectById(projectId: string): Promise<ApiEnvelope<TenantProject>> {
-  return apiFetch<TenantProject>(`/api/v1/owner/projects/${encodeURIComponent(projectId)}`, {
+  return apiFetch<TenantProject>(`/owner/projects/${encodeURIComponent(projectId)}`, {
     method: "GET",
   });
 }

@@ -38,6 +38,7 @@ func SeedDatabase(db *gorm.DB) error {
 		Slug:             "nusantara-digital",
 		SubscriptionTier: "pro",
 	}
+
 	if err := db.Where(model.Agency{Slug: agency1.Slug}).Attrs(agency1).FirstOrCreate(&agency1).Error; err != nil {
 		return fmt.Errorf("failed to seed agency nusantara-digital: %w", err)
 	}

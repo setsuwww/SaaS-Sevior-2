@@ -1,0 +1,37 @@
+import { Table } from "@/components/ui/table";
+
+import { ProjectsTableHeader } from "./ProjectsTableHeader";
+import { ProjectsTableBody } from "./ProjectsTableBody";
+
+import { Project } from "@/types/project";
+
+interface ProjectsTableProps {
+    projects: Project[];
+
+    handleOpenDetail: (project: Project) => void;
+    handleOpenEdit: (project: Project) => void;
+    handleOpenAssignDevelopers: (project: Project) => void;
+    handleOpenDelete: (project: Project) => void;
+}
+
+export function ProjectsTable({
+    projects,
+    handleOpenDetail,
+    handleOpenEdit,
+    handleOpenAssignDevelopers,
+    handleOpenDelete,
+}: ProjectsTableProps) {
+    return (
+        <Table>
+            <ProjectsTableHeader />
+
+            <ProjectsTableBody
+                projects={projects}
+                handleOpenDetail={handleOpenDetail}
+                handleOpenEdit={handleOpenEdit}
+                handleOpenAssignDevelopers={handleOpenAssignDevelopers}
+                handleOpenDelete={handleOpenDelete}
+            />
+        </Table>
+    );
+}

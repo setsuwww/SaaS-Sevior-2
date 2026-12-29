@@ -12,9 +12,6 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@/components": path.resolve(__dirname, "./src/components"),
-      "@/middleware": path.resolve(__dirname, "./src/middleware.ts"),
-      "@/app": path.resolve(__dirname, "./src/app"),
       "@": path.resolve(__dirname, "./"),
     },
   },

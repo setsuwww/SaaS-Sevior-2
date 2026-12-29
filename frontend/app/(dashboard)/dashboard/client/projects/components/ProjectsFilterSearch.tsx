@@ -1,0 +1,33 @@
+import { PageToolbar } from "@/components/ui/common/PageToolbar";
+import { SectionHeader } from "@/components/ui/common/SectionHeader";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { FolderKanban, SlidersHorizontal } from "lucide-react";
+
+export function ProjectsFilterSearch() {
+    return (
+        <PageToolbar
+            left={
+                <SectionHeader
+                    icon={FolderKanban}
+                    title="Projects"
+                    description="Search and browse agencies relevant to your project requirements."
+                />
+            }
+            right={
+                <div className="flex flex-col gap-4 sm:flex-row">
+                    <Button variant="outline" className="h-9 px-3">
+                        <SlidersHorizontal className="mr-2 size-5" />
+                        Filters
+                    </Button>
+
+                    <Input
+                        type="search"
+                        placeholder="Search by project-name ..."
+                        className="h-9 w-full bg-ivory-200 sm:w-[360px]"
+                    />
+                </div>
+            }
+        />
+    )
+}

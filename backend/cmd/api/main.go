@@ -12,6 +12,7 @@ import (
 	"backend/internal/handler"
 	"backend/internal/middleware"
 	"backend/internal/model"
+	"backend/internal/seeder"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
@@ -33,6 +34,11 @@ func main() {
 	}
 
 	db := config.ConnectSupabaseDB()
+	if strings.EqualFold(os.Getenv("AUTO_SEED"), "true") && os.Getenv("GIN_MODE") != gin.ReleaseMode {
+		if err := seeder.SeedDatabase(db); err != nil {
+			log.Fatalf("Development auto-seed failed: %v", err)
+		}
+	}
 	authHandler := handler.NewAuthHandler(db)
 	publicHandler := handler.NewPublicHandler(db)
 

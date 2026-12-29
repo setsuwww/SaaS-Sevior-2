@@ -172,6 +172,21 @@ HANYA mengekspos `id`, `name`, dan `slug` agensi (tanpa membocorkan data
 internal lainnya).
 
 
+5B. MENJALANKAN DATABASE SEEDER (IDEMPOTENT)
+--------------------------------------------------------------------------------
+Untuk mengisi akun dan proyek sampel multi-tenant (aman dijalankan berulang
+kali menggunakan GORM `FirstOrCreate`):
+
+    cd backend
+    go run cmd/seed/main.go
+
+Atau aktifkan secara otomatis saat startup mode development:
+    AUTO_SEED=true go run cmd/api/main.go
+
+Daftar akun testing, role, agensi, proyek sampel, dan password default
+(`Password123!`) akan langsung dicetak ke console setelah seeder selesai.
+
+
 6. MENJALANKAN UNIT & MIDDLEWARE TEST
 --------------------------------------------------------------------------------
 Untuk menjalankan seluruh unit test backend (termasuk pengujian autentikasi

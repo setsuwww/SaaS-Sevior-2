@@ -4,6 +4,30 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/InstrumentSans-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme inline {
   /* Snow Scale — Light Surfaces & Warm Neutral Canvas (Base: snow-100 #f8f5f0, NO pure #ffffff) */
   --color-snow-50: #fcfaf7;
@@ -79,11 +103,6 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Typography — Space Grotesk / Instrument Sans / Geist Mono */
-  --font-sans: var(--font-instrument), system-ui, -apple-system, sans-serif;
-  --font-heading: var(--font-grotesk), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-
   /* Sharp Border Radius Guardrail — strictly 2px (xs) or 4px (sm) */
   --radius-xs: 2px;
   --radius-sm: 4px;
@@ -142,6 +161,10 @@
   --sidebar-accent-foreground: #342b1c;
   --sidebar-border: #d3c6b2;
   --sidebar-ring: #6b553d;
+
+  --font-montserrat: "Montserrat";
+  --font-instrument: "Instrument Sans";
+  --font-geist-mono: "Geist Mono";
 }
 
 .dark {
@@ -194,13 +217,13 @@
   }
 
   html {
-    font-family: var(--font-sans);
+    font-family: var(--font-instrument);
     background-color: var(--background);
   }
 
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-sans);
+    font-family: var(--font-instrument);
   }
 
   h1,
@@ -209,7 +232,7 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-heading);
+    font-family: var(--font-montserrat);
   }
 
   code,

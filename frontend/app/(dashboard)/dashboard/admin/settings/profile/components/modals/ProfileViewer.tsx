@@ -1,7 +1,7 @@
 "use client";
 
 import { Dialog, DialogContent, DialogTitle } from "@/_components/ui/dialog";
-import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
+import { VisuallyHidden } from "radix-ui";
 
 interface ProfileViewerProps {
     open: boolean;
@@ -14,9 +14,9 @@ interface ProfileViewerProps {
 export function ProfileViewer({ open, onOpenChange, fullName, image, avatarClassName }: ProfileViewerProps) {
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <VisuallyHidden>
+            <VisuallyHidden.Root>
                 <DialogTitle>{fullName}</DialogTitle>
-            </VisuallyHidden>
+            </VisuallyHidden.Root>
             <DialogContent className="max-w-3xl border-none bg-transparent p-0 shadow-none">
                 <div className="flex max-h-[80vh] w-full items-center justify-center rounded-sm bg-black/60 p-1">
                     {image ? (

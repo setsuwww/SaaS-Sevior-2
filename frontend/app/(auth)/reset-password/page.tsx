@@ -9,7 +9,7 @@ import { Eye, EyeOff, AlertCircle, Loader2, CheckCircle2 } from "lucide-react";
 import Image from "next/image";
 import toast from "react-hot-toast";
 
-import { resetPasswordSchema, ResetPasswordFormValues } from "@/validators/auth.validators";
+import { resetPasswordSchema, ResetPasswordFormValues } from "@/_validators/auth.validators";
 import { authService } from "@/_lib/services/auth.service";
 
 import { Button } from "@/_components/ui/button";

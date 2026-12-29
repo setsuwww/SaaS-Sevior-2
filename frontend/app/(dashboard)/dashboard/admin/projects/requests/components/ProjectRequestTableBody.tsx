@@ -135,7 +135,7 @@ export function ProjectRequestTableBody({
                         {/* STATUS */}
                         <TableCell className="px-4 py-4">
                             <span
-                                className={`inline-flex items-center rounded-sm px-2.5 py-1 text-xs font-medium ${PROJECT_STATUS_COLORS[request.status]}`}
+                                className={`inline-flex items-center rounded-sm px-2.5 py-1 text-xs font-medium ${PROJECT_STATUS_COLORS[request.status as keyof typeof PROJECT_STATUS_COLORS] ?? ""}`}
                             >
                                 {request.status}
                             </span>

@@ -7,7 +7,7 @@ import Link from "next/link";
 import { ArrowLeft, Loader2, MailCheck } from "lucide-react";
 import Image from "next/image";
 
-import { forgotPasswordSchema, ForgotPasswordFormValues } from "@/validators/auth.validators";
+import { forgotPasswordSchema, ForgotPasswordFormValues } from "@/_validators/auth.validators";
 import { authService } from "@/_lib/services/auth.service";
 
 import { Button } from "@/_components/ui/button";

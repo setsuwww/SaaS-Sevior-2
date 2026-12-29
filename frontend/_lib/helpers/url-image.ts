@@ -5,7 +5,11 @@ export function getImageUrl(path?: string | null): string | null {
         return null;
     }
 
-    if (path.startsWith("http://") || path.startsWith("https://")) {
+    if (
+        path.startsWith("http://") ||
+        path.startsWith("https://") ||
+        path.startsWith("data:")
+    ) {
         return path;
     }
 

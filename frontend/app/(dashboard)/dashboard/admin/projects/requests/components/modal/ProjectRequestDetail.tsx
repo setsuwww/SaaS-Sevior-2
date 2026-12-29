@@ -135,7 +135,7 @@ export function ProjectRequestDetail({
                             <Badge variant={request.status === "APPROVED"
                                 ? "default" : request.status === "REJECTED" ? "destructive"
                                     : "secondary"
-                            } className={`rounded-sm mt-3 ${PROJECT_STATUS_COLORS[request.status]}`}
+                            } className={`rounded-sm mt-3 ${PROJECT_STATUS_COLORS[request.status as keyof typeof PROJECT_STATUS_COLORS] ?? ""}`}
                             >
                                 {request.status}
                             </Badge>

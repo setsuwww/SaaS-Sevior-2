@@ -50,6 +50,7 @@ type authUserPayload struct {
 	FullName   string `json:"full_name,omitempty"`
 	Username   string `json:"username,omitempty"`
 	Email      string `json:"email,omitempty"`
+	JobBadge   string `json:"job_badge,omitempty"`
 }
 
 var nonSlugChars = regexp.MustCompile(`[^a-z0-9]+`)
@@ -321,16 +322,32 @@ func (h *AuthHandler) Login(c *gin.Context) {
 }
 
 func (h *AuthHandler) Me(c *gin.Context) {
+	payload := authUserPayload{
+		UserID:     c.GetString("user_id"),
+		AgencyID:   c.GetString("agency_id"),
+		Role:       c.GetString("role"),
+		AgencyName: c.GetString("agency_name"),
+		AgencySlug: c.GetString("agency_slug"),
+	}
+
+	if h.DB != nil && payload.UserID != "" {
+		var user model.User
+		if err := h.DB.Preload("Agency").Where("id = ?", payload.UserID).First(&user).Error; err == nil {
+			payload.FullName = user.FullName
+			payload.Username = user.Username
+			payload.Email = user.Email
+			payload.JobBadge = user.JobBadge
+			if user.Agency != nil {
+				payload.AgencyName = user.Agency.Name
+				payload.AgencySlug = user.Agency.Slug
+			}
+		}
+	}
+
 	c.JSON(http.StatusOK, gin.H{
 		"success": true,
 		"message": "Session is valid",
-		"data": authUserPayload{
-			UserID:     c.GetString("user_id"),
-			AgencyID:   c.GetString("agency_id"),
-			Role:       c.GetString("role"),
-			AgencyName: c.GetString("agency_name"),
-			AgencySlug: c.GetString("agency_slug"),
-		},
+		"data":    payload,
 	})
 }
 

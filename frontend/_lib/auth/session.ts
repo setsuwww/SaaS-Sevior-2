@@ -26,6 +26,7 @@ export interface SessionUser {
   full_name?: string;
   username?: string;
   email?: string;
+  job_badge?: string;
 }
 
 export interface PublicAgency {
@@ -77,6 +78,7 @@ const VALID_ROLES: ReadonlySet<string> = new Set<SessionRole>([
 ]);
 
 const PROTECTED_PREFIXES: readonly string[] = [
+  "/admin",
   "/owner",
   "/developer",
   "/client",
@@ -100,6 +102,7 @@ export function normalizeLegacyRole(value: unknown): SessionRole | null {
     case "CLIENT":
       return "client";
     case "SUPER_ADMIN":
+    case "INTERNAL_ADMIN":
       return "admin";
     default:
       return null;
@@ -215,6 +218,10 @@ export function resolveAuthRedirect(
       return null;
     }
     return `/login?callbackUrl=${encodeURIComponent(pathname)}`;
+  }
+
+  if (session && pathname.startsWith("/admin") && session.role !== "admin") {
+    return getDashboardPathForRole(session.role);
   }
 
   if (session && pathname.startsWith("/owner") && session.role !== "agency_owner" && session.role !== "admin") {

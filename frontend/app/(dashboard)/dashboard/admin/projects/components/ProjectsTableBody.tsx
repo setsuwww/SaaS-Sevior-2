@@ -1,7 +1,7 @@
 import { Eye, Pencil, Trash2, Users } from "lucide-react";
-import { TableBody, TableCell, TableRow } from "@/components/ui/table";
+import { TableBody, TableCell, TableRow } from "@/_components/ui/table";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/_components/ui/button";
 
 import { formatDate } from "@/_lib/helpers/date-formatter";
 

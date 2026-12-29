@@ -1,5 +1,5 @@
-import { SectionHeaderSkeleton } from "@/components/ui/common/SectionHeaderSkeleton";
-import { Skeleton } from "@/components/ui/skeleton";
+import { SectionHeaderSkeleton } from "@/_components/ui/common/SectionHeaderSkeleton";
+import { Skeleton } from "@/_components/ui/skeleton";
 import { Code2 } from "lucide-react";
 
 export default function Loading() {

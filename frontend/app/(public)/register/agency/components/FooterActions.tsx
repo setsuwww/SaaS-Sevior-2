@@ -1,5 +1,5 @@
 import React from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/_components/ui/button";
 import { useRouter } from "next/navigation";
 import { useAgencyOnboarding } from "../steps/logic/useAgencyOnboarding";
 

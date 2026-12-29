@@ -1,6 +1,6 @@
 import { Loader2, Trash2, X } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/_components/ui/button";
 import type { Developer } from "@/_lib/services/admin-service/users/developer.server";
 
 interface DeveloperDeleteModalProps {

@@ -4,10 +4,10 @@ import { Eye, EyeOff, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { FormHeader } from "@/components/ui/common/FormHeader";
-import { FormLink } from "@/components/ui/common/FormLink";
+import { Button } from "@/_components/ui/button";
+import { Input } from "@/_components/ui/input";
+import { FormHeader } from "@/_components/ui/common/FormHeader";
+import { FormLink } from "@/_components/ui/common/FormLink";
 
 interface DeveloperForm {
     full_name: string;

@@ -5,7 +5,7 @@ import type { Developer } from "@/_lib/services/admin-service/users/developer.se
 import { getInitials, getPhoneFormat } from "../../logic/adminDeveloperHelpers";
 import { DetailItem } from "../DetailItem";
 import { StatusBadge } from "../StatusBadge";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/_components/ui/button";
 import { formatDateLongTime } from "@/_lib/helpers/date-formatter";
 
 interface DeveloperDetailModalProps {

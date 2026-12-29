@@ -8,7 +8,7 @@ import {
     SquarePen,
 } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/_components/ui/badge";
 import { ROLE_COLORS } from "@/_constants/theme/user";
 import { PROFILE_THEMES, type ProfileTheme } from "@/_constants/theme/profile";
 import { PlatformRole } from "@/types/User";

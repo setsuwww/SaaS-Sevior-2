@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { FolderKanban } from "lucide-react";
-import { DashboardShell } from "@/components/layout/DashboardShell";
-import { ProjectApprovalModal } from "@/components/modules/owner/ProjectApprovalModal";
-import { EmptyState } from "@/components/shared/EmptyState";
-import { Badge, Button } from "@/components/ui";
+import { DashboardShell } from "@/_components/layout/DashboardShell";
+import { ProjectApprovalModal } from "@/_components/modules/owner/ProjectApprovalModal";
+import { EmptyState } from "@/_components/shared/EmptyState";
+import { Badge, Button } from "@/_components/ui";
 import { getOwnerProjects } from "@/_lib/auth/apiClient";
 import type { TenantProject } from "@/_lib/auth/session";
 

@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { Folders, LayoutGrid, List } from "lucide-react";
 
-import { ButtonGroup } from "@/components/ui/button-group"
+import { ButtonGroup } from "@/_components/ui/button-group"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/_components/ui/button"
 
 import { ProjectsGrid } from "./components/ProjectsGrid";
-import { SectionHeader } from "@/components/ui/common/SectionHeader";
+import { SectionHeader } from "@/_components/ui/common/SectionHeader";
 
 import { ProjectsTable } from "./components/ProjectsTable";
 import { useRouter } from "next/navigation";

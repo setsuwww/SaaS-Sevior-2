@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { Loader2, X } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/_components/ui/button";
+import { Input } from "@/_components/ui/input";
+import { Textarea } from "@/_components/ui/textarea";
 
 import { createProjectRequest } from "@/_lib/services/client-service/project.client";
 import type { Agency } from "@/types/agency";

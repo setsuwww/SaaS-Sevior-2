@@ -1,9 +1,9 @@
 "use client";
 
-import { DashboardShell } from "@/components/layout/DashboardShell";
-import { ActivityLeaderboard } from "@/components/modules/developer/ActivityLeaderboard";
-import { BranchTreeGraph } from "@/components/modules/client/BranchTreeGraph";
-import { GitActivityFilterLog } from "@/components/modules/client/GitActivityFilterLog";
+import { DashboardShell } from "@/_components/layout/DashboardShell";
+import { ActivityLeaderboard } from "@/_components/modules/developer/ActivityLeaderboard";
+import { BranchTreeGraph } from "@/_components/modules/client/BranchTreeGraph";
+import { GitActivityFilterLog } from "@/_components/modules/client/GitActivityFilterLog";
 
 export default function DeveloperGithubTrackerPage() {
   return (

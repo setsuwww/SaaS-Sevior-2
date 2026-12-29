@@ -1,7 +1,7 @@
 import { Loader2, X } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button } from "@/_components/ui/button";
+import { Input } from "@/_components/ui/input";
 import type { Developer } from "@/_lib/services/admin-service/users/developer.server";
 
 interface DeveloperForm {

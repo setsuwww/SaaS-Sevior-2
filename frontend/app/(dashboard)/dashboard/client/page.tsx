@@ -2,7 +2,7 @@
 
 import { FolderKanban, Store, Send, ShieldCheck, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/_components/ui/button";
 import { useAuth } from "@/_providers/AuthProvider";
 
 export default function ClientDashboard() {

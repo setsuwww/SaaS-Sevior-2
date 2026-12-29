@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { DashboardShell } from "@/components/layout/DashboardShell";
+import { DashboardShell } from "@/_components/layout/DashboardShell";
 import {
   StageProgressDropdown,
   type LifecycleStage,
-} from "@/components/modules/developer/StageProgressDropdown";
-import { HandoverZipForm } from "@/components/modules/developer/HandoverZipForm";
+} from "@/_components/modules/developer/StageProgressDropdown";
+import { HandoverZipForm } from "@/_components/modules/developer/HandoverZipForm";
 
 export default function DeveloperProjectsPage() {
   const [stage, setStage] = useState<LifecycleStage>("Requirement");

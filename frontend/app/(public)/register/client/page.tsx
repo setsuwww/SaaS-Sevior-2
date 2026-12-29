@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authService } from "@/_lib/services/auth.service";
 
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Input } from "@/_components/ui/input";
+import { Label } from "@/_components/ui/label";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { OnboardingLayout } from "./components/OnboardingLayout";
 import toast from "react-hot-toast";

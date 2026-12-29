@@ -12,10 +12,10 @@ import toast from "react-hot-toast";
 import { resetPasswordSchema, ResetPasswordFormValues } from "@/_validators/auth.validators";
 import { authService } from "@/_lib/services/auth.service";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/_components/ui/button";
+import { Input } from "@/_components/ui/input";
+import { Label } from "@/_components/ui/label";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/_components/ui/card";
 
 function ResetPasswordForm() {
     const router = useRouter();

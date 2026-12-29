@@ -9,11 +9,11 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/_components/ui/dialog";
 
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
+import { Input } from "@/_components/ui/input";
+import { Label } from "@/_components/ui/label";
+import { Button } from "@/_components/ui/button";
 
 import {
     FieldErrors,

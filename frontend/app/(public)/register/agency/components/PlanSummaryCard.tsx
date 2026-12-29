@@ -1,5 +1,5 @@
 import React from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/_components/ui/button";
 import { CheckCircle2 } from "lucide-react";
 import { useAgencyOnboarding } from "../steps/logic/useAgencyOnboarding";
 import { plans } from "@/_constants/template/plans";

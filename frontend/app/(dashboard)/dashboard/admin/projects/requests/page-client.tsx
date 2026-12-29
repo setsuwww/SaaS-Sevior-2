@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Folders} from "lucide-react";
 
-import { SectionHeader } from "@/components/ui/common/SectionHeader";
+import { SectionHeader } from "@/_components/ui/common/SectionHeader";
 
 import type { ProjectRequest } from "@/types/project";
 import { ProjectRequestTable } from "./components/ProjectRequestTable";

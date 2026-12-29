@@ -1,7 +1,7 @@
 "use client";
 
-import { DashboardShell } from "@/components/layout/DashboardShell";
-import { TeamChatRoom } from "@/components/modules/developer/TeamChatRoom";
+import { DashboardShell } from "@/_components/layout/DashboardShell";
+import { TeamChatRoom } from "@/_components/modules/developer/TeamChatRoom";
 
 export default function DeveloperTeamChatPage() {
   return (

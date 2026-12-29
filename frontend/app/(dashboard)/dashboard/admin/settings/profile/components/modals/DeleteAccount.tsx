@@ -9,9 +9,9 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/_components/ui/dialog";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/_components/ui/button";
 
 interface DeleteAccountDialogProps {
     open: boolean;

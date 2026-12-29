@@ -1,4 +1,4 @@
-import { Table } from "@/components/ui/table";
+import { Table } from "@/_components/ui/table";
 
 import { ProjectsTableHeader } from "./ProjectsTableHeader";
 import { ProjectsTableBody } from "./ProjectsTableBody";

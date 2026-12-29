@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { TooltipProvider } from "@/_components/ui/tooltip";
 import { AuthProvider } from "@/_providers/AuthProvider";
 import { cn } from "@/_lib/utils";
-import { Toaster } from "@/components/ui/sonner";
+import { Toaster } from "@/_components/ui/sonner";
 import { QueryProvider } from "@/_providers/QueryProvider";
 
 const plusJakarta = Plus_Jakarta_Sans({

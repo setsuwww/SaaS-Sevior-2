@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { FolderCheck, Star } from "lucide-react";
-import { DashboardShell } from "@/components/layout/DashboardShell";
-import { MandatoryReviewModal } from "@/components/modules/client/MandatoryReviewModal";
-import { EmptyState } from "@/components/shared/EmptyState";
-import { Button } from "@/components/ui";
+import { DashboardShell } from "@/_components/layout/DashboardShell";
+import { MandatoryReviewModal } from "@/_components/modules/client/MandatoryReviewModal";
+import { EmptyState } from "@/_components/shared/EmptyState";
+import { Button } from "@/_components/ui";
 
 export default function ClientMyProjectsPage() {
   const [reviewOpen, setReviewOpen] = useState(false);

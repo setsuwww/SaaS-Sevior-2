@@ -1,9 +1,9 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/_components/ui/button";
+import { Input } from "@/_components/ui/input";
+import { Label } from "@/_components/ui/label";
+import { Textarea } from "@/_components/ui/textarea";
 import { PROFILE_THEMES, ProfileTheme } from "@/_constants/theme/profile";
 import { Building2, Hash, Loader, X } from "lucide-react";
 

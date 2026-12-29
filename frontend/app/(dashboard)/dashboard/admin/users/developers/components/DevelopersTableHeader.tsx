@@ -2,7 +2,7 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table";
+} from "@/_components/ui/table";
 
 export function DevelopersTableHeader() {
     return (

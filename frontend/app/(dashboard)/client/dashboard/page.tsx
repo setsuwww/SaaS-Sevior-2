@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { LogOut, User } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/_components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/_components/ui/card";
 import { getCurrentSession, logoutAccount } from "@/_lib/auth/apiClient";
 import type { SessionUser } from "@/_lib/auth/session";
 

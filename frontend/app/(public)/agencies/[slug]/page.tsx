@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { Building2, MessageSquareQuote } from "lucide-react";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/landing/Footer";
-import { AgencyDetailHeader } from "@/components/modules/public/AgencyDetailHeader";
-import { EmptyState } from "@/components/shared/EmptyState";
+import { Footer } from "@/_components/landing/Footer";
+import { AgencyDetailHeader } from "@/_components/modules/public/AgencyDetailHeader";
+import { EmptyState } from "@/_components/shared/EmptyState";
 import { getPublicAgencyBySlug } from "@/_lib/auth/apiClient";
 import type { PublicAgency } from "@/_lib/auth/session";
+import { Navbar } from "@/_components/landing/Navbar";
 
 export default function PublicAgencyProfilePage() {
   const params = useParams<{ slug: string }>();

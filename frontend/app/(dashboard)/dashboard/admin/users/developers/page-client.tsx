@@ -1,11 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { Code2, Plus } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { SectionHeader } from "@/components/ui/common/SectionHeader";
+import { Input } from "@/_components/ui/input";
 
 import { useAdminDeveloper } from "./logic/useAdminDeveloper";
 import { Developer } from "@/_lib/services/admin-service/users/developer.server";

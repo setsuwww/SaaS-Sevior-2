@@ -1,7 +1,7 @@
 "use client";
 
-import { DashboardShell } from "@/components/layout/DashboardShell";
-import { DeveloperTable } from "@/components/modules/owner/DeveloperTable";
+import { DashboardShell } from "@/_components/layout/DashboardShell";
+import { DeveloperTable } from "@/_components/modules/owner/DeveloperTable";
 
 export default function OwnerDevelopersPage() {
   return (

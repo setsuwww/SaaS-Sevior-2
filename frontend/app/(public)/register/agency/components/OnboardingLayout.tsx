@@ -1,5 +1,5 @@
 import React from "react";
-import { Card } from "@/components/ui/card";
+import { Card } from "@/_components/ui/card";
 import { useAgencyOnboarding } from "../steps/logic/useAgencyOnboarding";
 import { ProgressHeader } from "./ProgressHeader";
 import { FooterActions } from "./FooterActions";

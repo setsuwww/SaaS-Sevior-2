@@ -8,7 +8,7 @@ import { PROFILE_THEMES, type ProfileTheme } from "@/_constants/theme/profile";
 
 import { getImageUrl } from "@/_lib/helpers/url-image";
 import { Agency } from "@/types/agency";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/_components/ui/button";
 import { getPhoneFormat } from "../../../admin/users/developers/logic/adminDeveloperHelpers";
 import { ProjectsModalRequest } from "./modals/ProjectsModalRequest";
 

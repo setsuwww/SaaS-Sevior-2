@@ -4,9 +4,9 @@ import { CalendarDays, CircleDollarSign, FolderKanban} from "lucide-react";
 
 import type { Project } from "@/types/project";
 
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
+import { Badge } from "@/_components/ui/badge";
+import { Card, CardContent, CardHeader } from "@/_components/ui/card";
+import { Progress } from "@/_components/ui/progress";
 
 interface ProjectsCardProps {
     project: Project;

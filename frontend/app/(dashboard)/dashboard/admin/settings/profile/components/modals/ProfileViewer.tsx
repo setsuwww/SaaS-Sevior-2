@@ -1,6 +1,6 @@
 "use client";
 
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/_components/ui/dialog";
 import { VisuallyHidden } from "radix-ui";
 
 interface ProfileViewerProps {

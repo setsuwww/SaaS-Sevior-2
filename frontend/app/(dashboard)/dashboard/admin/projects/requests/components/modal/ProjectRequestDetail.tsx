@@ -1,7 +1,7 @@
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/_components/ui/dialog";
+import { Avatar, AvatarFallback, AvatarImage } from "@/_components/ui/avatar";
 
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/_components/ui/badge";
 
 import { ProjectRequest } from "@/types/project";
 import { Calendar, DollarSign, FolderArchive, Paperclip, TagIcon } from "lucide-react";

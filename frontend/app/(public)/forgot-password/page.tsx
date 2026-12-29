@@ -10,10 +10,10 @@ import Image from "next/image";
 import { forgotPasswordSchema, ForgotPasswordFormValues } from "@/_validators/auth.validators";
 import { authService } from "@/_lib/services/auth.service";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/_components/ui/button";
+import { Input } from "@/_components/ui/input";
+import { Label } from "@/_components/ui/label";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/_components/ui/card";
 
 export default function ForgotPasswordPage() {
     const [isSuccess, setIsSuccess] = useState(false);

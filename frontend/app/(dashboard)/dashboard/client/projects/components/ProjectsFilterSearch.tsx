@@ -1,7 +1,7 @@
-import { PageToolbar } from "@/components/ui/common/PageToolbar";
-import { SectionHeader } from "@/components/ui/common/SectionHeader";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { PageToolbar } from "@/_components/ui/common/PageToolbar";
+import { SectionHeader } from "@/_components/ui/common/SectionHeader";
+import { Button } from "@/_components/ui/button";
+import { Input } from "@/_components/ui/input";
 import { FolderKanban, SlidersHorizontal } from "lucide-react";
 
 export function ProjectsFilterSearch() {

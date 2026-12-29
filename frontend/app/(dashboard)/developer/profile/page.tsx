@@ -1,8 +1,8 @@
 "use client";
 
 import { UserCircle } from "lucide-react";
-import { DashboardShell } from "@/components/layout/DashboardShell";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
+import { DashboardShell } from "@/_components/layout/DashboardShell";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/_components/ui";
 
 export default function DeveloperProfilePage() {
   return (

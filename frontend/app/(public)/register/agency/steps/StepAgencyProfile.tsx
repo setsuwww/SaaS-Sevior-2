@@ -1,6 +1,6 @@
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/_components/ui/label";
+import { Input } from "@/_components/ui/input";
+import { Textarea } from "@/_components/ui/textarea";
 import { UploadCloud } from "lucide-react";
 import { useAgencyOnboarding } from "./logic/useAgencyOnboarding";
 

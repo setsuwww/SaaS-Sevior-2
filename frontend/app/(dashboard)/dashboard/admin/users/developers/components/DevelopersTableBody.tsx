@@ -1,7 +1,7 @@
 import { Calendar, Check, Copy, MailIcon, Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/_components/ui/button";
 
-import { TableBody, TableCell, TableRow } from "@/components/ui/table";
+import { TableBody, TableCell, TableRow } from "@/_components/ui/table";
 import { getInitials, getPhoneFormat } from "../logic/adminDeveloperHelpers";
 
 import type { Developer } from "@/_lib/services/admin-service/users/developer.server";

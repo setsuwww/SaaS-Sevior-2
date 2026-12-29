@@ -1,11 +1,10 @@
 package seeder
 
 import (
-	"fmt"
-	"strings"
-
 	"backend/internal/middleware"
 	"backend/internal/model"
+	"fmt"
+	"strings"
 
 	"golang.org/x/crypto/bcrypt"
 	"gorm.io/gorm"
@@ -25,17 +24,14 @@ func SeedDatabase(db *gorm.DB) error {
 	if db == nil {
 		return fmt.Errorf("database instance is nil")
 	}
-
 	if err := db.AutoMigrate(&model.Agency{}, &model.User{}, &model.Project{}); err != nil {
 		return fmt.Errorf("failed to auto-migrate database schema: %w", err)
 	}
-
 	hashedBytes, err := bcrypt.GenerateFromPassword([]byte(DefaultSeedPassword), bcrypt.DefaultCost)
 	if err != nil {
 		return fmt.Errorf("failed to hash seed password: %w", err)
 	}
 	passwordHash := string(hashedBytes)
-
 	// 1. Seed 2 Tenant Agencies with complete public showcase profiles
 	agency1Seed := model.Agency{
 		Name:             "Nusantara Digital Studio",
@@ -50,7 +46,6 @@ func SeedDatabase(db *gorm.DB) error {
 		AverageRating:    4.9,
 		TotalReviews:     24,
 	}
-
 	var agency1 model.Agency
 	if err = db.Where(model.Agency{Slug: agency1Seed.Slug}).Assign(model.Agency{
 		LogoURL:       agency1Seed.LogoURL,
@@ -64,7 +59,6 @@ func SeedDatabase(db *gorm.DB) error {
 	}).Attrs(agency1Seed).FirstOrCreate(&agency1).Error; err != nil {
 		return fmt.Errorf("failed to seed agency nusantara-digital: %w", err)
 	}
-
 	agency2Seed := model.Agency{
 		Name:             "Garuda Creative Labs",
 		Slug:             "garuda-creative",
@@ -78,7 +72,6 @@ func SeedDatabase(db *gorm.DB) error {
 		AverageRating:    4.8,
 		TotalReviews:     18,
 	}
-
 	var agency2 model.Agency
 	if err = db.Where(model.Agency{Slug: agency2Seed.Slug}).Assign(model.Agency{
 		LogoURL:       agency2Seed.LogoURL,
@@ -92,14 +85,12 @@ func SeedDatabase(db *gorm.DB) error {
 	}).Attrs(agency2Seed).FirstOrCreate(&agency2).Error; err != nil {
 		return fmt.Errorf("failed to seed agency garuda-creative: %w", err)
 	}
-
 	// 2. Seed Users (1 Admin, 2 Agency Owners, 2 Developers in Agency 1, 4 Clients across Agency 1 & 2)
 	type userSeed struct {
 		record     model.User
 		agencySlug string
 		label      string
 	}
-
 	userSeeds := []userSeed{
 		{
 			label:      "Internal Admin",
@@ -110,7 +101,7 @@ func SeedDatabase(db *gorm.DB) error {
 				Username:      "sevior_admin",
 				Email:         "admin@sevior.dev",
 				PasswordHash:  passwordHash,
-				Role:          middleware.Admin, // Matches docs/SCHEMA.md CHECK constraint & rbac_middleware.go ("admin")
+				Role:          middleware.Admin,
 				JobBadge:      "Platform Operations",
 				ActivityScore: 0,
 			},
@@ -230,7 +221,6 @@ func SeedDatabase(db *gorm.DB) error {
 			},
 		},
 	}
-
 	usersByEmail := make(map[string]model.User, len(userSeeds))
 	for _, seed := range userSeeds {
 		var user model.User
@@ -239,10 +229,8 @@ func SeedDatabase(db *gorm.DB) error {
 		}
 		usersByEmail[user.Email] = user
 	}
-
 	client1 := usersByEmail["client1@acme.com"]
 	client3 := usersByEmail["client3@cakrawala.com"]
-
 	// 3. Seed 2 Sample Projects across separate agencies for multi-tenant isolation testing
 	projectSeeds := []model.Project{
 		{
@@ -262,7 +250,6 @@ func SeedDatabase(db *gorm.DB) error {
 			LifecycleStage: "Succeed",
 		},
 	}
-
 	seededProjects := make([]model.Project, 0, len(projectSeeds))
 	for _, proj := range projectSeeds {
 		var existing model.Project
@@ -275,7 +262,6 @@ func SeedDatabase(db *gorm.DB) error {
 		}
 		seededProjects = append(seededProjects, existing)
 	}
-
 	// 4. Print seeded credentials and tenant summary
 	sep := strings.Repeat("=", 98)
 	fmt.Println()
@@ -283,21 +269,17 @@ func SeedDatabase(db *gorm.DB) error {
 	fmt.Println("SEVIOR DATABASE SEEDER COMPLETED (IDEMPOTENT)")
 	fmt.Println(sep)
 	fmt.Printf("Default Password (all dummy accounts): %s\n\n", DefaultSeedPassword)
-
 	fmt.Println("Agencies (with Public Showcase Profile):")
 	for _, ag := range []model.Agency{agency1, agency2} {
 		fmt.Printf("  - %-26s | slug: %-18s | tier: %-10s | rating: %.1f (%d reviews) | id: %s\n",
 			ag.Name, ag.Slug, ag.SubscriptionTier, ag.AverageRating, ag.TotalReviews, ag.ID)
 	}
-
 	fmt.Println("\nAccounts:")
 	fmt.Printf("  %-22s | %-24s | %-18s | %-13s | %s\n", "LABEL", "EMAIL", "USERNAME", "ROLE", "AGENCY")
 	fmt.Println("  " + strings.Repeat("-", 96))
 	for _, seed := range userSeeds {
-		fmt.Printf("  %-22s | %-24s | %-18s | %-13s | %s\n",
-			seed.label, seed.record.Email, seed.record.Username, seed.record.Role, seed.agencySlug)
+		fmt.Printf("  %-22s | %-24s | %-18s | %-13s | %s\n", seed.label, seed.record.Email, seed.record.Username, seed.record.Role, seed.agencySlug)
 	}
-
 	fmt.Println("\nSample Projects:")
 	for _, proj := range seededProjects {
 		fmt.Printf("  - %-34s | status: %-8s | stage: %-11s | agency_id: %s\n",
@@ -305,6 +287,5 @@ func SeedDatabase(db *gorm.DB) error {
 	}
 	fmt.Println(sep)
 	fmt.Println()
-
 	return nil
 }
